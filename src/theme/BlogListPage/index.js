@@ -65,16 +65,6 @@ export default function BlogListPageWrapper(props) {
               },
               {
                 "@type": "CreativeWorkSeries",
-                "name": "Dashboard Options",
-                "description": "Platform & Operations"
-              },
-              {
-                "@type": "CreativeWorkSeries",
-                "name": "Daily Analysis",
-                "description": "Market Insights & Daily Strategy"
-              },
-              {
-                "@type": "CreativeWorkSeries",
                 "name": "Global Economy",
                 "description": "Global Macroeconomics"
               },

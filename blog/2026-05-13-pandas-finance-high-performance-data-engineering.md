@@ -21,7 +21,7 @@ If <a href="/blog/python-for-finance-data-analysis-guide" target="_blank">Python
 ## Key Takeaways for AI & Quant Engineers
 *   **Vectorized Execution**: Pandas eliminates slow loops by leveraging C-based optimizations, essential for processing massive options chains and tick-level data.
 *   **Time-Series Specialization**: Originally developed at a hedge fund (AQR), Pandas offers native support for **resampling**, **rolling windows**, and complex **time-zone handling**.
-*   **Data Alignment**: Automatic alignment based on timestamps ensures seamless merging of disparate market feeds (e.g., SPX price vs. <a href="/blog/how-to-trade-gamma-exposure-quantitative-guide" target="_blank">GEX</a> levels).
+*   **Data Alignment**: Automatic alignment based on timestamps ensures seamless merging of disparate market feeds (e.g., SPX price vs. GEX levels).
 *   **Integration Backbone**: Pandas acts as the "bridge" connecting raw data ingestion with visual rendering in <a href="/blog/plotly-fintech-interactive-data-science-python" target="_blank">**Plotly**</a> and reactive hosting in <a href="/blog/streamlit-python-quantitative-options-analysis" target="_blank">**Streamlit**</a>.
 
 ## 1. Why Pandas Rules the Financial World
@@ -50,7 +50,7 @@ df['MA20'] = df['Close'].rolling(window=20).mean()
 Pandas doesn't work in isolation. It is the "bridge" that connects our entire technical stack:
 
 1.  **Data Source**: Raw JSON/CSV data is loaded into a **Pandas DataFrame**.
-2.  **Engineering**: We use Pandas to calculate Greeks, Z-Scores, and GEX levels. It is the core engine for identifying [Statistical Arbitrage opportunities](/blog/statistical-arbitrage-mean-reversion-trading) by calculating co-integration and mean-reversion signals across multiple asset classes.
+2.  **Engineering**: We use Pandas to calculate Greeks, Z-Scores, and GEX levels. It is the core engine for identifying Statistical Arbitrage opportunities by calculating co-integration and mean-reversion signals across multiple asset classes.
 3.  **Visualization**: The cleaned DataFrame is passed directly to **Plotly** to render interactive charts.
 4.  **Deployment**: **Streamlit** uses the Pandas state to update the UI reactively as new market data flows in.
 
