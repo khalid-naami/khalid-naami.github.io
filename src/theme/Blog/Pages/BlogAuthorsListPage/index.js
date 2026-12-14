@@ -35,7 +35,7 @@ export default function BlogAuthorsListPage({authors, sidebar}) {
   const heading = translateBlogAuthorsListPageTitle();
   const pageTitle = 'Authors & Strategic Research Contributors';
   const pageDescription =
-    'Meet the contributors behind Khalid Naami\'s research archive on Quantitative Finance, Options Greeks, Global Macroeconomics, Geopolitics, and Financial AI.';
+    'Meet the contributors behind Khalid Naami\'s research archive on Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.';
 
   return (
     <HtmlClassNameProvider
@@ -48,7 +48,7 @@ export default function BlogAuthorsListPage({authors, sidebar}) {
       <BlogLayout sidebar={sidebar}>
         <Heading as="h1">{heading}</Heading>
         <p className="margin-top--md">
-          This research archive is authored and curated by Khalid Naami, Founder of the Dashboard Options project. Published analyses cover Quantitative Finance, Options Greeks (Delta, Gamma, Vanna, and Charm), Global Macroeconomics, Geopolitics (OSINT), and Financial AI, combining open-source data engineering with independent market microstructure research.
+          This research archive is authored and curated by Khalid Naami, Founder of the Dashboard Options project. Published analyses cover Quantitative Finance, Options Greeks (Delta, Gamma, Vanna, and Charm), Financial AI, Data Engineering, and Global Macroeconomics, combining open-source data engineering with independent market microstructure research.
         </p>
         <AuthorsList authors={authors} />
       </BlogLayout>

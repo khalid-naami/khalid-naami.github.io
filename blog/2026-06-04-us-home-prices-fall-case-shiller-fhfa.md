@@ -54,11 +54,11 @@ For a long time, the housing market had two conflicting forces. On the one side,
 
 But on the other side, inventory was extremely low. Homeowners with 3% mortgages refused to sell. That kept supply tight, and tight supply kept prices from falling as much as affordability suggested that they should. 
 
-Now, existing homeowners who waited for the spring rebound this year are finding out that the buyer pool is not what it used to be. That's how you get two monthly declines in a row for Case-Shiller. This transition is highly reminiscent of the trend we explored in our analysis of [home sales plunging to 2010 levels](/blog/home-sales-plunging-2010-levels), where a hidden labor market contraction began to freeze buyer demand.
+Now, existing homeowners who waited for the spring rebound this year are finding out that the buyer pool is not what it used to be. That's how you get two monthly declines in a row for Case-Shiller. This transition is highly reminiscent of the trend we explored in our analysis of home sales plunging to 2010 levels, where a hidden labor market contraction began to freeze buyer demand.
 
 The important point is not that the national index is suddenly collapsing, because it's not. The important point is that the direction has changed, and the annual growth rate is now at a multi-year low. 
 
-Housing is a slow-moving market. It usually doesn't fall apart all at once. First, you see sales that freeze up and inventory begins to build. Then sellers resist reality, but eventually they have to cut prices, and then indexes begin to slow. Next, the weakest local markets go negative, and eventually the national numbers follow. We are well into that sequence now, showing a trend where [new home sales collapse under energy shocks](/blog/new-home-sales-collapse-energy-shock) before index prices even reflect the full extent of the macroeconomic damage.
+Housing is a slow-moving market. It usually doesn't fall apart all at once. First, you see sales that freeze up and inventory begins to build. Then sellers resist reality, but eventually they have to cut prices, and then indexes begin to slow. Next, the weakest local markets go negative, and eventually the national numbers follow. We are well into that sequence now, showing a trend where new home sales collapse under energy shocks before index prices even reflect the full extent of the macroeconomic damage.
 
 ---
 

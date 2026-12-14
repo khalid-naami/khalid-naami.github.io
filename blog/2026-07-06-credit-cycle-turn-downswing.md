@@ -64,7 +64,7 @@ For instance, the Fed raised rates steadily from 2004 to 2006. Yet, the worst su
 
 Similarly, the aggressive rate hikes of 2022 and 2023 did not immediately end the recent private credit boom. Instead, the cycle kept expanding as funds delayed defaults by modifying terms or allowing borrowers to pay interest with more debt (PIK). 
 
-The turn only materialized when real economic cracks appeared in the labor market, exposing the structural slowdown we explored in our analysis of [home sales plunging to 2010 levels](/blog/home-sales-plunging-2010-levels) and [rising bond yields](/blog/bond-yields-rise-fed-policy-mistake).
+The turn only materialized when real economic cracks appeared in the labor market, exposing the structural slowdown we explored in our analysis of home sales plunging to 2010 levels and [rising bond yields](/blog/bond-yields-rise-fed-policy-mistake).
 
 ---
 

@@ -14,7 +14,7 @@ schema_type: [TechArticle, NewsArticle]
 
 European banks are doing something that looks completely irrational on the surface. As we know, the European Central Bank (ECB) is likely to raise its short-term policy rate because oil prices remain elevated, feeding through into consumer price indices, and ECB officials are growing increasingly hawkish. 
 
-The last thing you would expect banks to do if they thought short-term policy rates were going up is to buy fixed-rate government bonds. But that's exactly what European banks are doing—and in huge, unprecedented amounts. This represents a direct continuation of [banks hoarding safety as the credit crisis spreads](/blog/european-banks-hoard-safety-credit-crisis-spreads).
+The last thing you would expect banks to do if they thought short-term policy rates were going up is to buy fixed-rate government bonds. But that's exactly what European banks are doing—and in huge, unprecedented amounts. This represents a direct continuation of banks hoarding safety as the credit crisis spreads.
 
 Banks are not positioning as if the main danger is inflation. They're not behaving as if the biggest risk is Christine Lagarde’s rate hikes causing bond prices to fall. They are behaving as if the bigger danger is what comes later: economic weakness, rising credit stress, liquidity pressure, and a possible private credit bust spreading through Europe's shadow banking system. In other words, this is safety over yield, safety over growth, and safety over central bank narratives.
 
@@ -28,7 +28,7 @@ Banks are not positioning as if the main danger is inflation. They're not behavi
 
 The real economy in Europe was already fragile before the latest energy shock. France recently reported a surprise contraction in GDP, household spending is falling, consumer confidence is at multi-year lows, and business activity is slumping. Germany remains stuck in a low-growth, manufacturing-heavy slump. 
 
-Furthermore, these balance sheet actions coincide with major redemptions across alternative assets, where we see [private market contagion as private equity gates redemptions](/blog/private-market-contagion-private-equity-gating-redemptions) to preserve liquidity.
+Furthermore, these balance sheet actions coincide with major redemptions across alternative assets, where we see private market contagion as private equity gates redemptions to preserve liquidity.
 
 Higher energy prices don't create a durable inflation boom in this environment; they act as a tax. Consumers have less money left over, and businesses cannot absorb the costs. Volumes shrink, margins get squeezed, hiring disappears, and layoffs start. Europe is especially exposed because it is energy-import dependent, manufacturing-heavy, and already dealing with weak demand.
 

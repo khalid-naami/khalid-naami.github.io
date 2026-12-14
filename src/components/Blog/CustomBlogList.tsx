@@ -207,9 +207,7 @@ export default function CustomBlogList({ posts }: CustomBlogListProps): React.Re
         <div className={styles.categoriesGrid}>
           {[
             { tag: 'Science & Technology', desc: 'Programming, Data Science & AI' },
-            { tag: 'Global Economy', desc: 'Global Macroeconomics' },
-            { tag: 'Political Economy', desc: 'Geopolitics & Hidden Markets' },
-            { tag: 'Facts and events', desc: 'Mysterious Events & Historical Passages' }
+            { tag: 'Global Economy', desc: 'Global Macroeconomics' }
           ].map((category: { tag: string; desc: string }) => (
             <button
               type="button"

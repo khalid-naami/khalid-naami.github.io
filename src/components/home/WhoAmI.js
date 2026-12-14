@@ -9,7 +9,7 @@ function WhoAmI({ level = 2 }) {
           <strong>Khalid Naami, Founder of the <a href="https://x.com/DashboardOption" target="_blank" rel="noopener noreferrer">Dashboard Options</a> project.</strong>
         </p>
         <p className="text-base mt-2 opacity-85">
-          Dashboard Options project — quantitative finance, options Greeks, global macro, and geopolitics research.
+          Dashboard Options project — quantitative finance, options Greeks, AI, and data engineering.
         </p>
       </div>
       

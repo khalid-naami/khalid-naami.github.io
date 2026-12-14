@@ -8,11 +8,11 @@ export default function BlogAuthorsListPageWrapper(props) {
       <Head>
         <meta
           name="description"
-          content="Khalid Naami: Academic investigative writer in Geopolitics and Global Macro. Founder of Dashboard Options, expert in Quantitative Finance."
+          content="Khalid Naami: Founder of the Dashboard Options project. Quantitative finance, Financial AI, and data engineering."
         />
         <meta
           property="og:description"
-          content="Khalid Naami: Academic investigative writer in Geopolitics and Global Macro. Founder of Dashboard Options, expert in Quantitative Finance."
+          content="Khalid Naami: Founder of the Dashboard Options project. Quantitative finance, Financial AI, and data engineering."
         />
         <meta property="og:title" content="Authors & Strategic Research Contributors | Khalid Naami" />
         <title>Authors & Strategic Research Contributors | Khalid Naami</title>

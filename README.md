@@ -5,7 +5,7 @@
 <h1 align="center">⚡ Khalid Naami — Personal Website &amp; Research Archive</h1>
 
 <p align="center">
-  <strong>Open-source code and writings for <a href="https://khalidnaami.com">khalidnaami.com</a> — my personal website where I publish analyses and articles on Quantitative Finance (Options Greeks), Global Macroeconomics, Geopolitics (OSINT), and Artificial Intelligence, complete with a D3.js Knowledge Graph and a local Ollama RAG chat.</strong>
+  <strong>Open-source code and writings for <a href="https://khalidnaami.com">khalidnaami.com</a> — my personal website where I publish analyses and articles on Quantitative Finance (Options Greeks), Artificial Intelligence, Data Engineering, and Global Macroeconomics, complete with a D3.js Knowledge Graph and a local Ollama RAG chat.</strong>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Quantitative%20Finance-Options%20Greeks%20(Delta%20%7C%20Gamma%20%7C%20Vanna%20%7C%20Charm)-f59e0b?style=flat-square" alt="Options Greeks" />
-  <img src="https://img.shields.io/badge/Macro%20%26%20OSINT-Global%20Macroeconomics%20%26%20Geopolitics-06b6d4?style=flat-square" alt="Macro & Geopolitics" />
+  <img src="https://img.shields.io/badge/Macro-Global%20Macroeconomics-06b6d4?style=flat-square" alt="Global Macroeconomics" />
   <img src="https://img.shields.io/badge/Search-Algolia%20DocSearch%20%2B%20Multi--RSS-3b82f6?style=flat-square" alt="Algolia & Multi-RSS" />
   <img src="https://img.shields.io/badge/Styling-Tailwind%20CSS%20%2B%20KaTeX%20LaTeX-14b8a6?style=flat-square" alt="Tailwind CSS + KaTeX" />
   <a href="https://x.com/khalidnaami0"><img src="https://img.shields.io/badge/X%20(Twitter)-%40khalidnaami0-000000?style=flat-square&logo=x&logoColor=white" alt="@khalidnaami0" /></a>
@@ -48,9 +48,8 @@ I use this website primarily to write and share my independent analyses, researc
 |---|---|---|
 | **📈 1. Quantitative Finance & Options Greeks** | Market microstructure, options dealer positioning, **Gamma Exposure (`GEX`)**, `0DTE` flows, and options Greeks (**`Delta`**, **`Gamma`**, **`Vanna`**, **`Charm`**, **`Vomma`**, **`Vega`**). | Black-Scholes-Merton math, volatility dynamics, and analysis using CBOE, OPRA, Deribit & Binance market data. |
 | **🌍 2. Global Macroeconomics** | Sovereign debt dynamics, central bank liquidity cycles, FX and bond yield dislocations, commodities, and intermarket relationships. | Macroeconomic indicators, purchasing power parity (`PPP`), fiscal/monetary transmission, and cross-asset analysis. |
-| **🛰️ 3. Political Economy & Geopolitics (OSINT)** | Open-source intelligence (`OSINT`) investigations, defense logistics, maritime trade chokepoints, energy corridors, and geopolitical shifts. | Multi-source verification, strategic corridor analysis, and geopolitical risk assessment. |
-| **🧠 4. Artificial Intelligence & Data Science** | Practical AI systems, local LLMs, vector embeddings, client-side Retrieval-Augmented Generation (`RAG`), and quantitative data analysis. | Ollama (`llama3.2`, `nomic-embed-text`), cosine similarity retrieval, Python (`Pandas`, `NumPy`, `SciPy`, `Polars`) & TypeScript. |
-| **📜 5. Facts, Events & Software Projects** | Historical events, technical walkthroughs of my coding projects, reading lists, and interactive web experiments. | Docusaurus 3, React 18, D3.js v7, HTML5 Canvas, Recharts, Leaflet, and KaTeX mathematical typesetting. |
+| **🧠 3. Artificial Intelligence & Data Science** | Practical AI systems, local LLMs, vector embeddings, client-side Retrieval-Augmented Generation (`RAG`), and quantitative data analysis. | Ollama (`llama3.2`, `nomic-embed-text`), cosine similarity retrieval, Python (`Pandas`, `NumPy`, `SciPy`, `Polars`) & TypeScript. |
+| **🛠️ 4. Software Engineering Projects** | Technical walkthroughs of my coding projects, reading lists, and interactive web experiments. | Docusaurus 3, React 18, D3.js v7, HTML5 Canvas, Recharts, Leaflet, and KaTeX mathematical typesetting. |
 
 ---
 
@@ -75,7 +74,7 @@ I use this website primarily to write and share my independent analyses, researc
 </p>
 
 <p align="center">
-  <em>Left: <b>Second Brain Graph</b> connecting articles across Quantitative Finance, Geopolitics &amp; Macro. Right: <b>Zoro Chat Terminal</b> running local client-side RAG over my posts via Ollama.</em>
+  <em>Left: <b>Second Brain Graph</b> connecting articles across Quantitative Finance, Engineering &amp; Macro. Right: <b>Zoro Chat Terminal</b> running local client-side RAG over my posts via Ollama.</em>
 </p>
 
 <p align="center">
@@ -146,7 +145,7 @@ The build pipeline automatically packages my analyses so both human readers and 
 1. **`llms.txt` & `llms-full.txt` (`blog-llms-plugin`)**:
    Automatically generates an article index (`/blog/llms.txt`) and a complete Markdown compilation (`/blog/llms-full.txt`) on every build.
 2. **Sector-Aware `Schema.org` JSON-LD**:
-   Tags in each article's frontmatter automatically assign structured schema types (`ClaimReview` for Fact Check, `AnalysisNewsArticle` for Daily Analysis and Political Economy, `TechArticle` for Dashboard Options and Science & Technology, `NewsArticle` for Global Economy, and `Report` for Facts and Events).
+   Tags in each article's frontmatter automatically assign structured schema types (`TechArticle` for Science & Technology and `NewsArticle` for Global Economy).
 3. **Sitemaps & Multi-Format RSS**:
    Generates `sitemap.xml`, `sitemap-index.xml`, **Google News Sitemap** (`/blog/news-sitemap.xml`), **Image Sitemap** (`/blog/image-sitemap.xml`), **Universal RSS 2.0** (`/blog/universal-rss.xml`), and **Yandex Turbo RSS** (`/yandex-news-turbo.xml`).
 4. **Automated `IndexNow` Pings ([`scripts/indexnow.js`](scripts/indexnow.js))**:

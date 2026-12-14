@@ -1,19 +1,19 @@
 ---
 title: About Khalid Naami
-description: Learn about Khalid Naami, Founder of Dashboard Options, quantitative analyst, and global macro researcher.
+description: Learn about Khalid Naami, Founder of Dashboard Options, quantitative finance builder, and AI & data engineer.
 ---
 
 # About Khalid Naami
 
 Welcome to the digital library and research hub of **Khalid Naami**. 
 
-I am an academic writer, quantitative analyst, and investigative researcher. As the **Founder of Dashboard Options**, my work bridges the gap between complex market microstructure, options theory, and macroeconomic geopolitical forces.
+I am a quantitative analyst and software builder. As the **Founder of Dashboard Options**, my work bridges complex market microstructure, options theory, AI, and modern data engineering.
 
 ---
 
 ## My Mission
 
-My goal is to provide institutional-grade financial intelligence and rigorous geopolitical analysis. Modern markets do not move on news stories or basic charts; they are driven by the mechanical hedging flows of market makers and the deep undercurrents of global resource security. This website serves as a repository for my research, tools, and publications.
+My goal is to build institutional-grade quantitative tools and make them accessible. Modern markets do not move on news stories or basic charts; they are driven by the mechanical hedging flows of market makers and by macroeconomic cycles. This website serves as a repository for my research, tools, and publications.
 
 ---
 
@@ -25,17 +25,20 @@ At Dashboard Options, we analyze the structural forces of option flow. By tracki
 *   **Vanna & Charm**: Modeling how changing implied volatility and time decay alter market dealer delta positions.
 *   **Implied Volatility (IV) Surfaces**: Extracting real market expectations from option pricing anomalies.
 
-### 🌍 Global Macro & Geopolitics
-I study the geopolitical risk factors that dictate capital flows:
-*   **Energy & Resource Security**: Modeling conflicts, maritime blockades, and logistics choke points (e.g., Strait of Hormuz, Bab-el-Mandeb).
-*   **Military Technology**: Investigating electronic warfare capabilities, hypersonic ballistic systems, and satellite technology shifts.
-*   **Monetary & Credit Cycles**: Monitoring central bank balance sheets, private credit expansion, and sovereign debt risks.
+### 🤖 AI & Data Engineering
+I build the software layer behind quantitative research:
+*   **High-Performance Data Pipelines**: Python, Polars, NumPy, Numba, and C++ for fast market-data processing.
+*   **Interactive Analytics**: React, Plotly, and Streamlit dashboards for real-time options analytics.
+*   **Financial AI**: LLM and RAG tooling over financial research and structured market data.
+
+### 🌍 Global Macro
+*   **Monetary & Credit Cycles**: Monitoring central bank policy, bond yields, FX, and funding markets.
 
 ---
 
 ## Professional & Academic Rigor
 
-All articles, guides, and analytical papers published here follow strict research standards. By combining quantitative data engineering (using tools like Python, Rust, and advanced database architecture) with classical geopolitical modeling, my aim is to uncover structural truths before they manifest in price movements.
+All articles, guides, and analytical papers published here follow strict research standards. By combining quantitative data engineering (using tools like Python, Rust, and advanced database architecture) with macroeconomic modeling, my aim is to uncover structural truths before they manifest in price movements.
 
 ---
 
@@ -44,7 +47,7 @@ All articles, guides, and analytical papers published here follow strict researc
 If you are interested in collaboration, academic research, or options intelligence, you can find me across my official channels:
 
 *   **Email**: [research@khalidnaami.com](mailto:research@khalidnaami.com)
-*   **Personal X (Daily Analysis & Newsletter)**: [@khalidnaami0](https://x.com/khalidnaami0)
+*   **Personal X**: [@khalidnaami0](https://x.com/khalidnaami0)
 *   **Dashboard Options X**: [@DashboardOption](https://x.com/DashboardOption)
 *   **YouTube**: [Khalid Naami Channel](https://www.youtube.com/@khalid-naami)
 

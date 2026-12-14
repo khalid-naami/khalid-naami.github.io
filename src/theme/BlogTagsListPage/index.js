@@ -8,11 +8,11 @@ export default function BlogTagsListPageWrapper(props) {
       <Head>
         <meta
           name="description"
-          content="Browse all blog tags. Find articles on options trading, gamma exposure, quantitative finance, geopolitics, and market analysis."
+          content="Browse all blog tags. Find articles on options trading, gamma exposure, quantitative finance, Python, AI, and macro analysis."
         />
         <meta
           property="og:description"
-          content="Browse all blog tags. Find articles on options trading, gamma exposure, quantitative finance, geopolitics, and market analysis."
+          content="Browse all blog tags. Find articles on options trading, gamma exposure, quantitative finance, Python, AI, and macro analysis."
         />
         <meta property="og:title" content="Research Topics & Blog Tags | Khalid Naami" />
         <title>Research Topics & Blog Tags | Khalid Naami</title>

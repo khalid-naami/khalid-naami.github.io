@@ -10,7 +10,7 @@ export default function Subscribe(): JSX.Element {
   return (
     <Layout
       title="Subscribe"
-      description="Join the community of elite traders and researchers. Subscribe to Khalid Naami's updates for deep dives into quantitative finance and strategic geopolitics."
+      description="Join the community of elite traders and researchers. Subscribe to Khalid Naami's updates for deep dives into quantitative finance, AI, and data engineering."
     >
       <Head>
         <meta name="robots" content="noindex" />

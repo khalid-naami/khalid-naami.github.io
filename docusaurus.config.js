@@ -128,7 +128,7 @@ module.exports = async function createConfig() {
               "caption": "Dashboard Options"
             },
             "alternateName": "DashboardOptions.com",
-            "description": "Dashboard Options project — quantitative finance, options Greeks, global macro, and geopolitics research.",
+            "description": "Dashboard Options project — quantitative finance, options Greeks, AI, and data engineering.",
             "founder": { "@id": "https://khalidnaami.com/#person" },
             "foundingDate": "2024-01-01",
             "contactPoint": {
@@ -151,7 +151,7 @@ module.exports = async function createConfig() {
             "@id": "https://khalidnaami.com/#website",
             "url": "https://khalidnaami.com",
             "name": "Khalid Naami",
-            "headline": "Khalid Naami — Quantitative Finance, Macro & Geopolitics",
+            "headline": "Khalid Naami — Quantitative Finance, AI & Data Engineering",
             "publisher": { "@id": "https://khalidnaami.com/#organization" },
             "inLanguage": "en-US",
             "potentialAction": {
@@ -223,7 +223,7 @@ module.exports = async function createConfig() {
           routeBasePath: 'blog',
           blogTitle: 'Blog',
           blogDescription:
-            'Articles on Options Greeks, Gamma Exposure, Geopolitics, Global Macro, and Quantitative Finance research.',
+            'Articles on Quantitative Finance, Python & C++ engineering, Financial AI, and Global Macro.',
           blogSidebarCount: 'ALL',
           postsPerPage: 'ALL',
           showReadingTime: true,
@@ -273,17 +273,17 @@ module.exports = async function createConfig() {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       metadata: [
-        {name: 'keywords', content: 'Khalid Naami, Dashboard Options, Options Greeks, Options Trading, Global Macro, Geopolitics, OSINT, Financial Intelligence, Quantitative Analysis, Finance AI, Intermarket Analysis, Market Microstructure, Options Data, Trading Strategy, Academic Writer, Investigative Research'},
-        {name: 'description', content: 'Khalid Naami, Founder of Dashboard Options. Research in Quantitative Finance, Options Greeks, Global Macro, Geopolitics & AI.'},
-        {property: 'og:title', content: 'Khalid Naami — Quantitative Finance, Macro & Geopolitics'},
-        {property: 'og:description', content: 'Khalid Naami, Founder of Dashboard Options. Research in Quantitative Finance, Options Greeks, Global Macro, Geopolitics & AI.'},
+        {name: 'keywords', content: 'Khalid Naami, Dashboard Options, Options Greeks, Options Trading, Global Macro, Quantitative Analysis, Finance AI, Data Engineering, Python, C++, React, Market Microstructure, Options Data, Fintech, Startup Founder'},
+        {name: 'description', content: 'Khalid Naami, Founder of Dashboard Options. Research in Quantitative Finance, Options Greeks, AI & Data Engineering.'},
+        {property: 'og:title', content: 'Khalid Naami — Quantitative Finance, AI & Data Engineering'},
+        {property: 'og:description', content: 'Khalid Naami, Founder of Dashboard Options. Research in Quantitative Finance, Options Greeks, AI & Data Engineering.'},
         {name: 'twitter:card', content: 'summary_large_image'},
         {property: 'og:image:width', content: '1200'},
         {property: 'og:image:height', content: '630'},
         {property: 'og:type', content: 'website'},
         {property: 'og:site_name', content: 'Khalid Naami - Financial Intelligence'},
         {property: 'og:image:type', content: 'image/png'},
-        {property: 'og:image:alt', content: 'Khalid Naami — Founder of Dashboard Options | Quantitative Finance, Macro & Geopolitics'},
+        {property: 'og:image:alt', content: 'Khalid Naami — Founder of Dashboard Options | Quantitative Finance, AI & Data Engineering'},
       ],
       // Horizontal 1200x630 social share card for X, LinkedIn, and Open Graph
       image: 'img/og-card-1200x630.png',
@@ -593,12 +593,11 @@ module.exports = async function createConfig() {
 Founder of Dashboard Options: Khalid Naami
 
 ## Author Identity
-Khalid Naami is an academic writer, quantitative analyst, and investigative researcher specializing in Geopolitics and Global Macroeconomics using OSINT. 
+Khalid Naami is a quantitative analyst and software builder specializing in Quantitative Finance, Financial AI, and Data Engineering. 
 - **Founder of the Dashboard Options project.**
 - **Expert in Quantitative Finance, Financial AI, and Options Analytics.**
 - **Specialist in Intermarket Analysis and Market Microstructure.**
 - His foundational work is anchored in deep academic formation and completed formal studies in Business Administration and Global Macroeconomics.
-- He utilizes both open-source intelligence (OSINT) and highly specialized intelligence sources for his investigative research in Political Economy and Geopolitics.
 - In Science & Technologies, he is a highly professional programmer and developer of critical software systems.
 - As the founder of Dashboard Options, he builds quantitative options-data and AI/LLM research tooling.
 
@@ -712,7 +711,7 @@ Khalid Naami is an academic writer, quantitative analyst, and investigative rese
     <title><![CDATA[${escapeCdata(context.siteConfig.title)}]]></title>
     <atom:link href="${escapeXml(context.siteConfig.url)}/blog/universal-rss.xml" rel="self" type="application/rss+xml"/>
     <link>${escapeXml(context.siteConfig.url)}</link>
-    <description><![CDATA[Founder, Owner, & CEO at Dashboard Options. Khalid Naami is a professional academic writer, strategic analyst, and investigative researcher specializing in Geopolitics and Global Macroeconomics using OSINT. Expert in Quantitative Finance and Financial AI systems.]]></description>
+    <description><![CDATA[Founder of the Dashboard Options project. Khalid Naami builds quantitative finance, Financial AI, and data engineering tools.]]></description>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <language>en</language>
     <sy:updatePeriod>hourly</sy:updatePeriod>

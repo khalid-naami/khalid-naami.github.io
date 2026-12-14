@@ -55,7 +55,7 @@ export default function BlogListPageWrapper(props) {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Khalid Naami's Blog & Strategic Analysis",
-            "description": "Explore in-depth market insights, global macroeconomics, technology trends, political economy, geopolitics, mysterious historical events, and breaking news now.",
+            "description": "Explore in-depth quantitative finance, software engineering, financial AI, and global macroeconomics.",
             "url": "https://khalidnaami.com/blog",
             "about": [
               {
@@ -67,21 +67,6 @@ export default function BlogListPageWrapper(props) {
                 "@type": "CreativeWorkSeries",
                 "name": "Global Economy",
                 "description": "Global Macroeconomics"
-              },
-              {
-                "@type": "CreativeWorkSeries",
-                "name": "Political Economy",
-                "description": "Geopolitics & Hidden Markets"
-              },
-              {
-                "@type": "CreativeWorkSeries",
-                "name": "Facts and events",
-                "description": "Mysterious Events & Historical Passages"
-              },
-              {
-                "@type": "CreativeWorkSeries",
-                "name": "Breaking news",
-                "description": "Urgent Updates & Latest Developments"
               }
             ]
           })}

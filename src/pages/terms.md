@@ -12,7 +12,7 @@ Welcome to the personal website of **Khalid Naami** (Founder of Dashboard Option
 ---
 
 ## 1. Description of Services
-The Site serves as a personal research archive, academic library, and publication platform. The content provided includes quantitative options analytics, global macroeconomic analysis, geopolitical research, and mathematical modeling (collectively referred to as "Content").
+The Site serves as a personal research archive, academic library, and publication platform. The content provided includes quantitative options analytics, global macroeconomic analysis, software engineering, and mathematical modeling (collectively referred to as "Content").
 
 ---
 

@@ -65,7 +65,7 @@ The labor market's temporary bump in late 2024 and early 2025 was artificial. It
 This created a temporary spike in the data, giving the illusion of a floor. But front-loading simply borrows demand from the future. Now, that future has arrived, and the payback is visible:
 1.  **Small Business Retrenchment**: The NFIB small business survey shows the share of firms planning to hire fell to **9%**—the lowest since May 2020.
 2.  **CEO Stagnation**: The Conference Board's CEO Confidence index fell below 50, with half of CEOs reporting worsening conditions.
-3.  **Hiring Freeze**: As explored in our analysis of the [Microsoft layoffs](/blog/microsoft-layoffs-ai-excuse-hiring-freeze), companies are pausing actual hiring, leaving ghost listings online while freezing headcount.
+3.  **Hiring Freeze**: As explored in our analysis of the Microsoft layoffs, companies are pausing actual hiring, leaving ghost listings online while freezing headcount.
 
 ---
 

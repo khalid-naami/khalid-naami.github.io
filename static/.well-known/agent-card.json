@@ -1,6 +1,6 @@
 {
   "name": "Khalid Naami Research Archive",
-  "description": "Personal website and independent research archive of Khalid Naami, Founder of the Dashboard Options project, covering Quantitative Finance, Options Greeks, Global Macroeconomics, Geopolitics (OSINT), and Financial AI.",
+  "description": "Personal website and independent research archive of Khalid Naami, Founder of the Dashboard Options project, covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.",
   "url": "https://khalidnaami.com",
   "version": "7.0.0",
   "provider": {
@@ -18,12 +18,12 @@
   "skills": [
     {
       "id": "research-archive-lookup",
-      "name": "Quantitative Finance, Macro & Geopolitics Research",
-      "description": "Access curated articles, structured metadata, and LLM-ready summaries covering Options Greeks, Gamma Exposure, global macroeconomics, geopolitics, and financial AI.",
-      "tags": ["quantitative-finance", "options-greeks", "macroeconomics", "geopolitics", "osint", "financial-ai"],
+      "name": "Quantitative Finance, AI & Data Engineering Research",
+      "description": "Access curated articles, structured metadata, and LLM-ready summaries covering Options Greeks, Gamma Exposure, Python & C++ engineering, global macroeconomics, and financial AI.",
+      "tags": ["quantitative-finance", "options-greeks", "macroeconomics", "data-engineering", "financial-ai"],
       "examples": [
         "Summarize Khalid Naami's research on Gamma Exposure and Options Greeks",
-        "List recent macroeconomic and geopolitical research articles from khalidnaami.com"
+        "List recent quantitative finance and engineering articles from khalidnaami.com"
       ]
     }
   ],
