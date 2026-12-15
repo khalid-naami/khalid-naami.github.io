@@ -85,4 +85,3 @@ If policy makers mistake a supply-side energy shock for broad-based inflation, t
 *This analysis is part of our Global Macro series, focusing on credit markets, central bank policy, and systemic consumer cycles.*
 
 ---
-_Monitor global macroeconomic indicators, options volume, and liquidity regimes in real-time with [Dashboard Options](https://dashboardoptions.com/)._

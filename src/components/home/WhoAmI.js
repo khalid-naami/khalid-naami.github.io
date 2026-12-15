@@ -6,10 +6,10 @@ function WhoAmI({ level = 2 }) {
     <Section title="Who am I?" level={level}>
       <div className="text-xl text-center max-w-3xl mx-auto">
         <p>
-          <strong>Khalid Naami, Founder of the <a href="https://x.com/DashboardOption" target="_blank" rel="noopener noreferrer">Dashboard Options</a> project.</strong>
+          <strong>Khalid Naami, Founder of <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer">KRONVEX</a>.</strong>
         </p>
         <p className="text-base mt-2 opacity-85">
-          Dashboard Options project — quantitative finance, options Greeks, AI, and data engineering.
+          Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
         </p>
       </div>
       
@@ -26,7 +26,7 @@ function WhoAmI({ level = 2 }) {
             <img
               className="rounded-xl w-[220px] h-[300px] object-cover"
               src="/img/khalid_profile.webp"
-              alt="Khalid Naami - Founder of Dashboard Options"
+              alt="Khalid Naami - Founder of KRONVEX"
               width={220}
               height={300}
               style={{ aspectRatio: '220/300' }}
@@ -63,7 +63,7 @@ function WhoAmI({ level = 2 }) {
         <img
           className="rounded-xl max-h-[300px] w-[220px] object-cover shadow-lg"
           src="/img/khalid_profile.webp"
-          alt="Khalid Naami - Founder of Dashboard Options"
+          alt="Khalid Naami - Founder of KRONVEX"
           width={220}
           height={300}
           style={{ aspectRatio: '220/300' }}

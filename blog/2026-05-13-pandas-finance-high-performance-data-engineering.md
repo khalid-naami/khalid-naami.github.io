@@ -12,7 +12,7 @@ schema_type: [TechArticle, NewsArticle]
 
 # Pandas for Finance: High-Performance Data Engineering
 
-If <a href="/blog/python-for-finance-data-analysis-guide" target="_blank">Python</a> is the language of quantitative finance, then **Pandas** is its most powerful vocabulary. Building institutional-grade platforms like [**Dashboard Options**](https://dashboardoptions.com/) requires the ability to process and analyze millions of data points with millisecond precision.
+If <a href="/blog/python-for-finance-data-analysis-guide" target="_blank">Python</a> is the language of quantitative finance, then **Pandas** is its most powerful vocabulary. Building institutional-grade platforms like [**KRONVEX**](https://kronvex.org/) requires the ability to process and analyze millions of data points with millisecond precision.
 
 ![Architectural Overview of High-Performance Data Engineering with Pandas DataFrames](/img/pandas.webp)
 
@@ -58,7 +58,7 @@ Pandas doesn't work in isolation. It is the "bridge" that connects our entire te
 
 ## Conclusion
 
-Understanding Pandas is the first step toward becoming a professional quantitative analyst. It provides the speed and flexibility needed to navigate the complexities of modern financial markets. At **Dashboard Options**, Pandas is the heartbeat of our data engine.
+Understanding Pandas is the first step toward becoming a professional quantitative analyst. It provides the speed and flexibility needed to navigate the complexities of modern financial markets. At **KRONVEX**, Pandas is the heartbeat of our data engine.
 
 ---
 _Note: This article is part of our Science and Technologies series, focusing on the quantitative foundations of modern trading._

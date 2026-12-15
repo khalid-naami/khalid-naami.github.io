@@ -157,7 +157,7 @@ function generateRss() {
     <channel>
         <title>Khalid Naami - Strategic Analysis &amp; Financial Intelligence</title>
         <link>${SITE_URL}</link>
-        <description>${escapeXml('Professional insights into Science & Technology, Dashboard Options, Daily Analysis, Global Economy, and Political Economy by Khalid Naami.')}</description>
+        <description>${escapeXml('Professional insights into Science & Technology and Global Economy by Khalid Naami.')}</description>
         <language>en</language>
         ${itemsXml}
     </channel>

@@ -6,7 +6,7 @@ const data = [
 		title: "Intuitive Interface",
 		subtitle: "Flexible Expiration Selection: From the full option complex to near-term 0DTE (zero days to expiration) contracts, we accommodate all trading preferences, allowing you to tailor your approach for different market conditions.",
 		link: "#",
-		magazine: "Dashboard Options Showcase",
+		magazine: "Product Demo",
 		date: "2026-04-11",
 		imgs: ["/img/dashboa_new.webp", "/img/dash_new.webp"],
 		summary: [
@@ -19,7 +19,7 @@ const data = [
 		title: "GEX Dashboard",
 		subtitle: "Real-Time Data: We provide real-time data to keep you informed about the latest market movements in spot price and the associated impact on market structure.",
 		link: "#",
-		magazine: "Dashboard Options Showcase",
+		magazine: "Product Demo",
 		date: "2026-04-11",
 		imgs: ["/img/dashboard_new.webp", "/img/dashboa_new.webp"],
 		summary: [
@@ -32,7 +32,7 @@ const data = [
 		title: "Complete Trading Hub: Institutional Flow & Market Maker Positions",
 		subtitle: "Access to Stocks, ETFs & Crypto: You'll have access to all stocks, ETFs, and cryptocurrencies with an underlying options market. Whether you trade SPX, BTC, or XAU, the entire trading world is at your fingertips.",
 		link: "#",
-		magazine: "Dashboard Options Showcase",
+		magazine: "Product Demo",
 		date: "2026-04-10",
 		img: "/img/chart3_new.webp",
 		summary: [

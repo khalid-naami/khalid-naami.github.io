@@ -90,4 +90,3 @@ As refinancing costs remain high and corporate earnings feel the pinch of demand
 *This analysis is part of our Global Macro series, focusing on shadow banking plumbing, credit cycles, and corporate debt markets.*
 
 ---
-_Monitor global macroeconomic indicators, options volume, and liquidity regimes in real-time with [Dashboard Options](https://dashboardoptions.com/)._

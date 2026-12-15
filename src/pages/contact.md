@@ -1,6 +1,6 @@
 ---
 title: Contact Support
-description: "Contact Khalid Naami for support, inquiries, or feedback on Dashboard Options and quantitative finance research."
+description: "Contact Khalid Naami for support, inquiries, or feedback on KRONVEX and quantitative finance research."
 hide_table_of_contents: true
 ---
 
@@ -12,10 +12,12 @@ We value your feedback, questions, and business inquiries. Whether you have a qu
 
 The best and fastest way to reach out is via email. We strive to respond to all legitimate inquiries within 48-72 business hours.
 
-📧 **Email Support:** [research@khalidnaami.com](mailto:research@khalidnaami.com)
+📧 **Personal & Research:** [research@khalidnaami.com](mailto:research@khalidnaami.com)
+
+🏢 **KRONVEX (company inquiries):** [research@kronvex.org](mailto:research@kronvex.org) · [kronvex.org](https://kronvex.org)
 
 ## Other Ways to Connect
 You can also connect with us or follow our latest updates on our social media platforms:
 - **X (Twitter):** [@khalidnaami0](https://x.com/khalidnaami0)
 
-Thank you for visiting Dashboard Options and Khalid Naami's official website!
+Thank you for visiting Khalid Naami's official website!

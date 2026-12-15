@@ -118,4 +118,3 @@ The housing market is not saying everything's going to crash tomorrow, but it is
 
 ---
 
-_Monitor global macroeconomic indicators, options volume, and liquidity regimes in real-time with [Dashboard Options](https://dashboardoptions.com/)._

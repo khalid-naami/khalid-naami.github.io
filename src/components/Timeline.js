@@ -13,8 +13,8 @@ const journeyData = [
   },
   {
     year: 2026,
-    icon: "📈",
-    description: <>Announced Dashboard Options to the world for use in market analysis.</>
+    icon: "🚀",
+    description: <>Founded <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer">KRONVEX</a> to build cross-platform apps, market intelligence, and mission-critical AI.</>
   },
   {
     year: 2024,

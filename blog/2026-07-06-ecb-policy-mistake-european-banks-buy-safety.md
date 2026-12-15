@@ -77,4 +77,3 @@ The massive bond-buying program by European banks and the inversion of the Eurib
 *This analysis is part of our Global Macro series, focusing on credit markets, European banking plumbing, and central bank policy.*
 
 ---
-_Monitor global macroeconomic indicators, options volume, and liquidity regimes in real-time with [Dashboard Options](https://dashboardoptions.com/)._

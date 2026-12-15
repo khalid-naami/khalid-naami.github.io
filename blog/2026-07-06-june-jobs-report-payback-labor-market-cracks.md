@@ -79,4 +79,3 @@ The temporary lift from front-loading has faded, and the economy is reverting to
 *This analysis is part of our Global Macro series, focusing on labor market plumbing, revisions, and consumer spending cycles.*
 
 ---
-_Monitor global macroeconomic indicators, options volume, and liquidity regimes in real-time with [Dashboard Options](https://dashboardoptions.com/)._

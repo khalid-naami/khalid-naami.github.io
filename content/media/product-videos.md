@@ -1,6 +1,6 @@
 ---
 title: Product videos
-description: "Watch demonstrations of Dashboard Options tools, including 3D Gamma Surfaces and advanced quantitative analytics platforms."
+description: "Watch demonstrations of quantitative analytics tools, including 3D Gamma Surfaces and advanced quantitative analytics platforms."
 sidebar_position: 4
 ---
 

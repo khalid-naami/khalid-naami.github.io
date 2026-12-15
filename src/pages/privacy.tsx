@@ -5,7 +5,7 @@ export default function PrivacyPolicy() {
   return (
     <Layout
       title="Privacy Policy — GDPR & Data Safety"
-      description="Privacy Policy for Khalid Naami's Personal Website and Dashboard Options. GDPR, LGPD, and COPPA compliant.">
+      description="Privacy Policy for Khalid Naami's Personal Website. GDPR, LGPD, and COPPA compliant.">
       <main className="container margin-vert--xl">
         <div className="row">
           <div className="col col--8 col--offset-2">
@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
             <section className="margin-bottom--lg">
               <h2>1. Introduction</h2>
               <p>
-                Welcome to the personal website of <strong>Khalid Naami</strong> (Founder of Dashboard Options). 
+                Welcome to the personal website of <strong>Khalid Naami</strong> (Founder of KRONVEX). 
                 Your privacy is of paramount importance to us. This Privacy Policy outlines the types of personal information 
                 that is received, collected, and processed, and how we protect your data in compliance with global standards, 
                 including the General Data Protection Regulation (GDPR), the Brazilian General Data Protection Law (LGPD), and the Children's Online Privacy Protection Act (COPPA).

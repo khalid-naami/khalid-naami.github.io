@@ -1,13 +1,13 @@
 ---
 title: Terms of Service
-description: Read the Terms of Service for Khalid Naami's Personal Website and Dashboard Options publications.
+description: Read the Terms of Service for Khalid Naami's Personal Website and publications.
 ---
 
 # Terms of Service
 
 *Last Updated: July 24, 2026*
 
-Welcome to the personal website of **Khalid Naami** (Founder of Dashboard Options). By accessing or using this website (referred to as the "Site"), you agree to be bound by these Terms of Service (referred to as the "Terms"). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately.
+Welcome to the personal website of **Khalid Naami** (Founder of KRONVEX). By accessing or using this website (referred to as the "Site"), you agree to be bound by these Terms of Service (referred to as the "Terms"). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately.
 
 ---
 
@@ -25,7 +25,7 @@ All Content published on this Site is for **educational, analytical, and researc
 ---
 
 ## 3. Intellectual Property Rights
-Unless otherwise stated, all Content, graphics, mathematical models, code snippets, logos, and layout designs are the exclusive property of **Khalid Naami** and **Dashboard Options** and are protected by international copyright, trademark, and intellectual property laws.
+Unless otherwise stated, all Content, graphics, mathematical models, code snippets, logos, and layout designs are the exclusive property of **Khalid Naami** and are protected by international copyright, trademark, and intellectual property laws.
 *   **Personal Use**: You may read and print Content for your own personal, non-commercial educational use.
 *   **Restrictions**: You may not copy, reproduce, republish, distribute, sell, or license any Content from this Site without explicit written permission.
 
@@ -39,7 +39,7 @@ The Site provides an AI Chat interface (Zoro) powered by local processing.
 ---
 
 ## 5. Limitation of Liability
-To the maximum extent permitted by applicable law, **Khalid Naami**, **Dashboard Options**, and any affiliates shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including but not limited to financial losses, trading losses, loss of profits, or data corruption, arising out of your access to, use of, or inability to use the Site or its Content.
+To the maximum extent permitted by applicable law, **Khalid Naami** and any affiliates shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including but not limited to financial losses, trading losses, loss of profits, or data corruption, arising out of your access to, use of, or inability to use the Site or its Content.
 
 ---
 

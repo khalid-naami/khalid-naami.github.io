@@ -54,15 +54,10 @@ export default function CustomFooter() {
                   <span className="sr-only">Follow Khalid Naami on X</span>
                 </a>
 
-                {/* Dashboard Options Socials */}
-                <a href="https://x.com/DashboardOption" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:opacity-85 hover:scale-110 transition-transform duration-300" title="Dashboard Options X">
-                  <span className="inline-flex flex-col items-center leading-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                    <span className="text-[10px] font-bold mt-0.5">DO</span>
-                  </span>
-                  <span className="sr-only"> — Follow Dashboard Options on X</span>
+                {/* KRONVEX */}
+                <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:opacity-85 hover:scale-110 transition-transform duration-300" title="KRONVEX" aria-label="KRONVEX — company founded by Khalid Naami">
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-md border-2 border-current text-[10px] font-extrabold leading-none" aria-hidden="true">KX</span>
+                  <span className="sr-only">KRONVEX — company founded by Khalid Naami</span>
                 </a>
                 <a href="https://github.com/khalid-naami" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:opacity-85 hover:scale-110 transition-transform duration-300" aria-label="Khalid Naami on GitHub">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

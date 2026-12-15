@@ -3,14 +3,14 @@ import ExperienceList from "../General/ExperienceList";
 
 const data = [
 	{
-		company: "Dashboard Options",
-		title: "Project Founder",
-		link: "https://x.com/DashboardOption",
-		daterange: "2026",
+		company: "KRONVEX",
+		title: "Founder",
+		link: "https://kronvex.org",
+		daterange: "2026 - Present",
 		summary: `
-- Engineered and bootstrapped a premier high-frequency options analytics platform from the ground up, integrating real-time data feeds from **CBOE, OPRA, Binance, and Deribit**.
-- Developed advanced algorithmic models to calculate and visualize **"The Greeks"** (Delta, Gamma, Vega, Theta) with institutional-grade accuracy and sub-millisecond execution speeds.
-- Leveraged the AI revolution to enhance predictive analytics, scaling the platform independently into a global benchmark for volatility analysis.
+- Founded **KRONVEX**, building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
+- Shipping open-source developer tooling: an official **MCP server**, a zero-dependency **CLI**, a public **REST API** (OpenAPI 3.1), and 12 production-ready **AI agent skills**.
+- Building **Dashboard Options** (in development): an options analytics product computing **"The Greeks"** (Delta, Gamma, Vanna, Charm) from **CBOE, OPRA, Binance, and Deribit** data.
 		`,
 	},
 	{

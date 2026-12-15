@@ -48,7 +48,7 @@ export default function BlogAuthorsListPage({authors, sidebar}) {
       <BlogLayout sidebar={sidebar}>
         <Heading as="h1">{heading}</Heading>
         <p className="margin-top--md">
-          This research archive is authored and curated by Khalid Naami, Founder of the Dashboard Options project. Published analyses cover Quantitative Finance, Options Greeks (Delta, Gamma, Vanna, and Charm), Financial AI, Data Engineering, and Global Macroeconomics, combining open-source data engineering with independent market microstructure research.
+          This research archive is authored and curated by Khalid Naami, Founder of KRONVEX. Published analyses cover Quantitative Finance, Options Greeks (Delta, Gamma, Vanna, and Charm), Financial AI, Data Engineering, and Global Macroeconomics, combining open-source data engineering with independent market microstructure research.
         </p>
         <AuthorsList authors={authors} />
       </BlogLayout>

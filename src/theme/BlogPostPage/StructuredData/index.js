@@ -29,11 +29,11 @@ export default function BlogPostStructuredData() {
     publisher: structuredData.publisher || {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
-      name: 'Dashboard Options',
-      url: siteUrl,
+      name: 'KRONVEX',
+      url: 'https://kronvex.org',
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}/img/zoro-internal.webp`,
+        url: 'https://kronvex.org/kronvex-logo-512.webp',
       },
     },
   };

@@ -1,13 +1,13 @@
 ---
 title: About Khalid Naami
-description: Learn about Khalid Naami, Founder of Dashboard Options, quantitative finance builder, and AI & data engineer.
+description: Learn about Khalid Naami, Founder of KRONVEX, quantitative finance builder, and AI & data engineer.
 ---
 
 # About Khalid Naami
 
 Welcome to the digital library and research hub of **Khalid Naami**. 
 
-I am a quantitative analyst and software builder. As the **Founder of Dashboard Options**, my work bridges complex market microstructure, options theory, AI, and modern data engineering.
+I am a quantitative analyst and software builder. As the **Founder of [KRONVEX](https://kronvex.org)**, my work bridges complex market microstructure, options theory, AI, and modern data engineering.
 
 ---
 
@@ -20,7 +20,7 @@ My goal is to build institutional-grade quantitative tools and make them accessi
 ## Areas of Expertise
 
 ### 📈 Quantitative Finance & Option Greeks
-At Dashboard Options, we analyze the structural forces of option flow. By tracking:
+At KRONVEX, we analyze the structural forces of option flow. By tracking:
 *   **Gamma Exposure (GEX)**: Understanding how dealer hedging anchors or accelerates market volatility.
 *   **Vanna & Charm**: Modeling how changing implied volatility and time decay alter market dealer delta positions.
 *   **Implied Volatility (IV) Surfaces**: Extracting real market expectations from option pricing anomalies.
@@ -48,7 +48,7 @@ If you are interested in collaboration, academic research, or options intelligen
 
 *   **Email**: [research@khalidnaami.com](mailto:research@khalidnaami.com)
 *   **Personal X**: [@khalidnaami0](https://x.com/khalidnaami0)
-*   **Dashboard Options X**: [@DashboardOption](https://x.com/DashboardOption)
+*   **KRONVEX**: [kronvex.org](https://kronvex.org) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
 *   **YouTube**: [Khalid Naami Channel](https://www.youtube.com/@khalid-naami)
 
 For administrative or general inquiries, feel free to contact me via email or my social media profiles.

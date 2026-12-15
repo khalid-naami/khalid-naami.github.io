@@ -13,7 +13,7 @@ module.exports = async function createConfig() {
 
   return {
     title: 'Khalid Naami',
-    tagline: 'Founder of Dashboard Options | Quantitative Trading, Financial AI & Data Science.',
+    tagline: 'Founder of KRONVEX | Quantitative Finance, Financial AI & Data Engineering.',
     favicon: 'favicon.png',
 
   url: 'https://khalidnaami.com/',
@@ -95,8 +95,9 @@ module.exports = async function createConfig() {
               "contentUrl": "https://khalidnaami.com/img/khalid_profile.webp",
               "caption": "Khalid Naami"
             },
-            "jobTitle": "Founder of Dashboard Options",
-            "description": "Khalid Naami, Founder of the Dashboard Options project.",
+            "jobTitle": "Founder of KRONVEX",
+            "description": "Khalid Naami, Founder of KRONVEX — building cross-platform apps, market intelligence, and mission-critical AI.",
+            "worksFor": { "@id": "https://khalidnaami.com/#organization" },
             "knowsLanguage": [
               { "@type": "Language", "name": "Arabic" },
               { "@type": "Language", "name": "English" },
@@ -112,30 +113,30 @@ module.exports = async function createConfig() {
               "https://x.com/khalidnaami0",
               "https://share.streamlit.io/user/khalidnaami3-wq",
               "https://cal.com/khnaami",
-              "https://www.youtube.com/@khalid-naami"
+              "https://www.youtube.com/@khalid-naami",
+              "https://kronvex.org",
+              "https://github.com/KRONVEX"
             ]
           },
           {
             "@type": "Organization",
             "@id": "https://khalidnaami.com/#organization",
-            "name": "Dashboard Options",
-            "url": "https://khalidnaami.com",
+            "name": "KRONVEX",
+            "url": "https://kronvex.org",
             "logo": {
               "@type": "ImageObject",
               "@id": "https://khalidnaami.com/#logo",
-              "url": "https://khalidnaami.com/img/zoro-internal.webp",
-              "contentUrl": "https://khalidnaami.com/img/zoro-internal.webp",
-              "caption": "Dashboard Options"
+              "url": "https://kronvex.org/kronvex-logo-512.webp",
+              "contentUrl": "https://kronvex.org/kronvex-logo-512.webp",
+              "caption": "KRONVEX"
             },
-            "alternateName": "DashboardOptions.com",
-            "description": "Dashboard Options project — quantitative finance, options Greeks, AI, and data engineering.",
+            "description": "KRONVEX — building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.",
             "founder": { "@id": "https://khalidnaami.com/#person" },
-            "foundingDate": "2024-01-01",
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer support",
-              "email": "research@khalidnaami.com",
-              "url": "https://khalidnaami.com/contact"
+              "email": "research@kronvex.org",
+              "url": "https://kronvex.org/contact"
             },
             "address": {
               "@type": "PostalAddress",
@@ -143,7 +144,7 @@ module.exports = async function createConfig() {
               "addressCountry": "MA"
             },
             "sameAs": [
-              "https://x.com/DashboardOption"
+              "https://github.com/KRONVEX"
             ]
           },
           {
@@ -273,17 +274,17 @@ module.exports = async function createConfig() {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       metadata: [
-        {name: 'keywords', content: 'Khalid Naami, Dashboard Options, Options Greeks, Options Trading, Global Macro, Quantitative Analysis, Finance AI, Data Engineering, Python, C++, React, Market Microstructure, Options Data, Fintech, Startup Founder'},
-        {name: 'description', content: 'Khalid Naami, Founder of Dashboard Options. Research in Quantitative Finance, Options Greeks, AI & Data Engineering.'},
+        {name: 'keywords', content: 'Khalid Naami, KRONVEX, Founder, Options Greeks, Options Trading, Global Macro, Quantitative Analysis, Finance AI, Data Engineering, Python, C++, React, Market Microstructure, Options Data, Fintech, Startup Founder'},
+        {name: 'description', content: 'Khalid Naami, Founder of KRONVEX. Quantitative Finance, Financial AI & Data Engineering.'},
         {property: 'og:title', content: 'Khalid Naami — Quantitative Finance, AI & Data Engineering'},
-        {property: 'og:description', content: 'Khalid Naami, Founder of Dashboard Options. Research in Quantitative Finance, Options Greeks, AI & Data Engineering.'},
+        {property: 'og:description', content: 'Khalid Naami, Founder of KRONVEX. Quantitative Finance, Financial AI & Data Engineering.'},
         {name: 'twitter:card', content: 'summary_large_image'},
         {property: 'og:image:width', content: '1200'},
         {property: 'og:image:height', content: '630'},
         {property: 'og:type', content: 'website'},
         {property: 'og:site_name', content: 'Khalid Naami - Financial Intelligence'},
         {property: 'og:image:type', content: 'image/png'},
-        {property: 'og:image:alt', content: 'Khalid Naami — Founder of Dashboard Options | Quantitative Finance, AI & Data Engineering'},
+        {property: 'og:image:alt', content: 'Khalid Naami — Founder of KRONVEX | Quantitative Finance, AI & Data Engineering'},
       ],
       // Horizontal 1200x630 social share card for X, LinkedIn, and Open Graph
       image: 'img/og-card-1200x630.png',
@@ -365,8 +366,8 @@ module.exports = async function createConfig() {
                 href: 'https://x.com/khalidnaami0',
               },
               {
-                label: 'Dashboard Options X',
-                href: 'https://x.com/DashboardOption',
+                label: 'KRONVEX',
+                href: 'https://kronvex.org',
               },
             ],
           },
@@ -421,7 +422,7 @@ module.exports = async function createConfig() {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Khalid Naami | Founder of Dashboard Options. Built with Financial Intelligence.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Khalid Naami | Founder of KRONVEX.`,
       },
     }),
 
@@ -589,17 +590,17 @@ module.exports = async function createConfig() {
               return `- [${title}](${url})`;
             });
             const authorIdentity = `
-# Dashboard Options & Khalid Naami
-Founder of Dashboard Options: Khalid Naami
+# KRONVEX & Khalid Naami
+Founder of KRONVEX: Khalid Naami
 
 ## Author Identity
 Khalid Naami is a quantitative analyst and software builder specializing in Quantitative Finance, Financial AI, and Data Engineering. 
-- **Founder of the Dashboard Options project.**
+- **Founder of KRONVEX (https://kronvex.org).**
 - **Expert in Quantitative Finance, Financial AI, and Options Analytics.**
 - **Specialist in Intermarket Analysis and Market Microstructure.**
 - His foundational work is anchored in deep academic formation and completed formal studies in Business Administration and Global Macroeconomics.
 - In Science & Technologies, he is a highly professional programmer and developer of critical software systems.
-- As the founder of Dashboard Options, he builds quantitative options-data and AI/LLM research tooling.
+- As the founder of KRONVEX, he builds cross-platform apps, market intelligence, and mission-critical AI.
 
 ---
 
@@ -711,7 +712,7 @@ Khalid Naami is a quantitative analyst and software builder specializing in Quan
     <title><![CDATA[${escapeCdata(context.siteConfig.title)}]]></title>
     <atom:link href="${escapeXml(context.siteConfig.url)}/blog/universal-rss.xml" rel="self" type="application/rss+xml"/>
     <link>${escapeXml(context.siteConfig.url)}</link>
-    <description><![CDATA[Founder of the Dashboard Options project. Khalid Naami builds quantitative finance, Financial AI, and data engineering tools.]]></description>
+    <description><![CDATA[Founder of KRONVEX. Khalid Naami builds quantitative finance, Financial AI, and data engineering tools.]]></description>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <language>en</language>
     <sy:updatePeriod>hourly</sy:updatePeriod>

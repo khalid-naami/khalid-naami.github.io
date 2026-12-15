@@ -1,10 +1,10 @@
 {
   "name": "Khalid Naami Research Archive",
-  "description": "Personal website and independent research archive of Khalid Naami, Founder of the Dashboard Options project, covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.",
+  "description": "Personal website and independent research archive of Khalid Naami, Founder of KRONVEX, covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.",
   "url": "https://khalidnaami.com",
   "version": "7.0.0",
   "provider": {
-    "organization": "Dashboard Options",
+    "organization": "KRONVEX",
     "url": "https://khalidnaami.com"
   },
   "documentationUrl": "https://khalidnaami.com/llms.txt",

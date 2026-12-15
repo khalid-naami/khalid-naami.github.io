@@ -40,9 +40,9 @@ While Python handles the "brain" of the operation, Streamlit provides the "face.
 2.  **Custom Visualization**: Using integration with [Plotly for interactive data science](/blog/plotly-fintech-interactive-data-science-python), we can create 3D volatility surfaces or interactive payoff diagrams that allow users to simulate complex multi-leg strategies like Iron Condors or Butterfly Spreads.
 3.  **Rapid Prototyping**: In the fast-moving world of finance, an idea that takes weeks to deploy is often obsolete. Streamlit allows us to go from a Jupyter notebook concept to a production-ready dashboard in hours.
 
-## Application in [Dashboard Options](https://dashboardoptions.com/)
+## Application in [KRONVEX](https://kronvex.org/)
 
-In our platform, **Dashboard Options**, we utilize these technologies to process massive amounts of options flow data. Our goal is to reveal the "hidden plumbing" of the market—the dealer hedging flows that drive price action.
+At **KRONVEX**, we utilize these technologies to process massive amounts of options flow data. Our goal is to reveal the "hidden plumbing" of the market—the dealer hedging flows that drive price action.
 
 ### 1. Visualizing GEX Walls
 
@@ -68,9 +68,9 @@ The process follows a strict hierarchy:
 
 ## Conclusion
 
-The democratization of quantitative finance is here. Tools like Streamlit and Python have removed the barriers to entry, allowing independent researchers and specialized firms to compete with the biggest hedge funds. At **Dashboard Options**, we remain committed to pushing the boundaries of what is possible with these technologies, providing you with the intelligence needed to navigate today’s complex markets.
+The democratization of quantitative finance is here. Tools like Streamlit and Python have removed the barriers to entry, allowing independent researchers and specialized firms to compete with the biggest hedge funds. At **KRONVEX**, we remain committed to pushing the boundaries of what is possible with these technologies, providing you with the intelligence needed to navigate today’s complex markets.
 
-_Master the markets with the right tools. Explore our advanced analytics at Dashboard Options._
+_Master the markets with the right tools. Explore more at KRONVEX._
 
 ---
 _Note: This article is part of our Science and Technologies series, dedicated to exploring the intersection of modern computing and financial strategy._

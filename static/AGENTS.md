@@ -3,7 +3,7 @@
 This file defines how autonomous AI agents, search crawlers, and research assistants should discover, read, and cite content published on **https://khalidnaami.com**.
 
 ## Site Identity
-- **Author & Owner:** Khalid Naami — Founder of the Dashboard Options project
+- **Author & Owner:** Khalid Naami — Founder of KRONVEX
 - **Scope:** Personal website and research archive covering Quantitative Finance, Options Greeks (Delta, Gamma, Vanna, Charm), Global Macroeconomics, Geopolitics (OSINT), and Financial AI.
 - **Contact:** research@khalidnaami.com
 - **Canonical Origin:** https://khalidnaami.com
