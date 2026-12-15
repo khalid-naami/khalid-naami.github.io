@@ -1,14 +1,14 @@
 # Khalid Naami
 
-**Founder of the Dashboard Options project** — Personal website and independent research archive covering Quantitative Finance, Options Greeks, Global Macroeconomics, Geopolitics (OSINT), and Financial AI.
+**Founder of [KRONVEX](https://kronvex.org)** — Personal website and independent research archive covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.
 
 ## Who am I?
-I am Khalid Naami, Founder of the Dashboard Options project. I publish research and quantitative analysis bridging options market microstructure (Delta, Gamma, Vanna, Charm), global macroeconomic cycles, geopolitical risk analysis, and artificial intelligence.
+I am Khalid Naami, Founder of KRONVEX, a company building cross-platform apps, market intelligence, and mission-critical AI. I publish research and engineering notes on options market microstructure (Delta, Gamma, Vanna, Charm), data engineering, artificial intelligence, and macroeconomic cycles.
 
 ## Core Research Domains
 - **Quantitative Finance & Options Greeks:** Gamma Exposure (GEX), Vanna, Charm, IV surfaces, and dealer hedging mechanics.
 - **Global Macroeconomics:** Sovereign debt, liquidity cycles, credit markets, and central bank policy.
-- **Geopolitics & OSINT:** Energy chokepoints, defense technology shifts, and strategic intermarket impacts.
+- **Data Engineering:** High-performance pipelines with Python, Polars, NumPy, Numba, and C++.
 - **Financial AI & Open Source:** Python, Rust, JavaScript/React data tools, and local RAG workflows.
 
 ## Primary Navigation
@@ -19,6 +19,7 @@ I am Khalid Naami, Founder of the Dashboard Options project. I publish research 
 - [Books Reading List](https://khalidnaami.com/books/to-read)
 - [Resume & Experience](https://khalidnaami.com/resume/experience)
 - [Contact](https://khalidnaami.com/contact) — `research@khalidnaami.com`
+- [KRONVEX](https://kronvex.org) — `research@kronvex.org`
 
 ## Machine-Readable Resources
 - [LLM Summary (`/llms.txt`)](https://khalidnaami.com/llms.txt)
