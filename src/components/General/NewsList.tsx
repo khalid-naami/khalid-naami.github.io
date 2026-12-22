@@ -28,12 +28,12 @@ export default function NewsMentionsList({ news }: NewsMentionsListProps) {
 							{single_news.title}
 						</div>
 						{single_news.subtitle && (
-							<div className="text-sm text-gray-400 mb-3 font-semibold">
+							<div className="text-sm text-gray-800 dark:text-gray-200 mb-3 font-semibold">
 								{single_news.subtitle}
 							</div>
 						)}
 						{single_news.summary && (
-							<ul className="text-gray-300 text-sm list-disc pl-5 mb-4">
+							<ul className="text-black dark:text-white text-sm list-disc pl-5 mb-4">
 								{single_news.summary.map((point, idx) => (
 									<li key={idx} className="mb-1">{point}</li>
 								))}

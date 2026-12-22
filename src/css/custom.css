@@ -8,16 +8,16 @@
 /* Design System Color Palette - Light Mode Default */
 :root {
   /* Core Design System Colors - Light Mode */
-  --ds-black: #1a1a1a;
-  --ds-white: #f8f9fa;
-  --ds-gray-light: #2c3e50;
-  --ds-gray-medium: #5a6c7d;
-  --ds-gray-dark: #1a1a1a;
+  --ds-black: #000000;
+  --ds-white: #ffffff;
+  --ds-gray-light: #111111;
+  --ds-gray-medium: #222222;
+  --ds-gray-dark: #000000;
   --ds-blue-primary: #1e40af;
   --ds-blue-dark: #1e3a8a;
   --ds-blue-light: #3b82f6;
   --ds-blue-accent: #2563eb;
-  --ds-gray-muted: #6c757d;
+  --ds-gray-muted: #333333;
   
   /* Global Theme Colors */
   --background-primary: #ffffff;
@@ -84,14 +84,14 @@
   /* Override Design System Colors for Dark Mode */
   --ds-black: #000000;
   --ds-white: #FFFFFF;
-  --ds-gray-light: #CCCCCC;
-  --ds-gray-medium: #888888;
+  --ds-gray-light: #FFFFFF;
+  --ds-gray-medium: #E5E7EB;
   --ds-gray-dark: #333333;
   --ds-blue-primary: #60a5fa;
   --ds-blue-dark: #3b82f6;
   --ds-blue-light: #93c5fd;
   --ds-blue-accent: #60a5fa;
-  --ds-gray-muted: #AAAAAA;
+  --ds-gray-muted: #D1D5DB;
   
   /* Global Theme Colors - Dark Mode */
   --background-primary: #000000;

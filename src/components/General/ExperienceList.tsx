@@ -39,13 +39,13 @@ export default function ExperienceList({ experience }: ExperienceListProps) {
                 {children}
               </a>
             ),
-            p: ({ children }) => <p className="mb-2 text-gray-700 dark:text-gray-300">{children}</p>,
-            ul: ({ children }) => <ul className="list-disc pl-5 mb-2 text-gray-700 dark:text-gray-300">{children}</ul>,
-            ol: ({ children }) => <ol className="list-decimal pl-5 mb-2 text-gray-700 dark:text-gray-300">{children}</ol>,
-            li: ({ children }) => <li className="mb-1 text-gray-700 dark:text-gray-300">{children}</li>,
-            strong: ({ children }) => <strong className="font-bold text-gray-900 dark:text-gray-100">{children}</strong>,
-            em: ({ children }) => <em className="italic text-gray-700 dark:text-gray-300">{children}</em>,
-            h3: ({ children }) => <h3 className="text-base font-bold mb-2 mt-3 text-gray-900 dark:text-gray-100">{children}</h3>,
+            p: ({ children }) => <p className="mb-2 text-black dark:text-white">{children}</p>,
+            ul: ({ children }) => <ul className="list-disc pl-5 mb-2 text-black dark:text-white">{children}</ul>,
+            ol: ({ children }) => <ol className="list-decimal pl-5 mb-2 text-black dark:text-white">{children}</ol>,
+            li: ({ children }) => <li className="mb-1 text-black dark:text-white">{children}</li>,
+            strong: ({ children }) => <strong className="font-bold text-black dark:text-white">{children}</strong>,
+            em: ({ children }) => <em className="italic text-black dark:text-white">{children}</em>,
+            h3: ({ children }) => <h3 className="text-base font-bold mb-2 mt-3 text-black dark:text-white">{children}</h3>,
           }}
         >
           {markdownText}
