@@ -55,8 +55,14 @@ export default function CustomFooter() {
                 </a>
 
                 {/* KRONVEX */}
-                <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:opacity-85 hover:scale-110 transition-transform duration-300" title="KRONVEX" aria-label="KRONVEX — company founded by Khalid Naami">
-                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-md border-2 border-current text-[10px] font-extrabold leading-none" aria-hidden="true">KX</span>
+                <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center hover:opacity-85 hover:scale-110 transition-transform duration-300" title="KRONVEX" aria-label="KRONVEX — company founded by Khalid Naami">
+                  <img
+                    src="/img/kronvex-logo.webp"
+                    alt="KRONVEX Logo"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 rounded object-contain"
+                  />
                   <span className="sr-only">KRONVEX — company founded by Khalid Naami</span>
                 </a>
                 <a href="https://github.com/khalid-naami" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:opacity-85 hover:scale-110 transition-transform duration-300" aria-label="Khalid Naami on GitHub">
