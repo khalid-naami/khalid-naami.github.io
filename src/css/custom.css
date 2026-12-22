@@ -23,7 +23,7 @@
   --background-primary: #ffffff;
   --background-secondary: #f8f9fa;
   --text-primary: #000000;
-  --text-secondary: #1f2937;
+  --text-secondary: #000000;
   --border-primary: rgba(0, 0, 0, 0.15);
   --border-secondary: rgba(0, 0, 0, 0.1);
   
@@ -97,7 +97,7 @@
   --background-primary: #000000;
   --background-secondary: #0f0f0f;
   --text-primary: #FFFFFF;
-  --text-secondary: #E5E7EB;
+  --text-secondary: #F3F4F6;
   --border-primary: rgba(255, 255, 255, 0.18);
   --border-secondary: rgba(255, 255, 255, 0.12);
   
@@ -188,8 +188,8 @@ h3[class^="anchor"], h3 {
   font-size: var(--ds-font-size-md);
   text-transform: uppercase;
   letter-spacing: var(--ds-letter-spacing);
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-weight: 600;
+  color: var(--text-primary);
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -210,8 +210,8 @@ h5[class^="anchor"], h5 {
   font-size: var(--ds-font-size-xs);
   text-transform: uppercase;
   letter-spacing: var(--ds-letter-spacing);
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 ul {
@@ -337,6 +337,7 @@ blockquote {
 body {
   font-family: var(--ds-font-primary);
   font-size: var(--ds-font-size-md);
+  font-weight: 500;
   line-height: var(--ds-line-height);
   letter-spacing: var(--ds-letter-spacing-normal);
   background-color: var(--background-primary);

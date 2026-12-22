@@ -8,7 +8,7 @@ function WhoAmI({ level = 2 }) {
         <p>
           <strong>Khalid Naami, Founder of <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer">KRONVEX</a>.</strong>
         </p>
-        <p className="text-base mt-2 opacity-85">
+        <p className="text-base mt-2 text-black dark:text-white">
           Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
         </p>
       </div>
