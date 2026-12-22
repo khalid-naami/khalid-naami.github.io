@@ -15,8 +15,9 @@ const LEFT_NAV = [
   { label: 'Books', to: '/books/to-read', match: '/books' },
   { label: 'Media', to: '/media/interviews', match: '/media' },
   { label: 'Resume', to: '/resume/experience', match: '/resume' },
-  { label: 'Blog', to: '/blog', match: '/blog' },
 ];
+
+const CENTER_NAV = { label: 'Blog', to: '/blog', match: '/blog' };
 
 const RIGHT_NAV = [
   { label: 'Intelligence', to: '/intelligence', match: '/intelligence' },
@@ -54,14 +55,14 @@ export default function Layout({ title, description, noFooter = false, children 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--background-primary)] text-[var(--text-primary)]">
       {/* Navbar */}
-      <header className="sticky top-0 z-50 h-[60px] border-b border-[var(--border-primary)] bg-[var(--ifm-navbar-background-color)] backdrop-blur-md">
-        <div className="max-w-[1280px] mx-auto h-full px-4 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 h-[60px] border-b border-[var(--border-primary)] bg-white dark:bg-black text-black dark:text-white">
+        <div className="navbar__inner relative w-full h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           {/* Brand + Left Nav */}
           <div className="flex items-center gap-6">
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-1.5 rounded text-[var(--text-primary)] hover:opacity-80 bg-transparent border-0 cursor-pointer"
+              className="lg:hidden p-1.5 rounded text-black dark:text-white hover:opacity-80 bg-transparent border-0 cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -69,7 +70,7 @@ export default function Layout({ title, description, noFooter = false, children 
 
             <Link
               to="/"
-              className="navbar__brand flex items-center gap-2.5 no-underline text-[var(--text-primary)] font-bold tracking-wider uppercase text-sm"
+              className="navbar__brand flex items-center gap-2.5 !no-underline text-black dark:text-white font-bold tracking-wider text-sm"
             >
               <img
                 src="/img/zoro-internal.webp"
@@ -78,18 +79,18 @@ export default function Layout({ title, description, noFooter = false, children 
                 height={32}
                 className="w-8 h-8 rounded object-cover"
               />
-              <span className="navbar__title">Khalid Naami</span>
+              <span className="navbar__title text-black dark:text-white">Khalid Naami</span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-5" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
               {LEFT_NAV.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`navbar__item text-sm font-medium no-underline transition-colors ${
+                  className={`navbar__item text-sm font-medium !no-underline transition-colors ${
                     isActive(item.match)
                       ? 'text-[var(--ifm-color-primary)] font-semibold'
-                      : 'text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)]'
+                      : 'text-black dark:text-white hover:text-[var(--ifm-color-primary)]'
                   }`}
                 >
                   {item.label}
@@ -98,17 +99,29 @@ export default function Layout({ title, description, noFooter = false, children 
             </nav>
           </div>
 
+          {/* Center Nav: Blog (exact original centered layout on desktop) */}
+          <Link
+            to={CENTER_NAV.to}
+            className={`hidden lg:inline-block navbar__item navbar__center-item text-sm font-medium !no-underline transition-colors ${
+              isActive(CENTER_NAV.match)
+                ? 'text-[var(--ifm-color-primary)] font-semibold'
+                : 'text-black dark:text-white hover:text-[var(--ifm-color-primary)]'
+            }`}
+          >
+            {CENTER_NAV.label}
+          </Link>
+
           {/* Right Nav + Theme Toggle */}
-          <div className="flex items-center gap-5">
-            <nav className="hidden md:flex items-center gap-5" aria-label="Secondary navigation">
+          <div className="flex items-center gap-6">
+            <nav className="hidden lg:flex items-center gap-6" aria-label="Secondary navigation">
               {RIGHT_NAV.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`navbar__item text-sm font-medium no-underline transition-colors ${
+                  className={`navbar__item text-sm font-medium !no-underline transition-colors ${
                     isActive(item.match)
                       ? 'text-[var(--ifm-color-primary)] font-semibold'
-                      : 'text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)]'
+                      : 'text-black dark:text-white hover:text-[var(--ifm-color-primary)]'
                   }`}
                 >
                   {item.label}
@@ -118,17 +131,17 @@ export default function Layout({ title, description, noFooter = false, children 
                 href="https://x.com/khalidnaami0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="navbar__item navbar-newsletter-link inline-flex items-center gap-1 text-sm font-medium no-underline text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)]"
+                className="navbar__item navbar-newsletter-link inline-flex items-center gap-1.5 text-sm font-medium !no-underline text-black dark:text-white hover:text-[var(--ifm-color-primary)]"
               >
+                <ExternalLink size={14} aria-hidden="true" />
                 Newsletter
-                <ExternalLink size={13} aria-hidden="true" />
               </a>
             </nav>
 
             <button
               type="button"
               onClick={toggleColorMode}
-              className="p-2 rounded-lg text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors bg-transparent border-0 cursor-pointer"
+              className="p-2 rounded-lg text-black dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition-colors bg-transparent border-0 cursor-pointer"
               aria-label={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
               title={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
             >
@@ -139,16 +152,16 @@ export default function Layout({ title, description, noFooter = false, children 
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-b border-[var(--border-primary)] bg-[var(--ifm-navbar-background-color)] px-4 py-4 shadow-lg">
+          <div className="lg:hidden border-b border-[var(--border-primary)] bg-white dark:bg-black px-4 py-4 shadow-lg">
             <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
-              {[...LEFT_NAV, ...RIGHT_NAV].map((item) => (
+              {[...LEFT_NAV, CENTER_NAV, ...RIGHT_NAV].map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`navbar__item text-sm py-1.5 px-2 rounded no-underline ${
+                  className={`navbar__item text-sm py-1.5 px-2 rounded !no-underline ${
                     isActive(item.match)
-                      ? 'text-[var(--ifm-color-primary)] font-semibold bg-black/5 dark:bg-white/5'
-                      : 'text-[var(--text-primary)]'
+                      ? 'text-[var(--ifm-color-primary)] font-semibold bg-black/5 dark:bg-white/10'
+                      : 'text-black dark:text-white'
                   }`}
                 >
                   {item.label}
@@ -158,9 +171,9 @@ export default function Layout({ title, description, noFooter = false, children 
                 href="https://x.com/khalidnaami0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="navbar__item text-sm py-1.5 px-2 inline-flex items-center gap-1.5 text-[var(--text-primary)] no-underline"
+                className="navbar__item text-sm py-1.5 px-2 inline-flex items-center gap-1.5 text-black dark:text-white !no-underline"
               >
-                Newsletter <ExternalLink size={13} />
+                <ExternalLink size={14} /> Newsletter
               </a>
             </nav>
           </div>

@@ -20,10 +20,10 @@
   --ds-gray-muted: #6c757d;
   
   /* Global Theme Colors */
-  --background-primary: #f8f9fa;
-  --background-secondary: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #2c3e50;
+  --background-primary: #ffffff;
+  --background-secondary: #f8f9fa;
+  --text-primary: #000000;
+  --text-secondary: #1f2937;
   --border-primary: rgba(0, 0, 0, 0.15);
   --border-secondary: rgba(0, 0, 0, 0.1);
   
@@ -95,11 +95,11 @@
   
   /* Global Theme Colors - Dark Mode */
   --background-primary: #000000;
-  --background-secondary: #111111;
-  --text-primary: #CCCCCC;
-  --text-secondary: #888888;
-  --border-primary: rgba(255, 255, 255, 0.15);
-  --border-secondary: rgba(255, 255, 255, 0.1);
+  --background-secondary: #0f0f0f;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E5E7EB;
+  --border-primary: rgba(255, 255, 255, 0.18);
+  --border-secondary: rgba(255, 255, 255, 0.12);
   
   /* Mission Container Dark Mode Variables */
   --mission-card-bg: #111111;
@@ -146,7 +146,7 @@ h1 {
   align-items: center;
 }
 
-a[href^="http"] {
+a[href^="http"]:not(.navbar__item) {
   text-decoration: underline;
 }
 
