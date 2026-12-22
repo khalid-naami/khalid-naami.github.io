@@ -38,3 +38,5 @@ analytics-key.json
 # Scratch & temporary files
 /scratch
 /static/scripts
+
+/reports

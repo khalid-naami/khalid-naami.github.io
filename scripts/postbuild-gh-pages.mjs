@@ -42,9 +42,10 @@ const escapeXml = (str) =>
   String(str || '').replace(/[<>&"']/g, (m) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[m]));
 const escapeCdata = (str) => String(str || '').replace(/]]>/g, ']]&gt;');
 
-function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null }) {
+function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null, h1 = null, body = null }) {
   const safeTitle = escapeHtml(title);
-  const safeDesc = escapeHtml(description);
+  const trimDesc = (d) => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 155 ? d.slice(0, 152).replace(/\s+\S*$/, '') + '...' : d; };
+  const safeDesc = escapeHtml(trimDesc(description));
   let html = baseHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${safeDesc}" />`)
@@ -55,6 +56,10 @@ function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 
     .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${safeDesc}" />`)
     .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${safeTitle}" />`)
     .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${safeDesc}" />`);
+
+  const pageH1 = escapeHtml(h1 || title.replace(/\s*\|.*$/, ''));
+  const pageBody = body || `<p>${safeDesc}</p>`;
+  html = html.replace(/<article>[\s\S]*?<\/article>/, () => `<article><h1>${pageH1}</h1>${pageBody}</article>`);
 
   if (extraLd) {
     html = html.replace(
@@ -74,27 +79,66 @@ const STATIC_ROUTES = [
   { path: 'blog/tags', title: 'Blog Tags | Khalid Naami', description: 'Browse blog tags on khalidnaami.com.' },
   { path: 'blog/authors', title: 'Authors | Khalid Naami', description: 'Khalid Naami, Founder of KRONVEX.' },
   { path: 'books/to-read', title: 'Books To Read | Khalid Naami', description: 'Reading list across quantitative finance, macroeconomics, and engineering.' },
-  { path: 'books/already-read', title: 'Books Already Read | Khalid Naami', description: 'Books read by Khalid Naami.' },
-  { path: 'media/interviews', title: 'Interviews | Khalid Naami', description: 'Interviews with Khalid Naami, Founder of KRONVEX.' },
-  { path: 'media/news-mentions', title: 'News Mentions | Khalid Naami', description: 'News mentions for Khalid Naami and KRONVEX.' },
-  { path: 'media/podcasts', title: 'Podcasts | Khalid Naami', description: 'Podcast appearances by Khalid Naami.' },
-  { path: 'media/product-videos', title: 'Product Videos | Khalid Naami', description: 'Product walkthroughs and demos.' },
-  { path: 'media/webinars', title: 'Webinars | Khalid Naami', description: 'Technical webinars and sessions.' },
-  { path: 'resume/experience', title: 'Experience | Khalid Naami', description: 'Career and founding journey at KRONVEX.' },
+  { path: 'books/already-read', title: 'Books Already Read | Khalid Naami', description: 'Books read by Khalid Naami, Founder of KRONVEX: business, technology, investing, and strategy titles.' },
+  { path: 'media/interviews', title: 'Interviews | Khalid Naami', description: 'Interviews with Khalid Naami, Founder of KRONVEX, on quantitative finance, financial AI, and building products.' },
+  { path: 'media/news-mentions', title: 'News Mentions | Khalid Naami', description: 'News coverage and press mentions of Khalid Naami and KRONVEX, collected in one place.' },
+  { path: 'media/podcasts', title: 'Podcasts | Khalid Naami', description: 'Podcast appearances by Khalid Naami, Founder of KRONVEX, on finance, AI, and engineering.' },
+  { path: 'media/product-videos', title: 'Product Videos | Khalid Naami', description: 'Product walkthroughs and demo videos from KRONVEX, covering apps, market intelligence, and AI tooling.' },
+  { path: 'media/webinars', title: 'Webinars | Khalid Naami', description: 'Technical webinars and live sessions by Khalid Naami on quantitative finance and data engineering.' },
+  { path: 'resume/experience', title: 'Experience | Khalid Naami', description: 'Career and founding journey of Khalid Naami at KRONVEX, from analyst to systems architect and founder.' },
   { path: 'resume/education', title: 'Education | Khalid Naami', description: 'Academic background in Business Administration, Macroeconomics, and Data Science.' },
-  { path: 'resume/articles', title: 'Articles | Khalid Naami', description: 'Selected publications by Khalid Naami.' },
-  { path: 'about', title: 'About Khalid Naami | Founder of KRONVEX', description: 'Learn about Khalid Naami, Founder of KRONVEX.' },
-  { path: 'contact', title: 'Contact | Khalid Naami', description: 'Get in touch with Khalid Naami and KRONVEX.' },
-  { path: 'privacy', title: 'Privacy Policy | Khalid Naami', description: 'Zero-tracking privacy policy for khalidnaami.com.' },
-  { path: 'terms', title: 'Terms of Service | Khalid Naami', description: 'Terms of service for khalidnaami.com.' },
+  { path: 'resume/articles', title: 'Articles | Khalid Naami', description: 'Selected publications and research articles by Khalid Naami on finance, macroeconomics, and AI.' },
+  { path: 'about', title: 'About Khalid Naami | Founder of KRONVEX', description: 'Learn about Khalid Naami, Founder of KRONVEX: background, mission, and the work behind the research.' },
+  { path: 'contact', title: 'Contact | Khalid Naami', description: 'Get in touch with Khalid Naami and KRONVEX for research, collaboration, and press inquiries.' },
+  { path: 'privacy', title: 'Privacy Policy | Khalid Naami', description: 'Zero-tracking privacy policy for khalidnaami.com: no ads, no analytics, and no third-party trackers.' },
+  { path: 'terms', title: 'Terms of Service | Khalid Naami', description: 'Terms of service for khalidnaami.com, covering content use, intellectual property, and liability.' },
   { path: 'disclaimer', title: 'Disclaimer | Khalid Naami', description: 'Research and educational disclaimer for khalidnaami.com.' },
-  { path: 'intelligence', title: 'Intelligence Graph | Khalid Naami', description: 'Interactive knowledge graph of research articles.' },
-  { path: 'chat', title: 'Zoro AI Chat | Khalid Naami', description: 'Local RAG research assistant.' },
-  { path: 'game', title: 'Game | Khalid Naami', description: 'Interactive browser game.' },
+  { path: 'intelligence', title: 'Intelligence Graph | Khalid Naami', description: 'Interactive D3.js knowledge graph connecting the research articles published on khalidnaami.com.' },
+  { path: 'chat', title: 'Zoro AI Chat | Khalid Naami', description: 'Zoro AI Chat: a local RAG research assistant that answers questions from the articles on this site.' },
+  { path: 'game', title: 'Game | Khalid Naami', description: 'An interactive browser game built by Khalid Naami, playable directly on khalidnaami.com.' },
 ];
 
+const postLinks = (list) => '<ul>' + list.map((p) => `<li><a href="${p.url}">${escapeHtml(p.title)}</a></li>`).join('') + '</ul>';
+const pagesData = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'generated', 'pages-data.json'), 'utf-8'));
+const cleanPostHtml = (html) => {
+  let imgIndex = 0;
+  return String(html || '')
+    .replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, '')
+    .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
+    .replace(/<\/h1>/gi, '</h2>')
+    .replace(/<a\s([^>]*?)target="_blank"(?![^>]*\brel=)([^>]*)>/gi, '<a $1target="_blank" rel="noopener noreferrer"$2>')
+    .replace(/<img\s(?![^>]*\bwidth=)([^>]*?)>/gi, (m, rest) => {
+      imgIndex += 1;
+      return imgIndex === 1
+        ? '<img width="800" height="450" fetchpriority="high" ' + rest + '>'
+        : '<img width="800" height="450" loading="lazy" decoding="async" ' + rest + '>';
+    });
+};
+const stripH1 = (html) => String(html || '').replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '');
+const EXPLORE = [
+  ['/blog', 'Blog'], ['/books/to-read', 'Books to read'], ['/books/already-read', 'Books already read'],
+  ['/media/interviews', 'Interviews'], ['/media/news-mentions', 'News mentions'], ['/media/podcasts', 'Podcasts'],
+  ['/media/product-videos', 'Product videos'], ['/media/webinars', 'Webinars'],
+  ['/resume/experience', 'Experience'], ['/resume/education', 'Education'], ['/resume/articles', 'Articles'],
+  ['/about', 'About'], ['/contact', 'Contact'], ['/intelligence', 'Intelligence graph'], ['/chat', 'Zoro AI chat'],
+  ['/game', 'Game'], ['/blog/tags', 'Blog tags'], ['/blog/authors', 'Blog authors'],
+  ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/disclaimer', 'Disclaimer'],
+];
+const exploreHtml =
+  '<nav aria-label="Explore khalidnaami.com"><h2>Explore khalidnaami.com</h2>' +
+  '<p>Khalid Naami is the Founder of KRONVEX. This personal site collects research and analysis on quantitative finance, global macroeconomics, and AI and data engineering, together with a reading list, media appearances, a resume, and a local AI research assistant.</p><ul>' +
+  EXPLORE.map(([h, t]) => '<li><a href="' + h + '">' + t + '</a></li>').join('') + '</ul></nav>';
+const STATIC_BODY = {
+  blog: () => `<p>Articles on quantitative finance, financial AI, data engineering, and global macro.</p>${postLinks(blogPosts)}`,
+};
 for (const r of STATIC_ROUTES) {
   writeRouteHtml(r.path, {
+    body:
+      (STATIC_BODY[r.path]
+        ? STATIC_BODY[r.path]()
+        : pagesData[r.path]
+          ? stripH1(pagesData[r.path].html)
+          : '<p>' + escapeHtml(r.description) + '</p>') + exploreHtml,
     title: r.title,
     description: r.description,
     canonicalUrl: `${SITE_URL}/${r.path}`,
@@ -122,8 +166,39 @@ for (const post of blogPosts) {
     canonicalUrl,
     ogType: 'article',
     extraLd: blogLd,
+    h1: post.title,
+    body: `${cleanPostHtml(post.html)}${exploreHtml}<h2>More articles</h2>${postLinks(blogPosts.filter((p) => p.url !== post.url).slice(0, 8))}`,
   });
 }
+
+// 4b. Redirect stubs (HTTP 200 + meta refresh + canonical + noindex) so removed posts and
+// bare section URLs never end in a 404.
+const redirectStub = (target) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Redirecting | Khalid Naami</title>
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="${SITE_URL}${target}" />
+<meta http-equiv="refresh" content="0; url=${target}" />
+<script>window.location.replace(${JSON.stringify(target)} + window.location.search + window.location.hash);</script>
+</head><body><p>Redirecting to <a href="${target}">${SITE_URL}${target}</a>…</p></body></html>`;
+const writeRedirect = (from, target) => {
+  const dir = path.join(distDir, from.replace(/^\/+/, ''));
+  if (fs.existsSync(path.join(dir, 'index.html'))) return;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), redirectStub(target), 'utf-8');
+};
+let removedCount = 0;
+const removedFile = path.join(rootDir, 'scripts', 'removed-posts.json');
+if (fs.existsSync(removedFile)) {
+  for (const slug of JSON.parse(fs.readFileSync(removedFile, 'utf-8'))) {
+    writeRedirect(`/blog/${slug}`, '/blog');
+    removedCount++;
+  }
+}
+writeRedirect('/books', '/books/to-read');
+writeRedirect('/media', '/media/interviews');
+writeRedirect('/resume', '/resume/experience');
+console.log(`[POSTBUILD] Generated ${removedCount} redirect stubs for removed posts.`);
 
 // 5. Generate RSS 2.0 (blog/rss.xml & blog/universal-rss.xml)
 const buildBlogDir = path.join(distDir, 'blog');

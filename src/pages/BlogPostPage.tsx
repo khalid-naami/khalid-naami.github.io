@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import Layout from '@theme/Layout';
 import blogPosts from '../generated/blog-data.json';
 
@@ -30,20 +30,9 @@ export default function BlogPostPage() {
   );
 
   if (postIndex === -1) {
-    return (
-      <Layout title="Article Not Found">
-        <main className="max-w-[800px] mx-auto px-4 py-16 text-center">
-          <h1 className="text-2xl font-bold mb-4">Article Not Found</h1>
-          <p className="mb-6 text-[var(--text-secondary)]">
-            This article may have been moved or archived.
-          </p>
-          <Link to="/blog" className="text-[var(--ifm-color-primary)] underline">
-            ← Back to Blog Archive
-          </Link>
-        </main>
-      </Layout>
-    );
+    return <Navigate to="/blog" replace />;
   }
+
 
   const post = posts[postIndex];
   const prevPost = postIndex < posts.length - 1 ? posts[postIndex + 1] : null;
