@@ -44,7 +44,7 @@ const escapeCdata = (str) => String(str || '').replace(/]]>/g, ']]&gt;');
 
 function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null, h1 = null, body = null }) {
   const safeTitle = escapeHtml(title);
-  const trimDesc = (d) => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 155 ? d.slice(0, 152).replace(/\s+\S*$/, '') + '...' : d; };
+  const trimDesc = (d) => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 135 ? d.slice(0, 132).replace(/\s+\S*$/, '') + '...' : d; };
   const safeDesc = escapeHtml(trimDesc(description));
   let html = baseHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
