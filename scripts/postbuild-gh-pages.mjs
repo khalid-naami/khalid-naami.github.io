@@ -42,7 +42,7 @@ const escapeXml = (str) =>
   String(str || '').replace(/[<>&"']/g, (m) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[m]));
 const escapeCdata = (str) => String(str || '').replace(/]]>/g, ']]&gt;');
 
-function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null, h1 = null, body = null }) {
+function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null, h1 = null, body = null, preloadImage = null }) {
   const safeTitle = escapeHtml(title);
   const trimDesc = (d) => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 135 ? d.slice(0, 132).replace(/\s+\S*$/, '') + '...' : d; };
   const safeDesc = escapeHtml(trimDesc(description));
@@ -60,6 +60,10 @@ function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 
   const pageH1 = escapeHtml(h1 || title.replace(/\s*\|.*$/, ''));
   const pageBody = body || `<p>${safeDesc}</p>`;
   html = html.replace(/<article>[\s\S]*?<\/article>/, () => `<article><h1>${pageH1}</h1>${pageBody}</article>`);
+
+  if (preloadImage) {
+    html = html.replace(/<\/head>/, `    <link rel="preload" as="image" href="${preloadImage}" fetchpriority="high" />\n  </head>`);
+  }
 
   if (extraLd) {
     html = html.replace(
@@ -141,13 +145,13 @@ for (const r of STATIC_ROUTES) {
           : '<p>' + escapeHtml(r.description) + '</p>') + exploreHtml,
     title: r.title,
     description: r.description,
-    canonicalUrl: `${SITE_URL}/${r.path}`,
+    canonicalUrl: `${SITE_URL}/${r.path}/`,
   });
 }
 
 // 4. Static HTTP-200 entrypoints for all blog posts
 for (const post of blogPosts) {
-  const canonicalUrl = `${SITE_URL}${post.url}`;
+  const canonicalUrl = `${SITE_URL}${post.url}/`;
   const blogLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -167,6 +171,7 @@ for (const post of blogPosts) {
     ogType: 'article',
     extraLd: blogLd,
     h1: post.title,
+    preloadImage: (String(post.html || '').match(/<img[^>]+src="([^"]+)"/) || [])[1] || null,
     body: `${cleanPostHtml(post.html)}${exploreHtml}<h2>More articles</h2>${postLinks(blogPosts.filter((p) => p.url !== post.url).slice(0, 8))}`,
   });
 }
@@ -177,7 +182,7 @@ const redirectStub = (target) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" />
 <title>Redirecting | Khalid Naami</title>
 <meta name="robots" content="noindex, follow" />
-<link rel="canonical" href="${SITE_URL}${target}" />
+<link rel="canonical" href="${SITE_URL}${target}/" />
 <meta http-equiv="refresh" content="0; url=${target}" />
 <script>window.location.replace(${JSON.stringify(target)} + window.location.search + window.location.hash);</script>
 </head><body><p>Redirecting to <a href="${target}">${SITE_URL}${target}</a>…</p></body></html>`;
@@ -243,11 +248,11 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
   { loc: `${SITE_URL}/`, lastmod: today },
   ...STATIC_ROUTES.filter((r) => !['blog/tags', 'blog/authors'].includes(r.path)).map((r) => ({
-    loc: `${SITE_URL}/${r.path}`,
+    loc: `${SITE_URL}/${r.path}/`,
     lastmod: today,
   })),
   ...blogPosts.map((p) => ({
-    loc: `${SITE_URL}${p.url}`,
+    loc: `${SITE_URL}${p.url}/`,
     lastmod: p.date || today,
   })),
 ];

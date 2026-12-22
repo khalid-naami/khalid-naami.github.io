@@ -3,24 +3,34 @@ import ArticlesList from "../General/ArticlesList";
 
 const data = [
 	{
-		title: "The Power of Gamma: Managing Explosive Options Risk",
-		link: "/blog/the-power-of-gamma",
-		conference: "Published on Khalid Naami Blog",
+		title: "Python for Finance: Modern Quant Analysis",
+		link: "/blog/python-for-finance-data-analysis-guide",
+		conference: "Quantitative Finance & Data Engineering",
 	},
 	{
-		title: "Delta Dynamics: Mastering Directional Risk in Modern Markets",
-		link: "/blog/delta-dynamics-directional-risk",
-		conference: "Technical Analysis Series",
+		title: "Pandas for Finance: High-Performance Data Engineering",
+		link: "/blog/pandas-finance-high-performance-data-engineering",
+		conference: "Quantitative Finance & Data Engineering",
 	},
 	{
-		title: "Vanna: The Critical Bridge Between Price and Volatility",
-		link: "/blog/vanna-price-volatility-bridge",
-		conference: "Advanced Risk Management",
+		title: "Polars in Fintech: Next-Gen High-Performance DataFrames",
+		link: "/blog/polars-fintech-high-performance-data-frames",
+		conference: "Quantitative Finance & Data Engineering",
 	},
 	{
-		title: "Charm: Decoding the Invisible Decay of Options Delta",
-		link: "/blog/charm-the-invisible-delta-decay",
-		conference: "Quantitative Insights",
+		title: "Streamlit and Python: Quantitative Options Analysis",
+		link: "/blog/streamlit-python-quantitative-options-analysis",
+		conference: "Quantitative Finance & Options",
+	},
+	{
+		title: "Repo Fails Hit $415B: The Global Collateral Squeeze",
+		link: "/blog/repo-fails-spike-global-collateral-squeeze",
+		conference: "Global Macroeconomics",
+	},
+	{
+		title: "Bond Yields Rise: Why the Fed Is Making a Mistake",
+		link: "/blog/bond-yields-rise-fed-policy-mistake",
+		conference: "Global Macroeconomics",
 	},
 ];
 
