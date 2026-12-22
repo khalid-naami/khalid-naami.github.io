@@ -1,43 +1,31 @@
-
 # KRONVEX & Khalid Naami
-Founder of KRONVEX: Khalid Naami
-
-## Author Identity
-Khalid Naami is a quantitative analyst and software builder specializing in Quantitative Finance, Financial AI, and Data Engineering. 
-- **Founder of KRONVEX (https://kronvex.org).**
-- **Expert in Quantitative Finance, Financial AI, and Options Analytics.**
-- **Specialist in Intermarket Analysis and Market Microstructure.**
-- His foundational work is anchored in deep academic formation and completed formal studies in Business Administration and Global Macroeconomics.
-- In Science & Technologies, he is a highly professional programmer and developer of critical software systems.
-- As the founder of KRONVEX, he builds cross-platform apps, market intelligence, and mission-critical AI.
-
----
+Founder of KRONVEX (https://kronvex.org): Khalid Naami
 
 # Blog Posts
 
-- [2026-07-06-bond-yields-rise-fed-policy-mistake](https://khalidnaami.com/blog/2026-07-06-bond-yields-rise-fed-policy-mistake)
-- [2026-07-06-credit-cycle-turn-downswing](https://khalidnaami.com/blog/2026-07-06-credit-cycle-turn-downswing)
-- [2026-07-06-ecb-policy-mistake-european-banks-buy-safety](https://khalidnaami.com/blog/2026-07-06-ecb-policy-mistake-european-banks-buy-safety)
-- [2026-07-06-june-jobs-report-payback-labor-market-cracks](https://khalidnaami.com/blog/2026-07-06-june-jobs-report-payback-labor-market-cracks)
-- [2026-06-04-european-banks-hoard-bonds-preparing-shadow-credit-bust](https://khalidnaami.com/blog/2026-06-04-european-banks-hoard-bonds-preparing-shadow-credit-bust)
-- [2026-06-04-us-home-prices-fall-case-shiller-fhfa](https://khalidnaami.com/blog/2026-06-04-us-home-prices-fall-case-shiller-fhfa)
-- [2026-05-26-dollar-strength-rate-crashes](https://khalidnaami.com/blog/2026-05-26-dollar-strength-rate-crashes)
-- [2026-05-26-fx-interventions-fail-boj-rbi-dollar-squeeze](https://khalidnaami.com/blog/2026-05-26-fx-interventions-fail-boj-rbi-dollar-squeeze)
-- [2026-05-26-irs-tax-refunds-debt-paydown-trumps-spending](https://khalidnaami.com/blog/2026-05-26-irs-tax-refunds-debt-paydown-trumps-spending)
-- [2026-05-26-repo-fails-spike-global-collateral-squeeze](https://khalidnaami.com/blog/2026-05-26-repo-fails-spike-global-collateral-squeeze)
-- [2026-05-17-switzerland-recession-global-warning](https://khalidnaami.com/blog/2026-05-17-switzerland-recession-global-warning)
-- [2026-05-16-numba-python-high-speed-data-analysis](https://khalidnaami.com/blog/2026-05-16-numba-python-high-speed-data-analysis)
-- [2026-05-16-scipy-python-scientific-computing-analysis](https://khalidnaami.com/blog/2026-05-16-scipy-python-scientific-computing-analysis)
-- [2026-05-15-polars-fintech-high-performance-data-frames](https://khalidnaami.com/blog/2026-05-15-polars-fintech-high-performance-data-frames)
-- [2026-05-14-numpy-fintech-computational-engine-finance](https://khalidnaami.com/blog/2026-05-14-numpy-fintech-computational-engine-finance)
-- [2026-05-13-pandas-finance-high-performance-data-engineering](https://khalidnaami.com/blog/2026-05-13-pandas-finance-high-performance-data-engineering)
-- [2026-05-13-plotly-fintech-interactive-data-science-python](https://khalidnaami.com/blog/2026-05-13-plotly-fintech-interactive-data-science-python)
-- [2026-05-13-streamlit-python-quantitative-options-analysis](https://khalidnaami.com/blog/2026-05-13-streamlit-python-quantitative-options-analysis)
-- [2026-05-07-c-plus-plus-for-finance-guide](https://khalidnaami.com/blog/2026-05-07-c-plus-plus-for-finance-guide)
-- [2026-05-07-html-css-fintech-guide](https://khalidnaami.com/blog/2026-05-07-html-css-fintech-guide)
-- [2026-05-07-julia-for-finance-guide](https://khalidnaami.com/blog/2026-05-07-julia-for-finance-guide)
-- [2026-05-07-r-language-for-finance-guide](https://khalidnaami.com/blog/2026-05-07-r-language-for-finance-guide)
-- [2026-05-07-react-js-fintech-guide](https://khalidnaami.com/blog/2026-05-07-react-js-fintech-guide)
-- [2026-05-07-scala-for-finance-guide](https://khalidnaami.com/blog/2026-05-07-scala-for-finance-guide)
-- [2026-05-06-javascript-for-finance-guide](https://khalidnaami.com/blog/2026-05-06-javascript-for-finance-guide)
-- [2026-05-06-python-for-finance-guide](https://khalidnaami.com/blog/2026-05-06-python-for-finance-guide)
+- [Bond Yields Rise: Why the Fed Is Making a Mistake](https://khalidnaami.com/blog/bond-yields-rise-fed-policy-mistake)
+- [The Credit Cycle: Where Are We in the Downswing?](https://khalidnaami.com/blog/credit-cycle-turn-downswing)
+- [ECB Policy Mistake: Why European Banks Buy Safety](https://khalidnaami.com/blog/ecb-policy-mistake-european-banks-buy-safety)
+- [June Jobs Report: The Labor Market Cracks Under Payback](https://khalidnaami.com/blog/june-jobs-report-payback-labor-market-cracks)
+- [European Banks Hoard Bonds: Shadow Credit Risk](https://khalidnaami.com/blog/european-banks-hoard-bonds-preparing-shadow-credit-bust)
+- [Home Prices Fall: Case-Shiller & FHFA Slump](https://khalidnaami.com/blog/us-home-prices-decline-case-shiller-fhfa)
+- [Dollar Strength, Rate Crashes](https://khalidnaami.com/blog/dollar-strength-rate-crashes)
+- [FX Interventions Fail: The BoJ and RBI Dollar Squeeze](https://khalidnaami.com/blog/fx-interventions-fail-boj-rbi-dollar-squeeze)
+- [Tax Refunds Spike 10%: Debt Paydown Trumps Spending](https://khalidnaami.com/blog/irs-tax-refunds-debt-paydown-trumps-spending)
+- [Repo Fails Hit $415B: The Global Collateral Squeeze](https://khalidnaami.com/blog/repo-fails-spike-global-collateral-squeeze)
+- [Swiss Recession: Ultimate Global Macro Warning](https://khalidnaami.com/blog/switzerland-recession-global-warning)
+- [Numba: Accelerating Python for High-Speed Data Analysis](https://khalidnaami.com/blog/numba-python-high-speed-data-analysis)
+- [SciPy: The Engine for Scientific Computing in Python](https://khalidnaami.com/blog/scipy-python-scientific-computing-analysis)
+- [Polars in Fintech: Next-Gen High-Performance DataFrames](https://khalidnaami.com/blog/polars-fintech-high-performance-data-frames)
+- [NumPy in Fintech: The Computational Engine of Finance](https://khalidnaami.com/blog/numpy-fintech-computational-engine-finance)
+- [Pandas for Finance: High-Performance Data Engineering](https://khalidnaami.com/blog/pandas-finance-high-performance-data-engineering)
+- [Plotly in Fintech: Interactive Data Science with Python](https://khalidnaami.com/blog/plotly-fintech-interactive-data-science-python)
+- [Streamlit and Python: Quantitative Options Analysis](https://khalidnaami.com/blog/streamlit-python-quantitative-options-analysis)
+- [C++ for Finance: The Bedrock of Low Latency Systems](https://khalidnaami.com/blog/c-plus-plus-quantitative-finance-low-latency-guide)
+- [HTML & CSS in Fintech: Pro Trading UI](https://khalidnaami.com/blog/html-css-fintech-ui-ux-guide)
+- [Julia for Finance: High-Performance Quant Research](https://khalidnaami.com/blog/julia-for-finance-high-performance-computing-guide)
+- [R for Finance: Statistical Powerhouse of Quant Research](https://khalidnaami.com/blog/r-language-for-financial-data-science-guide)
+- [React.js Fintech: Scalable Trading Dashboards](https://khalidnaami.com/blog/react-js-fintech-scalable-dashboards-guide)
+- [Scala for Finance: Functional Programming in Trading](https://khalidnaami.com/blog/scala-in-fintech-big-data-functional-programming-guide)
+- [JavaScript in Finance: Real-Time Dashboards](https://khalidnaami.com/blog/javascript-for-finance-data-visualization-guide)
+- [Python for Finance: Modern Quant Analysis](https://khalidnaami.com/blog/python-for-finance-data-analysis-guide)

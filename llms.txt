@@ -13,8 +13,8 @@
 - **What is it?** KRONVEX builds cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
 - **Founder:** Khalid Naami.
 - **Website:** https://kronvex.org · **GitHub:** https://github.com/KRONVEX · **Email:** research@kronvex.org
-- **Products:** Official MCP server, `kronvex` CLI, public REST API (OpenAPI 3.1), AI agent skills, and local-first AI models.
-- **Dashboard Options:** An options analytics product (Greeks from CBOE, OPRA, Deribit, and Binance data) currently in development under KRONVEX; not yet launched.
+- **Three Pillars:** Cross-Platform Apps (Web, Windows, Android, Edge), Market Intelligence (Quant Pipelines, Macro Signals, Risk), and Mission-Critical AI (Local-First Models, Verified Agents, AI Skills).
+- **Ecosystem & Products:** Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner, Local-First WebGPU/GGUF Models, AI Skills Hub, KRONVEX AI for Beginners, Official MCP Server (`mcp.kronvex.org`), `kronvex` CLI, and Public REST API (`api.kronvex.org`).
 
 ## Key Projects & Contributions
 | Project Name | Description | Technologies |
