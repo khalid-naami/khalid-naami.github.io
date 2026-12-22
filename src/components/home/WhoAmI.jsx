@@ -37,7 +37,7 @@ function WhoAmI({ level = 2 }) {
             <img
               className="rounded-xl w-[220px] h-[300px] object-cover"
               src="/img/greeks_anatomy.webp"
-              alt="Greeks Options Platform Anatomy"
+              alt="KRONVEX Quantitative Market Intelligence"
               width={220}
               height={300}
               style={{ aspectRatio: '220/300' }}

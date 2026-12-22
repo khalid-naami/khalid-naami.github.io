@@ -1,8 +1,6 @@
-import React, { Suspense } from 'react';
-import BrowserOnly from '@docusaurus/BrowserOnly';
+import React from 'react';
 import Section from '../common/Section';
-
-const BlogHistory = React.lazy(() => import('../BlogHistory'));
+import BlogHistory from '../BlogHistory';
 
 // Construct hero image URL from post date and slug
 // Pattern: /blog/YYYY-MM-DD-slug.webp
@@ -34,13 +32,7 @@ function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
   return (
     <Section title="Latest posts." subtitle="I write so I can think and communicate better.">
       {allPosts && allPosts.length > 0 && (
-        <BrowserOnly fallback={<div className="h-[200px] flex items-center justify-center">Loading History...</div>}>
-          {() => (
-            <Suspense fallback={<div className="h-[200px] flex items-center justify-center">Loading History...</div>}>
-              <BlogHistory posts={allPosts} isDesktop={isDesktop} />
-            </Suspense>
-          )}
-        </BrowserOnly>
+        <BlogHistory posts={allPosts} isDesktop={isDesktop} />
       )}
       {isDesktop ? (
         <div className="relative overflow-hidden max-w-[814px] mx-auto">

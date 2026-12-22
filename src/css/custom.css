@@ -2,9 +2,8 @@
  * Any CSS placed here will be global and applied to the entire site.
  */
 
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /* Design System Color Palette - Light Mode Default */
 :root {

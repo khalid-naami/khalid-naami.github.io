@@ -1,7 +1,7 @@
 import React from "react";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
-import BrowserOnly from "@docusaurus/BrowserOnly";
+import PokemonGame from "../components/PokemonGame/PokemonGame";
 
 export default function GamePage(): JSX.Element {
   return (
@@ -50,13 +50,7 @@ export default function GamePage(): JSX.Element {
         }}
       >
         <div style={{ flex: 1, minHeight: 0 }}>
-          <BrowserOnly fallback={<div style={{ height: "100%" }} />}>
-            {() => {
-              const PokemonGame =
-                require("@site/src/components/PokemonGame/PokemonGame").default;
-              return <PokemonGame />;
-            }}
-          </BrowserOnly>
+          <PokemonGame />
         </div>
       </div>
       </main>

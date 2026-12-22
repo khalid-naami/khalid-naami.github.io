@@ -2,10 +2,10 @@
   "name": "Khalid Naami Research Archive",
   "description": "Personal website and independent research archive of Khalid Naami, Founder of KRONVEX, covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.",
   "url": "https://khalidnaami.com",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "provider": {
     "organization": "KRONVEX",
-    "url": "https://khalidnaami.com"
+    "url": "https://kronvex.org"
   },
   "documentationUrl": "https://khalidnaami.com/llms.txt",
   "capabilities": {

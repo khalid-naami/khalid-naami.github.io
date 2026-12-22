@@ -2,7 +2,7 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Section from '../components/common/Section';
@@ -10,10 +10,8 @@ import WhoAmI from '../components/home/WhoAmI';
 import Beliefs from '../components/home/Beliefs';
 import LatestPosts from '../components/home/LatestPosts';
 import NewsletterCTA from '../components/NewsletterCTA';
-
-// Lazy load heavy client-only interactive components further down the page
-const OutsideWork = React.lazy(() => import('../components/home/OutsideWork'));
-const Journey = React.lazy(() => import('../components/home/Journey'));
+import OutsideWork from '../components/home/OutsideWork';
+import Journey from '../components/home/Journey';
 
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
   // Prevent TradingView cross-origin "Script error." from triggering the dev-server overlay
@@ -118,58 +116,21 @@ export default function Home() {
   const [allPosts, setAllPosts] = useState([]);
 
   useEffect(() => {
-    // Load lightweight homepage metadata index (~100 KB instead of 3.2 MB full corpus)
-    const timer = setTimeout(() => {
-      fetch('/homepage-posts.json')
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          setAllPosts(data.items);
-          setPostsHighlight(data.items.slice(0, 3));
-        })
-        .catch((error) => {
-          console.log(
-            `There was a problem with the fetch operation: ${error.message}`,
-          );
-        });
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [siteUrl]);
-
-  // Ultimate SEO Shield: Dynamically force alt tags on all third-party generated images (Leaflet tiles) that Bing flags
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    
-    const fixAltTags = () => {
-      const images = document.querySelectorAll('img:not([alt]), img[alt=""]');
-      images.forEach(img => {
-        img.setAttribute('alt', 'Map interface element');
+    fetch('/homepage-posts.json')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setAllPosts(data.items || []);
+        setPostsHighlight((data.items || []).slice(0, 3));
+      })
+      .catch((error) => {
+        console.log(`There was a problem with the fetch operation: ${error.message}`);
       });
-    };
-    
-    // Initial pass
-    fixAltTags();
-    
-    // Catch dynamically loaded Leaflet tiles with a debounced observer
-    let timeout;
-    const observer = new MutationObserver((mutations) => {
-      if (timeout) return;
-      timeout = setTimeout(() => {
-        fixAltTags();
-        timeout = null;
-      }, 2000);
-    });
-    
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      observer.disconnect();
-      if (timeout) clearTimeout(timeout);
-    };
-  }, []);
+  }, [siteUrl]);
 
   return (
     <Layout
@@ -270,15 +231,9 @@ export default function Home() {
           <NewsletterCTA variant="compact" />
         </Section>
 
-        {/* Bottom Section: Client-only heavy interactive components (Map, Journey) */}
-        <BrowserOnly fallback={<div className="py-10 text-center opacity-50">Loading interactive sections...</div>}>
-          {() => (
-            <Suspense fallback={<div className="py-10 text-center opacity-50">Loading...</div>}>
-              <OutsideWork isDesktop={isDesktop} />
-              <Journey />
-            </Suspense>
-          )}
-        </BrowserOnly>
+        {/* Bottom Section: Interactive components (Map, Journey) */}
+        <OutsideWork isDesktop={isDesktop} />
+        <Journey />
       </main>
     </Layout>
   );

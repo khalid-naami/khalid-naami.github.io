@@ -17,22 +17,18 @@ My goal is to build institutional-grade quantitative tools and make them accessi
 
 ---
 
-## Areas of Expertise
+## What We Build at KRONVEX
 
-### 📈 Quantitative Finance & Option Greeks
-At KRONVEX, we analyze the structural forces of option flow. By tracking:
-*   **Gamma Exposure (GEX)**: Understanding how dealer hedging anchors or accelerates market volatility.
-*   **Vanna & Charm**: Modeling how changing implied volatility and time decay alter market dealer delta positions.
-*   **Implied Volatility (IV) Surfaces**: Extracting real market expectations from option pricing anomalies.
+At **[KRONVEX](https://kronvex.org)**, we engineer software across three core pillars:
 
-### 🤖 AI & Data Engineering
-I build the software layer behind quantitative research:
-*   **High-Performance Data Pipelines**: Python, Polars, NumPy, Numba, and C++ for fast market-data processing.
-*   **Interactive Analytics**: React, Plotly, and Streamlit dashboards for real-time options analytics.
-*   **Financial AI**: LLM and RAG tooling over financial research and structured market data.
+### 1. Cross-Platform Apps
+High-throughput native and web applications engineered on shared type-safe cores (TypeScript, React, Flutter, Rust) with zero-bloat performance across Web, Windows, Android, and Edge — including **Kronvex Pulse Desktop**, **Kronvex Sentinel Mobile**, and **Kronvex AI Runner**.
 
-### 🌍 Global Macro
-*   **Monetary & Credit Cycles**: Monitoring central bank policy, bond yields, FX, and funding markets.
+### 2. Market Intelligence & Quantitative Finance
+Real-time quantitative analytics, options flow telemetry (**Gamma Exposure, Vanna, Charm, IV Surfaces**), and macroeconomic data pipelines engineered to distill noise into actionable signal using Python, Polars, NumPy, Numba, FastAPI, and C++.
+
+### 3. Mission-Critical & Local-First AI
+Specialized local-first neural models (**WebGPU/ONNX & GGUF**), deterministic agent workflows, reusable **AI Agent Skills (`SKILL.md`)**, and open-source developer infrastructure including the **KRONVEX MCP Server** (`mcp.kronvex.org`), **KRONVEX OS CLI**, **KRONVEX Open API** (`api.kronvex.org`), and **KRONVEX AI for Beginners**.
 
 ---
 

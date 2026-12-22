@@ -8,9 +8,9 @@ const data = [
 		link: "https://kronvex.org",
 		daterange: "2026 - Present",
 		summary: `
-- Founded **KRONVEX**, building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
-- Shipping open-source developer tooling: an official **MCP server**, a zero-dependency **CLI**, a public **REST API** (OpenAPI 3.1), and 12 production-ready **AI agent skills**.
-- Building **Dashboard Options** (in development): an options analytics product computing **"The Greeks"** (Delta, Gamma, Vanna, Charm) from **CBOE, OPRA, Binance, and Deribit** data.
+- Founded **KRONVEX** ([kronvex.org](https://kronvex.org)), building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
+- Architecting the three core KRONVEX pillars: **Cross-Platform Apps** (Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner), **Market Intelligence** (quantitative pipelines, volatility surfaces, macro signals), and **Mission-Critical AI** (local-first WebGPU/ONNX & GGUF models, verified agents, AI Skills Hub).
+- Shipping open-source developer infrastructure: the official Code-Mode **KRONVEX MCP Server** (\`mcp.kronvex.org\`), zero-dependency **KRONVEX OS CLI**, public **OpenAPI 3.1 REST API** (\`api.kronvex.org\`), **KRONVEX AI for Beginners**, and 7 production Golden Templates.
 		`,
 	},
 	{

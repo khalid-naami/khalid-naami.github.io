@@ -1,11 +1,10 @@
 import React, { useState, useCallback } from "react";
 import styles from "./PokemonTCGWanted.module.css";
 
-// Auto-discover all card images from static/cards/ at build time
-const cardContext = require.context(
-	"@site/static/cards",
-	false,
-	/\.(png|jpe?g|webp|gif)$/,
+// Auto-discover all card images from static/cards/ at build time (Vite glob)
+const cardModules = import.meta.glob<string>(
+	"/static/cards/*.{png,jpg,jpeg,webp,gif}",
+	{ eager: true, import: "default" }
 );
 
 interface Card {
@@ -13,16 +12,17 @@ interface Card {
 	image: string;
 }
 
-function deriveDisplayName(filename: string): string {
-	const nameWithoutExt = filename.replace(/^\.\//, "").replace(/\.[^.]+$/, "");
+function deriveDisplayName(filepath: string): string {
+	const filename = filepath.split("/").pop() || filepath;
+	const nameWithoutExt = filename.replace(/\.[^.]+$/, "");
 	return nameWithoutExt
 		.replace(/[-_]/g, " ")
 		.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-const cards: Card[] = cardContext.keys().map((key: string) => ({
-	name: deriveDisplayName(key),
-	image: cardContext(key).default || cardContext(key),
+const cards: Card[] = Object.entries(cardModules).map(([filepath, mod]) => ({
+	name: deriveDisplayName(filepath),
+	image: typeof mod === "string" ? mod.replace(/^\/static/, "") : "",
 }));
 
 const MAX_TILT = 15;

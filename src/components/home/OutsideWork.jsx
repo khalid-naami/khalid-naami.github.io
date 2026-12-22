@@ -1,7 +1,6 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import Section from '../common/Section';
-
-const KhalidTravelMap = React.lazy(() => import('./KhalidTravelMap'));
+import KhalidTravelMap from './KhalidTravelMap';
 
 function OutsideWork() {
   return (
@@ -11,9 +10,7 @@ function OutsideWork() {
       className="md:max-w-[880px]"
     >
       <div className="flex-none rounded-sm text-center mx-auto text-lg p-2 mb-4">
-        <Suspense fallback={<div className="h-[400px] flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-xl">Loading Map...</div>}>
-          <KhalidTravelMap />
-        </Suspense>
+        <KhalidTravelMap />
         <p className="text-sm mt-6">
           Nowadays I put work first. But I intend to travel to over 100 different countries.
         </p>
