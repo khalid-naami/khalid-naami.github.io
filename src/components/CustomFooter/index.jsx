@@ -40,11 +40,11 @@ export default function CustomFooter() {
           <TickerTape />
         </aside>
       )}
-      <footer className="bg-[#f8f9fa] dark:bg-[#000] text-[var(--ifm-footer-color)] pb-8">
+      <footer className="bg-white dark:bg-black text-black dark:text-white pt-8 pb-10 border-t border-[var(--border-primary)]">
         <div className="container container-fluid">
           <div className="row flex justify-center items-center">
             <div className="col text-center">
-              <h2 className="mb-4 text-xl font-bold">Let's stay in touch.</h2>
+              <h2 className="mb-4 text-xl font-bold text-black dark:text-white">Let's stay in touch.</h2>
               <div className="flex justify-center space-x-4">
                 {/* Personal Socials */}
                 <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:opacity-85 hover:scale-110 transition-transform duration-300" title="Personal X" aria-label="Follow Khalid Naami on X">
@@ -87,17 +87,17 @@ export default function CustomFooter() {
                 </a>
               </div>
               
-              {/* Legal Links for Monetization / Ad Networks */}
-              <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-                <a href="/about" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">About Me</a>
-                <a href="/blog/tags" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Blog Tags</a>
-                <a href="/blog/authors" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Authors</a>
-                <a href="/game" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Game</a>
-                <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Newsletter</a>
-                <a href="/privacy" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Privacy Policy</a>
-                <a href="/terms" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Terms of Service</a>
-                <a href="/disclaimer" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Disclaimer</a>
-                <a href="/contact" className="hover:text-ds-blue-primary dark:hover:text-ds-blue-accent transition-colors duration-300">Contact Support</a>
+              {/* Footer Links */}
+              <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-black dark:text-white">
+                <a href="/about" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">About Me</a>
+                <a href="/blog/tags" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Blog Tags</a>
+                <a href="/blog/authors" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Authors</a>
+                <a href="/game" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Game</a>
+                <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Newsletter</a>
+                <a href="/privacy" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Privacy Policy</a>
+                <a href="/terms" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Terms of Service</a>
+                <a href="/disclaimer" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Disclaimer</a>
+                <a href="/contact" className="text-black dark:text-white !no-underline hover:text-[var(--ifm-color-primary)] transition-colors duration-200">Contact Support</a>
               </div>
             </div>
           </div>
