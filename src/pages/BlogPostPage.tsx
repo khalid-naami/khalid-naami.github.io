@@ -88,7 +88,7 @@ export default function BlogPostPage() {
                 {post.tags.map((tag) => (
                   <Link
                     key={tag}
-                    to={`/blog/tags/${encodeURIComponent(tag)}`}
+                    to={`/blog/tags/${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`}
                     className="text-xs px-2.5 py-0.5 rounded border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--ifm-color-primary)] no-underline"
                   >
                     {tag}

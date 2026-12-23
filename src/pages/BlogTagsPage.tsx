@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import Layout from '@theme/Layout';
 import blogPosts from '../generated/blog-data.json';
 
@@ -16,6 +16,8 @@ interface BlogPost {
 
 const posts = blogPosts as BlogPost[];
 
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
 export default function BlogTagsPage() {
   const { tag } = useParams();
   const decodedTag = tag ? decodeURIComponent(tag) : null;
@@ -29,17 +31,18 @@ export default function BlogTagsPage() {
   const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
 
   if (decodedTag) {
-    const matching = posts.filter((p) =>
-      p.tags.some((t) => t.toLowerCase() === decodedTag.toLowerCase())
-    );
+    const wanted = slugify(decodedTag);
+    const matching = posts.filter((p) => p.tags.some((t) => slugify(t) === wanted));
+    if (matching.length === 0) return <Navigate to="/blog/tags" replace />;
+    const label = allTags.find(([n]) => slugify(n) === wanted)?.[0] || decodedTag;
     return (
-      <Layout title={`Tag: ${decodedTag}`} description={`Articles tagged ${decodedTag} by Khalid Naami.`}>
+      <Layout title={`Tag: ${label}`} description={`Articles tagged ${label} by Khalid Naami.`}>
         <main className="max-w-[860px] mx-auto px-4 py-10">
           <Link to="/blog/tags" className="text-xs uppercase text-[var(--ifm-color-primary)] no-underline hover:underline">
             ← All Tags
           </Link>
           <h1 className="text-2xl font-bold mt-3 mb-6">
-            {matching.length} articles tagged &ldquo;{decodedTag}&rdquo;
+            {matching.length} articles tagged &ldquo;{label}&rdquo;
           </h1>
           <div className="space-y-4">
             {matching.map((post) => (
@@ -67,7 +70,7 @@ export default function BlogTagsPage() {
           {allTags.map(([name, count]) => (
             <Link
               key={name}
-              to={`/blog/tags/${encodeURIComponent(name)}`}
+              to={`/blog/tags/${slugify(name)}`}
               className="px-4 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--background-secondary)] text-sm text-[var(--text-primary)] hover:border-[var(--ifm-color-primary)] no-underline"
             >
               {name} <span className="text-xs text-[var(--text-secondary)]">({count})</span>

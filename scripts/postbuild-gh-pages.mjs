@@ -42,7 +42,7 @@ const escapeXml = (str) =>
   String(str || '').replace(/[<>&"']/g, (m) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[m]));
 const escapeCdata = (str) => String(str || '').replace(/]]>/g, ']]&gt;');
 
-function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null, h1 = null, body = null, preloadImage = null }) {
+function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 'website', extraLd = null, h1 = null, body = null, preloadImage = null, noindex = false }) {
   const safeTitle = escapeHtml(title);
   const trimDesc = (d) => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 135 ? d.slice(0, 132).replace(/\s+\S*$/, '') + '...' : d; };
   const safeDesc = escapeHtml(trimDesc(description));
@@ -60,6 +60,10 @@ function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 
   const pageH1 = escapeHtml(h1 || title.replace(/\s*\|.*$/, ''));
   const pageBody = body || `<p>${safeDesc}</p>`;
   html = html.replace(/<article>[\s\S]*?<\/article>/, () => `<article><h1>${pageH1}</h1>${pageBody}</article>`);
+
+  if (noindex) {
+    html = html.replace(/<\/head>/, '    <meta name="robots" content="noindex, follow" />\n  </head>');
+  }
 
   if (preloadImage) {
     html = html.replace(/<\/head>/, `    <link rel="preload" as="image" href="${preloadImage}" fetchpriority="high" />\n  </head>`);
@@ -132,7 +136,11 @@ const exploreHtml =
   '<nav aria-label="Explore khalidnaami.com"><h2>Explore khalidnaami.com</h2>' +
   '<p>Khalid Naami is the Founder of KRONVEX. This personal site collects research and analysis on quantitative finance, global macroeconomics, and AI and data engineering, together with a reading list, media appearances, a resume, and a local AI research assistant.</p><ul>' +
   EXPLORE.map(([h, t]) => '<li><a href="' + h + '">' + t + '</a></li>').join('') + '</ul></nav>';
+const tagSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const tagMap = new Map();
+for (const p of blogPosts) for (const t of p.tags || []) { const s = tagSlug(t); if (!tagMap.has(s)) tagMap.set(s, { name: t, posts: [] }); tagMap.get(s).posts.push(p); }
 const STATIC_BODY = {
+  'blog/tags': () => '<p>Browse articles by topic.</p><ul>' + [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length).map(([s, v]) => `<li><a href="/blog/tags/${s}">${escapeHtml(v.name)}</a> (${v.posts.length})</li>`).join('') + '</ul>',
   blog: () => `<p>Articles on quantitative finance, financial AI, data engineering, and global macro.</p>${postLinks(blogPosts)}`,
 };
 for (const r of STATIC_ROUTES) {
@@ -176,6 +184,18 @@ for (const post of blogPosts) {
   });
 }
 
+// 4a. Static pages for every current tag (real post lists, HTTP 200)
+for (const [s, v] of tagMap) {
+  writeRouteHtml(`/blog/tags/${s}`, {
+    noindex: true,
+    title: `Articles tagged ${v.name} | Khalid Naami Blog`,
+    description: `${v.posts.length} article${v.posts.length === 1 ? '' : 's'} tagged ${v.name} on Khalid Naami's blog covering finance, macro, data and AI research.`,
+    canonicalUrl: `${SITE_URL}/blog/tags/${s}/`,
+    h1: `${v.posts.length} article${v.posts.length === 1 ? '' : 's'} tagged “${v.name}”`,
+    body: `<p><a href="/blog/tags">All tags</a></p>${postLinks(v.posts)}${exploreHtml}`,
+  });
+}
+
 // 4b. Redirect stubs (HTTP 200 + meta refresh + canonical + noindex) so removed posts and
 // bare section URLs never end in a 404.
 const redirectStub = (target) => `<!doctype html>
@@ -192,18 +212,6 @@ const writeRedirect = (from, target) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), redirectStub(target), 'utf-8');
 };
-let removedCount = 0;
-const removedFile = path.join(rootDir, 'scripts', 'removed-posts.json');
-if (fs.existsSync(removedFile)) {
-  for (const slug of JSON.parse(fs.readFileSync(removedFile, 'utf-8'))) {
-    writeRedirect(`/blog/${slug}`, '/blog');
-    removedCount++;
-  }
-}
-writeRedirect('/books', '/books/to-read');
-writeRedirect('/media', '/media/interviews');
-writeRedirect('/resume', '/resume/experience');
-console.log(`[POSTBUILD] Generated ${removedCount} redirect stubs for removed posts.`);
 
 // 5. Generate RSS 2.0 (blog/rss.xml & blog/universal-rss.xml)
 const buildBlogDir = path.join(distDir, 'blog');
