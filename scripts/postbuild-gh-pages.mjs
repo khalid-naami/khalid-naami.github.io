@@ -13,6 +13,9 @@ const spa404Html = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="content-language" content="en" />
+    <meta name="description" content="Khalid Naami, Founder of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
+    <meta name="robots" content="noindex" />
     <title>Khalid Naami — Redirecting...</title>
     <script>
       (function () {
@@ -200,6 +203,9 @@ for (const [s, v] of tagMap) {
 // bare section URLs never end in a 404.
 const redirectStub = (target) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" />
+    <meta http-equiv="content-language" content="en" />
+    <meta name="description" content="Khalid Naami, Founder of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
+    <meta name="robots" content="noindex" />
 <title>Redirecting | Khalid Naami</title>
 <meta name="robots" content="noindex, follow" />
 <link rel="canonical" href="${SITE_URL}${target}/" />
