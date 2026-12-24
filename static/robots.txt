@@ -1,45 +1,8 @@
-# Allow Google AdSense, Google Search, and AI Search / Grounding crawlers explicitly
-User-agent: Mediapartners-Google
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-Allow: /ads.txt
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-# Universal rule: covers all crawlers (search engines, AI bots, archivers)
 User-agent: *
 Allow: /
-Disallow: /tags/
-Disallow: /blog/tags/
-Disallow: /search
-Disallow: /markdown-page
-Disallow: /design-system
-Disallow: /blog/authors/
-Disallow: /blog/archive
+Disallow: /404.html
+Disallow: /CNAME
+Disallow: /blog/tags
+Disallow: /blog/authors
 
-# Sitemap Location
-Sitemap: https://khalidnaami.com/sitemap-index.xml
+Sitemap: https://khalidnaami.com/sitemap.xml

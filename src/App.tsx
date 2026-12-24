@@ -14,8 +14,6 @@ import ChatPage from './pages/chat';
 import GamePage from './pages/game';
 import NewsletterPage from './pages/newsletter';
 import SubscribePage from './pages/subscribe';
-import PokemonTCGWantedPage from './pages/pokemon-tcg-wanted';
-import DesignSystemPage from './pages/design-system';
 import NotFoundPage from './pages/404';
 
 export default function App() {
@@ -46,8 +44,6 @@ export default function App() {
       <Route path="/game" element={<GamePage />} />
       <Route path="/newsletter" element={<NewsletterPage />} />
       <Route path="/subscribe" element={<SubscribePage />} />
-      <Route path="/pokemon-tcg-wanted" element={<PokemonTCGWantedPage />} />
-      <Route path="/design-system" element={<DesignSystemPage />} />
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
