@@ -108,7 +108,7 @@ export default function BlogPostPage() {
 
           <div
             className="markdown-body space-y-4 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: post.html }}
+            dangerouslySetInnerHTML={{ __html: post.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, '').replace(/<(\/?)h1(\s[^>]*)?>/gi, '<$1h2$2>') }}
           />
         </article>
 
