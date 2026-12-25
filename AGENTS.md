@@ -9,6 +9,9 @@ This file defines how autonomous AI agents, search crawlers, and research assist
 - **Canonical Origin:** https://khalidnaami.com
 
 ## Preferred Machine-Readable Entrypoints
+- **Official Code-Mode MCP Server:** https://mcp.khalidnaami.com/mcp (Streamable HTTP) · https://khalidnaami.com/mcp/khalidnaami-mcp.mjs (Zero-Dep Stdio)
+- **MCP Discovery Manifest:** https://khalidnaami.com/.well-known/mcp.json
+- **MCP Agent Skill:** https://khalidnaami.com/mcp/SKILL.md
 - **Primary LLM Summary:** https://khalidnaami.com/llms.txt
 - **Homepage Markdown:** https://khalidnaami.com/index.md
 - **Blog Index for LLMs:** https://khalidnaami.com/blog/llms.txt

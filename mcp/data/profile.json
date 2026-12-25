@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-25T13:09:28.061Z",
+  "identity": {
+    "name": "Khalid Naami",
+    "role": "Founder of KRONVEX",
+    "location": "Rabat, Morocco (originally from Laayoune)",
+    "expertise": [
+      "Quantitative Finance",
+      "Options Greeks (Delta, Gamma, Vanna, Charm)",
+      "Financial AI",
+      "Data Engineering",
+      "Global Macroeconomics"
+    ],
+    "philosophy": "He who owns the data, owns the market.",
+    "emails": {
+      "personal": "research@khalidnaami.com",
+      "kronvex": "research@kronvex.org"
+    },
+    "links": {
+      "website": "https://khalidnaami.com",
+      "kronvex": "https://kronvex.org",
+      "github": "https://github.com/khalid-naami",
+      "kronvexGithub": "https://github.com/KRONVEX",
+      "x": "https://x.com/khalidnaami0",
+      "youtube": "https://www.youtube.com/@khalid-naami"
+    }
+  },
+  "kronvex": {
+    "name": "KRONVEX",
+    "founder": "Khalid Naami",
+    "url": "https://kronvex.org",
+    "github": "https://github.com/KRONVEX",
+    "email": "research@kronvex.org",
+    "mcpEndpoint": "https://mcp.kronvex.org/mcp",
+    "pillars": [
+      "Cross-Platform Apps (Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner)",
+      "Market Intelligence (Quantitative Pipelines, Macro Signals, Risk)",
+      "Mission-Critical & Local-First AI (WebGPU/ONNX & GGUF Models, Verified Agents, AI Skills Hub)"
+    ]
+  },
+  "projects": [
+    {
+      "id": "seasonality-data",
+      "name": "Seasonality-data",
+      "description": "Analyzes market seasonality and historical price data for predictive insights.",
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "Pandas"
+      ],
+      "url": "https://seasonality-data.streamlit.app/"
+    },
+    {
+      "id": "black-scholes-option",
+      "name": "Black-Scholes-Option",
+      "description": "Educational and practical implementation explaining the options Greeks.",
+      "technologies": [
+        "Python",
+        "Quantitative Finance"
+      ],
+      "url": "https://github.com/khalid-naami/black-scholes-option"
+    },
+    {
+      "id": "financial-dashboard",
+      "name": "Financial-Dashboard",
+      "description": "Consolidated ecosystem of web applications for investment management.",
+      "technologies": [
+        "JavaScript",
+        "Python",
+        "React"
+      ],
+      "url": "https://github.com/khalid-naami/Financial-Dashboard"
+    },
+    {
+      "id": "zoro-ai",
+      "name": "Zoro AI",
+      "description": "Local RAG AI assistant integrated on khalidnaami.com answering questions from published articles.",
+      "technologies": [
+        "LLMs",
+        "TypeScript",
+        "React"
+      ],
+      "url": "https://khalidnaami.com/chat/"
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2022,
+      "milestone": "Recognized the transformative potential of AI in fintech and quantitative markets."
+    },
+    {
+      "year": 2023,
+      "milestone": "Completed studies in Business Administration and Global Macroeconomics; built Seasonality-data."
+    },
+    {
+      "year": 2024,
+      "milestone": "Pursued remote specializations in Big Data Science & Programming (USA/Canada); released black-scholes-option."
+    },
+    {
+      "year": 2025,
+      "milestone": "Shipped Financial-Dashboard and quantitative data engineering platforms."
+    },
+    {
+      "year": 2026,
+      "milestone": "Founded KRONVEX (https://kronvex.org)."
+    }
+  ],
+  "pages": {
+    "about": {
+      "id": "about",
+      "title": "About Khalid Naami",
+      "description": "Learn about Khalid Naami, Founder of KRONVEX, quantitative finance builder, and AI & data engineer.",
+      "url": "https://khalidnaami.com/about/",
+      "excerpt": "About Khalid Naami Welcome to the digital library and research hub of Khalid Naami . I am a quantitative analyst and software builder. As the Founder of KRONVEX , my work bridges complex market microstructure, options theory, AI, and modern data engineering. My Mission My goal is to build institutional-grade quantitative tools and make them accessible. Modern markets do not move on news stories or basic charts; they are driven by the mechanical hedging flows of market makers and by macroeconomic cycles. This website serves as a repository for my research, tools, and publications. What We Build"
+    },
+    "contact": {
+      "id": "contact",
+      "title": "Contact Support",
+      "description": "Contact Khalid Naami for support, inquiries, or feedback on KRONVEX and quantitative finance research.",
+      "url": "https://khalidnaami.com/contact/",
+      "excerpt": "Contact Us We value your feedback, questions, and business inquiries. Whether you have a question about our financial models, need help navigating the site, or want to discuss a potential partnership, we are here to help. How to Reach Us The best and fastest way to reach out is via email. We strive to respond to all legitimate inquiries within 48-72 business hours. 📧 Personal &amp; Research: research@khalidnaami.com 🏢 KRONVEX (company inquiries): research@kronvex.org · kronvex.org Other Ways to Connect You can also connect with us or follow our latest updates on our social media platforms: X"
+    },
+    "terms": {
+      "id": "terms",
+      "title": "Terms of Service",
+      "description": "Read the Terms of Service for Khalid Naami's Personal Website and publications.",
+      "url": "https://khalidnaami.com/terms/",
+      "excerpt": "Terms of Service Last Updated: July 24, 2026 Welcome to the personal website of Khalid Naami (Founder of KRONVEX). By accessing or using this website (referred to as the &quot;Site&quot;), you agree to be bound by these Terms of Service (referred to as the &quot;Terms&quot;). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately. 1. Description of Services The Site serves as a personal research archive, academic library, and publication platform. The content provided includes quantitative options analytics, global macroeconomic analysis, softwa"
+    },
+    "disclaimer": {
+      "id": "disclaimer",
+      "title": "Financial Disclaimer",
+      "description": "Legal and Financial Disclaimer for Khalid Naami's Website.",
+      "url": "https://khalidnaami.com/disclaimer/",
+      "excerpt": "Financial, Technical &amp; General Disclaimer Last Updated: May 2026 The content provided on this website—including but not limited to all articles, mathematical models, code snippets, market analysis, and macroeconomic commentary—is strictly for educational and informational purposes only . 1. No Financial, Legal, or Professional Advice Khalid Naami is not registered financial advisors, brokers, legal professionals, or political advisors. None of the information contained on this website constitutes a recommendation, solicitation, or offer to buy or sell any securities, options, or other fina"
+    }
+  }
+}

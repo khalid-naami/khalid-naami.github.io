@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2026-07-28",
+  "name": "khalidnaami-mcp",
+  "displayName": "Khalid Naami Official MCP Server",
+  "version": "1.0.0",
+  "architecture": "Code Mode (2-tool ~600-token surface + Classic escape hatch)",
+  "description": "Official read-only Model Context Protocol server for khalidnaami.com — query quantitative finance & AI blog articles, 200+ curated books, resume, projects, and KRONVEX profile with minimal token usage.",
+  "provider": {
+    "person": "Khalid Naami",
+    "role": "Founder of KRONVEX",
+    "url": "https://khalidnaami.com",
+    "organizationUrl": "https://kronvex.org",
+    "skillUrl": "https://khalidnaami.com/mcp/SKILL.md",
+    "contact": "research@khalidnaami.com"
+  },
+  "transports": {
+    "streamableHttp": {
+      "url": "https://mcp.khalidnaami.com/mcp",
+      "protocolVersions": [
+        "2026-07-28",
+        "2025-03-26"
+      ],
+      "stateless": true,
+      "authentication": "none (public read-only)"
+    },
+    "stdio": {
+      "downloadUrl": "https://khalidnaami.com/mcp/khalidnaami-mcp.mjs",
+      "runtime": "node >= 18 (0 dependencies)",
+      "sha256": "96d312a9d9d5ef29f3e3016e8df55529210ffeed11be41ee0c5f3fc40a63adc4",
+      "bytes": 26191,
+      "command": "node",
+      "args": [
+        "khalidnaami-mcp.mjs"
+      ],
+      "classicArgs": [
+        "khalidnaami-mcp.mjs",
+        "--mode",
+        "classic"
+      ]
+    }
+  },
+  "tools": {
+    "codeModeRemote": [
+      "khalidnaami_search",
+      "khalidnaami_query"
+    ],
+    "codeModeStdio": [
+      "khalidnaami_search",
+      "khalidnaami_execute"
+    ],
+    "classicMode": [
+      "khalidnaami_get_profile",
+      "khalidnaami_list_blog",
+      "khalidnaami_get_post",
+      "khalidnaami_list_books",
+      "khalidnaami_get_resume",
+      "khalidnaami_search_all"
+    ]
+  },
+  "resources": [
+    "khalidnaami://profile",
+    "khalidnaami://blog",
+    "khalidnaami://books",
+    "khalidnaami://resume"
+  ],
+  "prompts": [
+    "khalidnaami_bio_brief",
+    "search_quant_research",
+    "recommend_books"
+  ],
+  "security": {
+    "readOnlyByDefault": true,
+    "sandbox": "isolated node:vm (no process/require/env/fetch)",
+    "untrustedDataBoundaries": "per-call random UUID instruction sandwich",
+    "stdoutFraming": "FilteredStdio (zero console.log corruption)",
+    "ssrfPolicy": "strictly restricted to https://khalidnaami.com/mcp/data/*"
+  }
+}
