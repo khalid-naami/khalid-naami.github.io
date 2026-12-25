@@ -1,8 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Moon, Sun, X, ExternalLink } from 'lucide-react';
+import {
+  Menu,
+  Moon,
+  Sun,
+  X,
+  ExternalLink,
+  BookOpen,
+  PlayCircle,
+  FileText,
+  PenLine,
+  Network,
+  MessageSquare,
+  Mail,
+  Search,
+} from 'lucide-react';
 import { useColorMode } from './themeCommon';
 import CustomFooter from '../components/CustomFooter';
+import SearchModal from '../components/SearchModal';
 
 interface LayoutProps {
   title?: string;
@@ -12,22 +27,23 @@ interface LayoutProps {
 }
 
 const LEFT_NAV = [
-  { label: 'Books', to: '/books/to-read', match: '/books' },
-  { label: 'Media', to: '/media/interviews', match: '/media' },
-  { label: 'Resume', to: '/resume/experience', match: '/resume' },
+  { label: 'Books', to: '/books/to-read', match: '/books', Icon: BookOpen },
+  { label: 'Media', to: '/media/interviews', match: '/media', Icon: PlayCircle },
+  { label: 'Resume', to: '/resume/experience', match: '/resume', Icon: FileText },
 ];
 
-const CENTER_NAV = { label: 'Blog', to: '/blog', match: '/blog' };
+const CENTER_NAV = { label: 'Blog', to: '/blog', match: '/blog', Icon: PenLine };
 
 const RIGHT_NAV = [
-  { label: 'Intelligence', to: '/intelligence', match: '/intelligence' },
-  { label: 'Chat', to: '/chat', match: '/chat' },
+  { label: 'Intelligence', to: '/intelligence', match: '/intelligence', Icon: Network },
+  { label: 'Chat', to: '/chat', match: '/chat', Icon: MessageSquare },
 ];
 
 export default function Layout({ title, description, noFooter = false, children }: LayoutProps) {
   const { colorMode, toggleColorMode } = useColorMode();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     if (title) {
@@ -46,11 +62,25 @@ export default function Layout({ title, description, noFooter = false, children 
 
   useEffect(() => {
     setMobileOpen(false);
+    setSearchOpen(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const isActive = (match: string) =>
     location.pathname === match || location.pathname.startsWith(`${match}/`);
+
+  const CenterIcon = CENTER_NAV.Icon;
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--background-primary)] text-[var(--text-primary)]">
@@ -82,18 +112,19 @@ export default function Layout({ title, description, noFooter = false, children 
               <span className="navbar__title text-black dark:text-white">Khalid Naami</span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
-              {LEFT_NAV.map((item) => (
+            <nav className="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+              {LEFT_NAV.map(({ label, to, match, Icon }) => (
                 <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`navbar__item text-sm font-medium !no-underline transition-colors ${
-                    isActive(item.match)
+                  key={to}
+                  to={to}
+                  className={`navbar__item inline-flex items-center gap-1.5 text-sm font-medium !no-underline transition-colors ${
+                    isActive(match)
                       ? 'text-[var(--ifm-color-primary)] font-semibold'
                       : 'text-black dark:text-white hover:text-[var(--ifm-color-primary)]'
                   }`}
                 >
-                  {item.label}
+                  <Icon size={15} aria-hidden="true" className="shrink-0" />
+                  <span>{label}</span>
                 </Link>
               ))}
             </nav>
@@ -102,29 +133,31 @@ export default function Layout({ title, description, noFooter = false, children 
           {/* Center Nav: Blog (exact original centered layout on desktop) */}
           <Link
             to={CENTER_NAV.to}
-            className={`hidden lg:inline-block navbar__item navbar__center-item text-sm font-medium !no-underline transition-colors ${
+            className={`navbar__item navbar__center-item hidden lg:inline-flex items-center gap-1.5 text-sm font-medium !no-underline transition-colors ${
               isActive(CENTER_NAV.match)
                 ? 'text-[var(--ifm-color-primary)] font-semibold'
                 : 'text-black dark:text-white hover:text-[var(--ifm-color-primary)]'
             }`}
           >
-            {CENTER_NAV.label}
+            <CenterIcon size={15} aria-hidden="true" className="shrink-0" />
+            <span>{CENTER_NAV.label}</span>
           </Link>
 
-          {/* Right Nav + Theme Toggle */}
-          <div className="flex items-center gap-6">
-            <nav className="hidden lg:flex items-center gap-6" aria-label="Secondary navigation">
-              {RIGHT_NAV.map((item) => (
+          {/* Right Nav + Search Icon + Theme Toggle */}
+          <div className="flex items-center gap-4">
+            <nav className="hidden lg:flex items-center gap-5" aria-label="Secondary navigation">
+              {RIGHT_NAV.map(({ label, to, match, Icon }) => (
                 <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`navbar__item text-sm font-medium !no-underline transition-colors ${
-                    isActive(item.match)
+                  key={to}
+                  to={to}
+                  className={`navbar__item inline-flex items-center gap-1.5 text-sm font-medium !no-underline transition-colors ${
+                    isActive(match)
                       ? 'text-[var(--ifm-color-primary)] font-semibold'
                       : 'text-black dark:text-white hover:text-[var(--ifm-color-primary)]'
                   }`}
                 >
-                  {item.label}
+                  <Icon size={15} aria-hidden="true" className="shrink-0" />
+                  <span>{label}</span>
                 </Link>
               ))}
               <a
@@ -133,52 +166,71 @@ export default function Layout({ title, description, noFooter = false, children 
                 rel="noopener noreferrer"
                 className="navbar__item navbar-newsletter-link inline-flex items-center gap-1.5 text-sm font-medium !no-underline text-black dark:text-white hover:text-[var(--ifm-color-primary)]"
               >
-                <ExternalLink size={14} aria-hidden="true" />
-                Newsletter
+                <Mail size={15} aria-hidden="true" className="shrink-0" />
+                <span>Newsletter</span>
+                <ExternalLink size={12} aria-hidden="true" className="opacity-70 shrink-0" />
               </a>
             </nav>
 
-            <button
-              type="button"
-              onClick={toggleColorMode}
-              className="p-2 rounded-lg text-black dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition-colors bg-transparent border-0 cursor-pointer"
-              aria-label={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
-              title={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              {colorMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="p-2 rounded-lg text-black dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition-colors bg-transparent border-0 cursor-pointer"
+                aria-label="Search site"
+                title="Search (Ctrl+K)"
+              >
+                <Search size={18} aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleColorMode}
+                className="p-2 rounded-lg text-black dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition-colors bg-transparent border-0 cursor-pointer"
+                aria-label={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {colorMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div className="lg:hidden border-b border-[var(--border-primary)] bg-white dark:bg-black px-4 py-4 shadow-lg">
-            <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
-              {[...LEFT_NAV, CENTER_NAV, ...RIGHT_NAV].map((item) => (
+            <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+              {[...LEFT_NAV, CENTER_NAV, ...RIGHT_NAV].map(({ label, to, match, Icon }) => (
                 <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`navbar__item text-sm py-1.5 px-2 rounded !no-underline ${
-                    isActive(item.match)
+                  key={to}
+                  to={to}
+                  className={`navbar__item inline-flex items-center gap-2.5 text-sm py-2 px-2.5 rounded !no-underline ${
+                    isActive(match)
                       ? 'text-[var(--ifm-color-primary)] font-semibold bg-black/5 dark:bg-white/10'
                       : 'text-black dark:text-white'
                   }`}
                 >
-                  {item.label}
+                  <Icon size={16} aria-hidden="true" className="shrink-0" />
+                  <span>{label}</span>
                 </Link>
               ))}
               <a
                 href="https://x.com/khalidnaami0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="navbar__item text-sm py-1.5 px-2 inline-flex items-center gap-1.5 text-black dark:text-white !no-underline"
+                className="navbar__item text-sm py-2 px-2.5 inline-flex items-center gap-2.5 text-black dark:text-white !no-underline"
               >
-                <ExternalLink size={14} /> Newsletter
+                <Mail size={16} aria-hidden="true" className="shrink-0" />
+                <span>Newsletter</span>
+                <ExternalLink size={12} aria-hidden="true" className="opacity-70 shrink-0" />
               </a>
             </nav>
           </div>
         )}
       </header>
+
+      {/* Independent Client-Side Search Modal (not a route, never indexed) */}
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Page Body */}
       <div className="flex-1 w-full">{children}</div>
