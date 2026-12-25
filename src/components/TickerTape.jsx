@@ -1,29 +1,48 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
 export default function TickerTape() {
   const container = useRef(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!ExecutionEnvironment.canUseDOM || !container.current) {
+    if (!ExecutionEnvironment.canUseDOM || !container.current) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(container.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || !ExecutionEnvironment.canUseDOM || !container.current) {
       return;
     }
 
-    const createWidget = () => {
-      // Clear existing children
+    let currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+    const createWidget = (theme) => {
+      if (!container.current) return;
       while (container.current.firstChild) {
         container.current.removeChild(container.current.firstChild);
       }
 
-      // Placeholder where TradingView will inject the widget
       const widgetContainer = document.createElement('div');
       widgetContainer.className = 'tradingview-widget-container__widget';
       container.current.appendChild(widgetContainer);
 
-      // Hidden copyright link (required by TradingView terms)
       const copyright = document.createElement('div');
       copyright.className = 'tradingview-widget-copyright';
-      // Keep element in layout but invisible to users
       copyright.style.opacity = '0';
       copyright.style.height = '0px';
       copyright.style.pointerEvents = 'none';
@@ -38,13 +57,11 @@ export default function TickerTape() {
       copyright.appendChild(copyrightLink);
       container.current.appendChild(copyright);
 
-      // Script that loads the widget
       const script = document.createElement('script');
       script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
       script.type = 'text/javascript';
       script.async = true;
 
-      const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
       const widgetConfig = {
         symbols: [
           { proName: 'FOREXCOM:SPXUSD', title: 'S&P 500 Index' },
@@ -68,25 +85,24 @@ export default function TickerTape() {
         showSymbolLogo: true,
         isTransparent: true,
         displayMode: 'adaptive',
-        colorTheme: isDarkTheme ? 'dark' : 'light',
+        colorTheme: theme,
         locale: 'en',
       };
 
       script.textContent = JSON.stringify(widgetConfig);
-
       container.current.appendChild(script);
     };
 
-    createWidget();
+    createWidget(currentTheme);
 
-    // Update widget when theme changes
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
-        if (
-          mutation.type === 'attributes' &&
-          mutation.attributeName === 'data-theme'
-        ) {
-          createWidget();
+        if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+          const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          if (nextTheme !== currentTheme) {
+            currentTheme = nextTheme;
+            createWidget(nextTheme);
+          }
         }
       }
     });
@@ -99,7 +115,7 @@ export default function TickerTape() {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [visible]);
 
   return (
     <div
@@ -108,4 +124,4 @@ export default function TickerTape() {
       style={{ marginBottom: 0, lineHeight: 'normal', minHeight: '52px' }}
     />
   );
-} 
+}

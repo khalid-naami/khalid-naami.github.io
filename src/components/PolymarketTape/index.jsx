@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import styles from './styles.module.css';
 import GaugeChart from './GaugeChart';
@@ -25,10 +25,30 @@ const isSafePolymarketImage = (rawUrl) => {
 
 const PolymarketTape = () => {
   const [markets, setMarkets] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const rootRef = useRef(null);
 
   useEffect(() => {
-    if (!ExecutionEnvironment.canUseDOM) return;
+    if (!ExecutionEnvironment.canUseDOM || !rootRef.current) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || !ExecutionEnvironment.canUseDOM) return;
 
     let isMounted = true;
     let retryTimer = null;
@@ -42,7 +62,6 @@ const PolymarketTape = () => {
       retryTimer = setTimeout(fetchMarkets, 5000);
     };
 
-    setLoading(true);
     const fetchMarkets = async () => {
       if (!isMounted) return;
       const apiUrl = 'https://gamma-api.polymarket.com/events?order=createdAt&ascending=false&limit=60';
@@ -53,23 +72,20 @@ const PolymarketTape = () => {
           if (!response.ok) throw new Error('Direct fetch returned non-200');
         } catch (err) {
           if (err.name === 'AbortError') return;
-          // CORS error or network failure, use proxy
           const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`;
           response = await fetch(proxyUrl, { signal: controller.signal });
           if (!response.ok) throw new Error('Proxy fetch failed');
-          
+
           const proxyData = await response.json();
           const data = typeof proxyData.contents === 'string' ? JSON.parse(proxyData.contents) : null;
           processData(data);
           return;
         }
 
-        // If direct fetch succeeded
         const data = await response.json();
         processData(data);
       } catch (error) {
         if (error.name === 'AbortError') return;
-        console.error('Polymarket fetch error, retrying in 5s...', error);
         scheduleRetry();
       }
     };
@@ -81,7 +97,7 @@ const PolymarketTape = () => {
         return;
       }
 
-      const formattedMarkets = data.slice(0, 60).map(event => {
+      const formattedMarkets = data.slice(0, 60).map((event) => {
         try {
           const market = event.markets?.[0];
           const rawSlug = String(event?.slug || '');
@@ -101,7 +117,7 @@ const PolymarketTape = () => {
             outcomePercentage: percentage,
             gaugeColor: getGaugeColor(percentage),
           };
-        } catch (e) {
+        } catch {
           return null;
         }
       }).filter(Boolean);
@@ -110,7 +126,6 @@ const PolymarketTape = () => {
         scheduleRetry();
       } else {
         setMarkets(formattedMarkets.slice(0, 10));
-        setLoading(false);
       }
     };
 
@@ -121,16 +136,16 @@ const PolymarketTape = () => {
       controller.abort();
       if (retryTimer) clearTimeout(retryTimer);
     };
-  }, []);
+  }, [visible]);
 
   if (markets.length === 0) {
-    return <div className={styles.tapeContainer} style={{ minHeight: '64px', backgroundColor: 'transparent' }} />;
+    return <div ref={rootRef} className={styles.tapeContainer} style={{ minHeight: '64px', backgroundColor: 'transparent' }} />;
   }
-  
+
   const duplicatedMarkets = [...markets, ...markets];
 
   return (
-    <div className={styles.tapeContainer}>
+    <div ref={rootRef} className={styles.tapeContainer}>
       <div className={styles.tape}>
         {duplicatedMarkets.map((market, index) => (
           <a href={market.url} target="_blank" rel="noopener noreferrer" key={`${market.id}-${index}`} className={styles.tapeItem}>
@@ -147,4 +162,4 @@ const PolymarketTape = () => {
   );
 };
 
-export default PolymarketTape; 
+export default PolymarketTape;

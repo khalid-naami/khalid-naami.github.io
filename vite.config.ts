@@ -27,7 +27,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: false,
+    sourcemap: true,
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -38,7 +38,7 @@ export default defineConfig({
             },
             {
               name: 'charts',
-              test: /node_modules[\\/](recharts|d3|d3-.*|leaflet)[\\/]/,
+              test: /node_modules[\\/](recharts|d3|d3-.*)[\\/]/,
             },
             {
               name: 'icons',

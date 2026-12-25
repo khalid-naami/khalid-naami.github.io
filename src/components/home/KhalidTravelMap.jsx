@@ -1,6 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 
 const cities = [
   { name: 'Rabat', coords: [34.0209, -6.8416], photo: '/img/travel/rabat.webp' },
@@ -19,47 +17,77 @@ const cities = [
 export default function KhalidTravelMap() {
   const [selectedCity, setSelectedCity] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
 
   useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
+    if (!mapContainerRef.current) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setIsVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(mapContainerRef.current);
+    return () => io.disconnect();
+  }, []);
 
-    const map = L.map(mapContainerRef.current, {
-      center: [35, 10],
-      zoom: 3.5,
-      scrollWheelZoom: false,
-      attributionControl: false,
+  useEffect(() => {
+    if (!isVisible || !mapContainerRef.current || mapInstanceRef.current) return;
+
+    let cancelled = false;
+
+    Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([leafletMod]) => {
+      if (cancelled || !mapContainerRef.current || mapInstanceRef.current) return;
+      const L = leafletMod.default || leafletMod;
+
+      const map = L.map(mapContainerRef.current, {
+        center: [35, 10],
+        zoom: 3.5,
+        scrollWheelZoom: false,
+        attributionControl: false,
+      });
+
+      L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 18 },
+      ).addTo(map);
+
+      const defaultIcon = L.icon({
+        iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+        iconSize: [28, 46],
+        iconAnchor: [14, 46],
+      });
+
+      cities.forEach((city) => {
+        const popupHtml = city.photo
+          ? `<div style="text-align:center;color:#333"><strong style="display:block;margin-bottom:8px">${city.name}</strong><img src="${city.photo}" alt="${city.name}" style="width:150px;border-radius:4px;border:1px solid #ddd" /></div>`
+          : `<div style="text-align:center;color:#333"><strong style="display:block;margin-bottom:6px">${city.name}</strong></div>`;
+
+        L.marker(city.coords, { icon: defaultIcon, alt: `Travel marker for ${city.name}` })
+          .addTo(map)
+          .bindPopup(popupHtml);
+      });
+
+      mapInstanceRef.current = map;
     });
-
-    L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 18 }
-    ).addTo(map);
-
-    const defaultIcon = L.icon({
-      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-      iconSize: [28, 46],
-      iconAnchor: [14, 46],
-    });
-
-    cities.forEach((city) => {
-      const popupHtml = city.photo
-        ? `<div style="text-align:center;color:#333"><strong style="display:block;margin-bottom:8px">${city.name}</strong><img src="${city.photo}" alt="${city.name}" style="width:150px;border-radius:4px;border:1px solid #ddd" /></div>`
-        : `<div style="text-align:center;color:#333"><strong style="display:block;margin-bottom:6px">${city.name}</strong></div>`;
-
-      L.marker(city.coords, { icon: defaultIcon, alt: `Travel marker for ${city.name}` })
-        .addTo(map)
-        .bindPopup(popupHtml);
-    });
-
-    mapInstanceRef.current = map;
 
     return () => {
-      map.remove();
-      mapInstanceRef.current = null;
+      cancelled = true;
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
     };
-  }, []);
+  }, [isVisible]);
 
   useEffect(() => {
     if (selectedCity && mapInstanceRef.current) {
@@ -84,7 +112,7 @@ export default function KhalidTravelMap() {
           </svg>
         </div>
         <div className="map-header-icon">
-          <img src="/img/zoro_ronono.webp" alt="Zoro Avatar" width={40} height={40} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img src="/img/zoro_ronono.webp" alt="Zoro Avatar" width={40} height={40} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
         <div className="map-header-info">
           <span className="map-header-title">Travels</span>
