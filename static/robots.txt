@@ -5,5 +5,6 @@ Disallow: /CNAME
 Disallow: /blog/tags
 Disallow: /blog/authors
 Disallow: /search
+Disallow: /mcp/data/
 
 Sitemap: https://khalidnaami.com/sitemap.xml

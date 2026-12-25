@@ -1,0 +1,6 @@
+name = "khalidnaami-mcp"
+main = "worker.js"
+compatibility_date = "2026-07-28"
+
+# Bind custom domain in Cloudflare Dashboard -> Workers & Pages -> khalidnaami-mcp -> Settings -> Domains & Routes:
+# mcp.khalidnaami.com

@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-25T13:05:17.672Z",
+  "counts": {
+    "alreadyRead": 94,
+    "toRead": 106,
+    "total": 200
+  },
+  "alreadyRead": [
+    {
+      "title": "Inference Engineering",
+      "author": "Philip Kiely",
+      "status": "already-read"
+    },
+    {
+      "title": "When Genius Failed: The Rise and Fall of Long-Term Capital Management",
+      "author": "Roger Lowenstein",
+      "status": "already-read"
+    },
+    {
+      "title": "Large Language Models The Hard Parts: Open source AI solutions for common pitfalls",
+      "author": "Tharsis T. P. Souza & Jonathan K. Regenstein, Jr.",
+      "status": "already-read"
+    },
+    {
+      "title": "The Art of Doing Science and Engineering: Learning to Learn",
+      "author": "Richard W. Hamming",
+      "status": "already-read"
+    },
+    {
+      "title": "On Writing: A Memoir of the Craft",
+      "author": "Stephen King",
+      "status": "already-read"
+    },
+    {
+      "title": "Shoe Dog: A Memoir by the Creator of Nike",
+      "author": "Phil Knight",
+      "status": "already-read"
+    },
+    {
+      "title": "Yield: How Google Bought, Built, and Bullied Its Way to Advertising Dominance",
+      "author": "Ari Paparo",
+      "status": "already-read"
+    },
+    {
+      "title": "How Google Works",
+      "author": "Eric Schmidt, Jonathan Rosenberg",
+      "status": "already-read"
+    },
+    {
+      "title": "$100M Leads: How to Get Strangers to Want to Buy Your Stuff",
+      "author": "Alex Hormozi",
+      "status": "already-read"
+    },
+    {
+      "title": "Play Nice But Win: A CEO's Journey from Founder to Leader",
+      "author": "Michael Dell, James Kaplan",
+      "status": "already-read"
+    },
+    {
+      "title": "Who Knew",
+      "author": "Barry Diller",
+      "status": "already-read"
+    },
+    {
+      "title": "Zen and the Art of Motorcycle Maintenance: An Inquiry into Values",
+      "author": "Robert M. Pirsig",
+      "status": "already-read"
+    },
+    {
+      "title": "The Experimentation Machine: Finding Product-Market Fit in the Age of AI",
+      "author": "Jeffrey J Bussgang",
+      "status": "already-read"
+    },
+    {
+      "title": "The Book of Why: The New Science of Cause and Effect",
+      "author": "Judea Pearl, Dana Mackenzie",
+      "status": "already-read"
+    },
+    {
+      "title": "This is Marketing: You Can't Be Seen Until You Learn to See",
+      "author": "Seth Godin",
+      "status": "already-read"
+    },
+    {
+      "title": "AI Engineering: Building Applications with Foundation Models",
+      "author": "Chip Huyen",
+      "status": "already-read"
+    },
+    {
+      "title": "Influence: The Psychology of Persuasion",
+      "author": "Robert B. Cialdini",
+      "status": "already-read"
+    },
+    {
+      "title": "Working Backwards: Insights, Stories, and Secrets from Inside Amazon",
+      "author": "Colin Bryar, Bill Carr",
+      "status": "already-read"
+    },
+    {
+      "title": "Founder vs Investor: The Honest Truth About Venture Capital from Startup to IPO",
+      "author": "Elizabeth Zalman, Jerry Neumann",
+      "status": "already-read"
+    },
+    {
+      "title": "The Nvidia Way: Jensen Huang and the Making of a Tech Giant",
+      "author": "Tae Kim",
+      "status": "already-read"
+    },
+    {
+      "title": "What It Takes: Lessons in the Pursuit of Excellence",
+      "author": "Stephen A. Schwarzman",
+      "status": "already-read"
+    },
+    {
+      "title": "Thinking in Systems",
+      "author": "Donella H. Meadows",
+      "status": "already-read"
+    },
+    {
+      "title": "The Beginning of Infinity: Explanations That Transform the World",
+      "author": "David Deutsch",
+      "status": "already-read"
+    },
+    {
+      "title": "Liar's Poker: Rising through the Wreckage on Wall Street",
+      "author": "Michael Lewis",
+      "status": "already-read"
+    },
+    {
+      "title": "Rework",
+      "author": "Jason Fried, David Heinemeier Hansson",
+      "status": "already-read"
+    },
+    {
+      "title": "Skin in the Game: Hidden Asymmetries in Daily Life",
+      "author": "Nassim Nicholas Taleb",
+      "status": "already-read"
+    },
+    {
+      "title": "The Black Swan: The Impact of the Highly Improbable",
+      "author": "Nassim Nicholas Taleb",
+      "status": "already-read"
+    },
+    {
+      "title": "Sales Pitch: How to Craft a Story to Stand Out and Win",
+      "author": "April Dunford",
+      "status": "already-read"
+    },
+    {
+      "title": "Never Enough: From Barista to Billionaire",
+      "author": "Andrew Wilkinson",
+      "status": "already-read"
+    },
+    {
+      "title": "The Third Wave: An Entrepreneur's Vision of the Future",
+      "author": "Steve Case",
+      "status": "already-read"
+    },
+    {
+      "title": "The Art of Learning: An Inner Journey to Optimal Performance",
+      "author": "Josh Waitzkin",
+      "status": "already-read"
+    },
+    {
+      "title": "Start with Why: How Great Leaders Inspire Everyone to Take Action",
+      "author": "Simon Sinek",
+      "status": "already-read"
+    },
+    {
+      "title": "The Real Madrid Way: How Values Created the Most Successful Sports Team on the Planet",
+      "author": "Steven G. Mandis",
+      "status": "already-read"
+    },
+    {
+      "title": "Traction: Get a Grip on Your Business",
+      "author": "Gino Wickman",
+      "status": "already-read"
+    },
+    {
+      "title": "User Story Mapping: Discover the Whole Story, Build the Right Product",
+      "author": "Jeff Patton",
+      "status": "already-read"
+    },
+    {
+      "title": "No Rules Rules: Netflix and the Culture of Reinvention",
+      "author": "Reed Hastings, Erin Meyer",
+      "status": "already-read"
+    },
+    {
+      "title": "The Innovator's Dilemma: The Revolutionary Book That Will Change the Way You Do Business",
+      "author": "Clayton M. Christensen",
+      "status": "already-read"
+    },
+    {
+      "title": "Competing Against Luck: The Story of Innovation and Customer Choice",
+      "author": "Clayton M. Christensen, Karen Dillon, Taddy Hall, David S. Duncan",
+      "status": "already-read"
+    },
+    {
+      "title": "Predictable Revenue: Turn Your Business Into a Sales Machine with the $100 Million Best Practices of Salesforce.com",
+      "author": "Aaron Ross, Marylou Tyler",
+      "status": "already-read"
+    },
+    {
+      "title": "When Coffee and Kale Compete: Become great at making products people will buy",
+      "author": "Alan Klement",
+      "status": "already-read"
+    },
+    {
+      "title": "The Amazon Way: Amazon's 14 Leadership Principles",
+      "author": "John Rossman",
+      "status": "already-read"
+    },
+    {
+      "title": "The Ride of a Lifetime: Lessons Learned from 15 Years as CEO of the Walt Disney Company",
+      "author": "Robert Iger",
+      "status": "already-read"
+    },
+    {
+      "title": "Amp It Up: Leading for Hypergrowth by Raising Expectations, Increasing Urgency, and Elevating Intensity",
+      "author": "Frank Slootman",
+      "status": "already-read"
+    },
+    {
+      "title": "Behind the Cloud: The Untold Story of How Salesforce.com Went from Idea to Billion-Dollar Company-and Revolutionized an Industry",
+      "author": "Marc Benioff, Carlye Adler",
+      "status": "already-read"
+    },
+    {
+      "title": "Empowered: Ordinary People, Extraordinary Products",
+      "author": "Marty Cagan",
+      "status": "already-read"
+    },
+    {
+      "title": "Sell the Way You Buy: A Modern Approach To Sales That Actually Works (Even On You!)",
+      "author": "David Priemer",
+      "status": "already-read"
+    },
+    {
+      "title": "$100M Offers: How to Make Offers So Good People Feel Stupid Saying No",
+      "author": "Alex Hormozi",
+      "status": "already-read"
+    },
+    {
+      "title": "Buy Back Your Time: Get Unstuck, Reclaim Your Freedom, and Build Your Empire",
+      "author": "Dan Martell",
+      "status": "already-read"
+    },
+    {
+      "title": "High Output Management",
+      "author": "Andrew S. Grove",
+      "status": "already-read"
+    },
+    {
+      "title": "Obviously Awesome: How to Nail Product Positioning so Customers Get It, Buy It, Love It",
+      "author": "April Dunford",
+      "status": "already-read"
+    },
+    {
+      "title": "The Challenger Sale: Taking Control of the Customer Conversation",
+      "author": "Matthew Dixon, Brent Adamson",
+      "status": "already-read"
+    },
+    {
+      "title": "From Project to Profit: How to Build a Business Around Your Open Source Project",
+      "author": "Heather Meeker",
+      "status": "already-read"
+    },
+    {
+      "title": "The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers",
+      "author": "Ben Horowitz",
+      "status": "already-read"
+    },
+    {
+      "title": "Blue Ocean Strategy, Expanded Edition: How to Create Uncontested Market Space and Make the Competition Irrelevant",
+      "author": "W. Chan Kim, Renée Mauborgne",
+      "status": "already-read"
+    },
+    {
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "status": "already-read"
+    },
+    {
+      "title": "Think Again: The Power of Knowing What You Don't Know",
+      "author": "Adam Grant",
+      "status": "already-read"
+    },
+    {
+      "title": "Elon Musk",
+      "author": "Walter Isaacson",
+      "status": "already-read"
+    },
+    {
+      "title": "The intelligent investor: The Definitive Book on Value Investing",
+      "author": "Benjamin Graham",
+      "status": "already-read"
+    },
+    {
+      "title": "Refactoring UI",
+      "author": "Adam Wathan, Steve Schoger",
+      "status": "already-read"
+    },
+    {
+      "title": "Principles: Life and Work",
+      "author": "Ray Dalio",
+      "status": "already-read"
+    },
+    {
+      "title": "Crossing the Chasm, 3rd Edition: Marketing and Selling Disruptive Products to Mainstream Customer",
+      "author": "Geoffrey A. Moore",
+      "status": "already-read"
+    },
+    {
+      "title": "No Red Lights: Reflections on Life, 50 Years in Venture Capital, and Never Driving Alone",
+      "author": "Alan J. Patricof",
+      "status": "already-read"
+    },
+    {
+      "title": "To Sell Is Human: The Surprising Truth About Moving Others",
+      "author": "Daniel H. Pink",
+      "status": "already-read"
+    },
+    {
+      "title": "The Courage to Be Disliked: The Japanese Phenomenon That Shows You How to Change Your Life and Achieve Real Happiness",
+      "author": "Ichiro Kishimi, Fumitake Koga",
+      "status": "already-read"
+    },
+    {
+      "title": "Inspired: How to Create Tech Products Customers Love",
+      "author": "Marty Cagan",
+      "status": "already-read"
+    },
+    {
+      "title": "Never Split the Difference: Negotiating as if Your Life Depended on It",
+      "author": "Chris Voss",
+      "status": "already-read"
+    },
+    {
+      "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+      "author": "Morgan Housel",
+      "status": "already-read"
+    },
+    {
+      "title": "The Mom Test: How to Talk to Customers & Learn If Your Business Is a Good Idea When Everyone Is Lying to You",
+      "author": "Rob Fitzpatrick",
+      "status": "already-read"
+    },
+    {
+      "title": "Blitzscaling: The Lightning-Fast Path to Building Massively Valuable Companies",
+      "author": "Reid Hoffman",
+      "status": "already-read"
+    },
+    {
+      "title": "Disciplined Entrepreneurship: 24 Steps to a Successful Startup",
+      "author": "Bill Aulet",
+      "status": "already-read"
+    },
+    {
+      "title": "Who: The A Method for Hiring",
+      "author": "Geoff Smart",
+      "status": "already-read"
+    },
+    {
+      "title": "The Great CEO Within: The Tactical Guide to Company Building",
+      "author": "Matt Mochary",
+      "status": "already-read"
+    },
+    {
+      "title": "Hooked: How to Build Habit-Forming Products",
+      "author": "Nir Eyal",
+      "status": "already-read"
+    },
+    {
+      "title": "The Sales Acceleration Formula: Using Data, Technology, and Inbound Selling to Go from $0 to $100 Million",
+      "author": "Mark Roberge",
+      "status": "already-read"
+    },
+    {
+      "title": "Moonwalking with Einstein: The Art and Science of Remembering Everything",
+      "author": "Joshua Foer",
+      "status": "already-read"
+    },
+    {
+      "title": "Sapiens: A Brief History of Humankind",
+      "author": "Yuval Noah Harari",
+      "status": "already-read"
+    },
+    {
+      "title": "21 Lessons for the 21st Century",
+      "author": "Yuval Noah Harari",
+      "status": "already-read"
+    },
+    {
+      "title": "Homo Deus: A Brief History of Tomorrow",
+      "author": "Yuval Noah Harari",
+      "status": "already-read"
+    },
+    {
+      "title": "The Presentation Secrets of Steve Jobs: How to Be Insanely Great in Front of Any Audience",
+      "author": "Carmine Gallo",
+      "status": "already-read"
+    },
+    {
+      "title": "Measure What Matters: The Simple Idea that Drives 10x Growth",
+      "author": "John Doerr",
+      "status": "already-read"
+    },
+    {
+      "title": "High Growth Handbook: Scaling Startups from 10 to 10,000 People",
+      "author": "Elad Gil",
+      "status": "already-read"
+    },
+    {
+      "title": "Zero to One: Notes on Start Ups, or How to Build the Future",
+      "author": "Peter Thiel, Blake Masters",
+      "status": "already-read"
+    },
+    {
+      "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+      "author": "Eric Jorgenson, Tim Feriss",
+      "status": "already-read"
+    },
+    {
+      "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+      "author": "James Clear",
+      "status": "already-read"
+    },
+    {
+      "title": "How to Win Friends & Influence People",
+      "author": "Dale Carnegle",
+      "status": "already-read"
+    },
+    {
+      "title": "A Random Walk Down Wall Street: The Time-Tested Strategy for Successful Investing",
+      "author": "Burton G. Malkiel",
+      "status": "already-read"
+    },
+    {
+      "title": "The 15 Commitments of Conscious Leadership: A New Paradigm for Sustainable Success",
+      "author": "Jim Dethmer",
+      "status": "already-read"
+    },
+    {
+      "title": "What Got You Here Won't Get You There: How successful people become even more successful",
+      "author": "Marshall Goldsmith",
+      "status": "already-read"
+    },
+    {
+      "title": "The Design of Everyday Things",
+      "author": "Donald Norman",
+      "status": "already-read"
+    },
+    {
+      "title": "Getting Things Done: The Art of Stress-Free Productivity",
+      "author": "David Allen",
+      "status": "already-read"
+    },
+    {
+      "title": "Build: An Unorthodox Guide to Making Things Worth Making",
+      "author": "Tony Fadell",
+      "status": "already-read"
+    },
+    {
+      "title": "The (Mis)Behaviour of Markets: A Fractal View of Risk, Ruin and Reward",
+      "author": "Benoit B. Mandelbrot",
+      "status": "already-read"
+    },
+    {
+      "title": "The Lean Startup: How Constant Innovation Creates Radically Successful Businesses",
+      "author": "Eric Ries",
+      "status": "already-read"
+    },
+    {
+      "title": "Rich Dad Poor Dad: What the Rich Teach Their Kids About Money That the Poor and Middle Class Do Not!",
+      "author": "Robert T. Kiyosaki",
+      "status": "already-read"
+    }
+  ],
+  "toRead": [
+    {
+      "title": "The Wealthy Barber, Updated 3rd Edition: Everyone's Commonsense Guide to Becoming Financially Independent",
+      "author": "David Chilton",
+      "status": "to-read"
+    },
+    {
+      "title": "The Zero Marginal Cost Society: The Internet of Things, the Collaborative Commons, and the Eclipse of Capitalism",
+      "author": "Jeremy Rifkin",
+      "status": "to-read"
+    },
+    {
+      "title": "Scythe (Arc of a Scythe)",
+      "author": "Neal Shusterman",
+      "status": "to-read"
+    },
+    {
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "status": "to-read"
+    },
+    {
+      "title": "The Effective Executive: The Definitive Guide to Getting the Right Things Done",
+      "author": "Peter Drucker",
+      "status": "to-read"
+    },
+    {
+      "title": "Conscious Business: How to Build Value Through Values",
+      "author": "Fred Kofman",
+      "status": "to-read"
+    },
+    {
+      "title": "The Goal: A Process of Ongoing Improvement",
+      "author": "Eliyahu M Goldratt, Jeff Cox",
+      "status": "to-read"
+    },
+    {
+      "title": "Playing to Win: How Strategy Really Works",
+      "author": "A.G. Lafley, Roger L. Martin",
+      "status": "to-read"
+    },
+    {
+      "title": "Range: Why Generalists Triumph in a Specialized World",
+      "author": "David Epstein",
+      "status": "to-read"
+    },
+    {
+      "title": "Pachinko",
+      "author": "Min Jin Lee",
+      "status": "to-read"
+    },
+    {
+      "title": "Designing Your Life: How to Build a Well-Lived, Joyful Life",
+      "author": "Bill Burnett, Dave Evans",
+      "status": "to-read"
+    },
+    {
+      "title": "Outlive: The Science and Art of Longevity",
+      "author": "Peter Attia, Bill Gifford",
+      "status": "to-read"
+    },
+    {
+      "title": "Invention: A Life",
+      "author": "James Dyson",
+      "status": "to-read"
+    },
+    {
+      "title": "Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets",
+      "author": "Nassim Nicholas Taleb",
+      "status": "to-read"
+    },
+    {
+      "title": "The Fund: Ray Dalio, Bridgewater Associates, and the Unraveling of a Wall Street Legend",
+      "author": "Rob Copeland",
+      "status": "to-read"
+    },
+    {
+      "title": "How Economics Explains the World: A Short History of Humanity: A Brief and Powerful Economic History with Timeless Lessons, Learn How Markets Mold Society",
+      "author": "Andrew Leigh",
+      "status": "to-read"
+    },
+    {
+      "title": "From Third World to First: Singapore and the Asian Economic Boom",
+      "author": "Lee Kuan Yew",
+      "status": "to-read"
+    },
+    {
+      "title": "Self-Esteem: A Proven Program of Cognitive Techniques for Assessing, Improving, and Maintaining Your Self-Esteem",
+      "author": "Matthew McKay, Patrick Fanning",
+      "status": "to-read"
+    },
+    {
+      "title": "Tao of Charlie Munger: A Compilation of Quotes from Berkshire Hathaway's Vice Chairman on Life, Business, and the Pursuit of Wealth",
+      "author": "David Clark",
+      "status": "to-read"
+    },
+    {
+      "title": "In the Company of Giants: Candid Conversations with the Visionaries of the Digital World",
+      "author": "Rama Dev Jager, Rafael Ortiz",
+      "status": "to-read"
+    },
+    {
+      "title": "Hard Drive: Bill Gates and the Making of the Microsoft Empire",
+      "author": "James Wallace, Jim Erickson",
+      "status": "to-read"
+    },
+    {
+      "title": "Genius Makers: The Mavericks Who Brought AI to Google, Facebook, and the World",
+      "author": "Cade Metz",
+      "status": "to-read"
+    },
+    {
+      "title": "Supremacy: AI, ChatGPT, and the Race that Will Change the World",
+      "author": "Parmy Olson",
+      "status": "to-read"
+    },
+    {
+      "title": "In The Plex: How Google Thinks, Works, and Shapes Our Lives",
+      "author": "Steven Levy",
+      "status": "to-read"
+    },
+    {
+      "title": "The WEIRDest People in the World: How the West Became Psychologically Peculiar and Particularly Prosperous",
+      "author": "Joseph Henrich",
+      "status": "to-read"
+    },
+    {
+      "title": "A Message to Garcia",
+      "author": "Elbert Hubbard",
+      "status": "to-read"
+    },
+    {
+      "title": "Why Greatness Cannot Be Planned: The Myth of the Objective",
+      "author": "Kenneth O. Stanley, Joel Lehman",
+      "status": "to-read"
+    },
+    {
+      "title": "Scale: The Universal Laws of Growth, Innovation, Sustainability, and the Pace of Life in Organisms, Cities, Economies, and Companies",
+      "author": "Geoffrey West",
+      "status": "to-read"
+    },
+    {
+      "title": "The Power of Regret: How Looking Backward Moves Us Forward",
+      "author": "Daniel H. Pink",
+      "status": "to-read"
+    },
+    {
+      "title": "The Making of Prince of Persia: Journals 1985-1993",
+      "author": "Jordan Mechner",
+      "status": "to-read"
+    },
+    {
+      "title": "Sam Walton: Made in America",
+      "author": "Sam Walton",
+      "status": "to-read"
+    },
+    {
+      "title": "Made in Japan: Akio Morita and Sony",
+      "author": "Akio Morita",
+      "status": "to-read"
+    },
+    {
+      "title": "Open: An Autobiography",
+      "author": "Andre Agassi",
+      "status": "to-read"
+    },
+    {
+      "title": "Enough: True Measures of Money, Business, and Life",
+      "author": "John C. Bogle",
+      "status": "to-read"
+    },
+    {
+      "title": "Endurance: Shackleton's Incredible Voyage",
+      "author": "Alfred Lansing",
+      "status": "to-read"
+    },
+    {
+      "title": "Get Together: How to Build a Community With Your People",
+      "author": "Bailey Richardson, Kevin Huynh, Kai Elmer Sotto",
+      "status": "to-read"
+    },
+    {
+      "title": "White Collar Boxing: One Man's Journey from the Office to the Ring",
+      "author": "John E. Oden",
+      "status": "to-read"
+    },
+    {
+      "title": "Flow: The Psychology of Optimal Experience",
+      "author": "Mihaly Csikszentmihalyi",
+      "status": "to-read"
+    },
+    {
+      "title": "The Lessons of History",
+      "author": "Will Durant, Ariel Durant",
+      "status": "to-read"
+    },
+    {
+      "title": "The Qualified Sales Leader: Proven Lessons from a Five Time CRO",
+      "author": "John McMahon",
+      "status": "to-read"
+    },
+    {
+      "title": "Design Is Storytelling",
+      "author": "Ellen Lupton",
+      "status": "to-read"
+    },
+    {
+      "title": "Venture Deals: Be Smarter Than Your Lawyer and Venture Capitalist",
+      "author": "Brad Feld, Jason Mendelson",
+      "status": "to-read"
+    },
+    {
+      "title": "Secrets of Sand Hill Road: Venture Capital and How to Get It",
+      "author": "Scott Kupor, Eric Ries",
+      "status": "to-read"
+    },
+    {
+      "title": "The minimalist entrepreneur: How great founders do more with less",
+      "author": "Sahil Lavingia",
+      "status": "to-read"
+    },
+    {
+      "title": "Focus: The ASML way - Inside the power struggle over the most complex machine on earth",
+      "author": "Marc Hijink",
+      "status": "to-read"
+    },
+    {
+      "title": "American Kingpin: The Epic Hunt for the Criminal Mastermind Behind the Silk Road",
+      "author": "Nick Bilton",
+      "status": "to-read"
+    },
+    {
+      "title": "Writing That Works; How to Communicate Effectively In Business",
+      "author": "Kenneth Roman, Joel Raphaelson",
+      "status": "to-read"
+    },
+    {
+      "title": "Shape Up: Stop Running in Circles and Ship Work that Matters",
+      "author": "Ryan Singer",
+      "status": "to-read"
+    },
+    {
+      "title": "Only the Paranoid Survive: How to Exploit the Crisis Points That Challenge Every Company",
+      "author": "Andrew S. Grove",
+      "status": "to-read"
+    },
+    {
+      "title": "make: The Indie Maker Handbook",
+      "author": "Pieter Levels",
+      "status": "to-read"
+    },
+    {
+      "title": "7 Powers: The Foundations of Business Strategy",
+      "author": "Hamilton Helmer",
+      "status": "to-read"
+    },
+    {
+      "title": "Read Write Own: Building the Next Era of the Internet",
+      "author": "Chris Dixon",
+      "status": "to-read"
+    },
+    {
+      "title": "Why Machines Learn: The Elegant Math Behind Modern AI",
+      "author": "Anil Ananthaswamy",
+      "status": "to-read"
+    },
+    {
+      "title": "The JOLT Effect: How High Performers Overcome Customer Indecision",
+      "author": "Matthew Dixon, Ted McKenna",
+      "status": "to-read"
+    },
+    {
+      "title": "Badass: Making Users Awesome",
+      "author": "Kathy Sierra",
+      "status": "to-read"
+    },
+    {
+      "title": "Alchemy: The Surprising Power of Ideas That Don't Make Sense",
+      "author": "Rory Sutherland",
+      "status": "to-read"
+    },
+    {
+      "title": "Creativity, Inc.: Overcoming the Unseen Forces That Stand in the Way of True Inspiration",
+      "author": "Ed Catmull, Amy Wallace",
+      "status": "to-read"
+    },
+    {
+      "title": "Startup: A Silicon Valley Adventure",
+      "author": "Jerry Kaplan",
+      "status": "to-read"
+    },
+    {
+      "title": "Radical Uncertainty",
+      "author": "John Kay, Mervyn King",
+      "status": "to-read"
+    },
+    {
+      "title": "The E-Myth Revisited: Why Most Small Businesses Don't Work and What to Do About It",
+      "author": "Michael E. Gerber",
+      "status": "to-read"
+    },
+    {
+      "title": "Make Time: How to Focus on What Matters Every Day",
+      "author": "Jake Knapp, John Zeratsky",
+      "status": "to-read"
+    },
+    {
+      "title": "The Art of War",
+      "author": "Sun Tzu",
+      "status": "to-read"
+    },
+    {
+      "title": "Same as Ever: A Guide to What Never Changes",
+      "author": "Gabriel Weinberg",
+      "status": "to-read"
+    },
+    {
+      "title": "Traction: How Any Startup Can Achieve Explosive Customer Growth",
+      "author": "Gabriel Weinberg",
+      "status": "to-read"
+    },
+    {
+      "title": "Do Less Better: The Power of Strategic Sacrifice in a Complex World",
+      "author": "J. Bell",
+      "status": "to-read"
+    },
+    {
+      "title": "People Powered: How Communities Can Supercharge Your Business, Brand, and Teams",
+      "author": "Jono Bacon",
+      "status": "to-read"
+    },
+    {
+      "title": "The Challenger Sale: Taking Control of the Customer Conversation",
+      "author": "Matthew Dixon, Brent Adamson",
+      "status": "to-read"
+    },
+    {
+      "title": "Working in Public: The Making and Maintenance of Open Source Software",
+      "author": "Nadia Eghbal",
+      "status": "to-read"
+    },
+    {
+      "title": "The Rational Optimist: How Prosperity Evolves",
+      "author": "Matt Ridley",
+      "status": "to-read"
+    },
+    {
+      "title": "Man's Search for Meaning",
+      "author": "Viktor E. Frankl",
+      "status": "to-read"
+    },
+    {
+      "title": "Resilience: Hard-Won Wisdom for Living a Better Life",
+      "author": "Eric Greitens",
+      "status": "to-read"
+    },
+    {
+      "title": "Built to Sell: Creating a Business That Can Thrive Without You",
+      "author": "John Warrilow",
+      "status": "to-read"
+    },
+    {
+      "title": "The Innovator's Solution: Creating and Sustaining Successful Growth",
+      "author": "Clayton M. Christensen",
+      "status": "to-read"
+    },
+    {
+      "title": "The Messy Middle: Finding Your Way Through the Hardest and Most Crucial Part of Any Bold Venture",
+      "author": "Scott Belsky",
+      "status": "to-read"
+    },
+    {
+      "title": "Recruiting",
+      "author": "Ryan Breslow",
+      "status": "to-read"
+    },
+    {
+      "title": "Radical Candor: Fully Revised & Updated Edition: Be a Kick-Ass Boss Without Losing Your Humanity",
+      "author": "Kim Scott",
+      "status": "to-read"
+    },
+    {
+      "title": "Founders at Work: Stories of Startups' Early Days",
+      "author": "Jessica Livingston",
+      "status": "to-read"
+    },
+    {
+      "title": "More Money Than God: Hedge Funds and the Making of a New Elite",
+      "author": "Sebastian Mallaby",
+      "status": "to-read"
+    },
+    {
+      "title": "The Alchemy of Finance",
+      "author": "George Soros",
+      "status": "to-read"
+    },
+    {
+      "title": "Market Wizards: Interviews with Top Traders",
+      "author": "Jack D. Schwager",
+      "status": "to-read"
+    },
+    {
+      "title": "The Most Important Thing: Uncommon Sense for The Thoughtful Investor",
+      "author": "Howard Marks",
+      "status": "to-read"
+    },
+    {
+      "title": "Nudge: The Final Edition: Improving Decisions About Money, Health, and the Environment",
+      "author": "Richard H. Thaler, Cass R. Sunstein",
+      "status": "to-read"
+    },
+    {
+      "title": "Dare to Lead: Brave Work. Tough Conversations. Whole Hearts.",
+      "author": "Brene Brown",
+      "status": "to-read"
+    },
+    {
+      "title": "Indistractable: How to Control Your Attention and Choose Your Life",
+      "author": "Nir Eyal",
+      "status": "to-read"
+    },
+    {
+      "title": "Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability",
+      "author": "Steve Krug",
+      "status": "to-read"
+    },
+    {
+      "title": "Thinking in Bets: Making Smarter Decisions When You Don't Have All the Facts",
+      "author": "Annie Duke",
+      "status": "to-read"
+    },
+    {
+      "title": "Cracking the PM Career: The Skills, Frameworks, and Practices To Become a Great Product Manager",
+      "author": "Jackie Bavaro, Gayle McDowell",
+      "status": "to-read"
+    },
+    {
+      "title": "Cracking the PM Interview: How to Land a Product Manager Job in Technology",
+      "author": "Gayle Laakmann McDowell, Jackie Bavaro",
+      "status": "to-read"
+    },
+    {
+      "title": "Loved: How to Rethink Marketing for Tech Products (Silicon Valley Product Group)",
+      "author": "Martina Lauchengco, Todd Wilms, Chris Jones",
+      "status": "to-read"
+    },
+    {
+      "title": "The Inmates Are Running the Asylum: Why High Tech Products Drive Us Crazy and How to Restore the Sanity",
+      "author": "Alan Cooper",
+      "status": "to-read"
+    },
+    {
+      "title": "Product Leadership: How Top Product Managers Launch Awesome Products and Build Successful Teams",
+      "author": "Richard Banfield, Martin Eriksson, Nate Walkingshaw",
+      "status": "to-read"
+    },
+    {
+      "title": "Escaping the Build Trap: How Effective Product Management Creates Real Value",
+      "author": "Melissa Perri",
+      "status": "to-read"
+    },
+    {
+      "title": "Strong Product People: A Complete Guide to Developing Great Product Managers",
+      "author": "Petra Wille",
+      "status": "to-read"
+    },
+    {
+      "title": "Continuous Discovery Habits: Discover Products that Create Customer Value and Business Value",
+      "author": "Teresa Torres",
+      "status": "to-read"
+    },
+    {
+      "title": "Change: How to Make Big Things Happen",
+      "author": "Damon Centola",
+      "status": "to-read"
+    },
+    {
+      "title": "A Guide to the Good Life: The Ancient Art of Stoic Joy",
+      "author": "William B. Irvine",
+      "status": "to-read"
+    },
+    {
+      "title": "The Voltage Effect: How to Make Good Ideas Great and Great Ideas Scale",
+      "author": "John A List",
+      "status": "to-read"
+    },
+    {
+      "title": "Poor Charlie's Almanack: The Wit and Wisdom of Charles T. Munger",
+      "author": "Peter D. Kaufman",
+      "status": "to-read"
+    },
+    {
+      "title": "Sprint: How to Solve Big Problems and Test New Ideas in Just Five Days",
+      "author": "Jake Knapp, John Zeratsky, Braden Kowitz, Dan Bittner",
+      "status": "to-read"
+    },
+    {
+      "title": "Predictably Irrational, Revised and Expanded Edition: The Hidden Forces That Shape Our Decisions",
+      "author": "Dr. Dan Ariely",
+      "status": "to-read"
+    },
+    {
+      "title": "The Hero with a Thousand Faces",
+      "author": "Joseph Campbell",
+      "status": "to-read"
+    },
+    {
+      "title": "The Power Presenter: Technique, Style, and Strategy from Americas Top Speaking Coach",
+      "author": "Jerry Weissman",
+      "status": "to-read"
+    },
+    {
+      "title": "The Startup Owners Manual: The Step-By-Step Guide for Building a Great Company",
+      "author": "Steve Blank, Bob Dorf",
+      "status": "to-read"
+    },
+    {
+      "title": "Lights Out: Pride, Delusion, and the Fall of General Electric",
+      "author": "Ted Mann, Thomas Gryta",
+      "status": "to-read"
+    },
+    {
+      "title": "Story: Substance, Structure, Style, and the Principles of Screenwriting",
+      "author": "Robert McKee",
+      "status": "to-read"
+    },
+    {
+      "title": "Actionable Gamification: Beyond Points, Badges and Leaderboards",
+      "author": "Yu-Kai Chou",
+      "status": "to-read"
+    }
+  ]
+}

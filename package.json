@@ -5,10 +5,12 @@
   "type": "module",
   "description": "Personal website and research archive of Khalid Naami, Founder of KRONVEX — built with Vite 8, React 19 & Tailwind CSS v4",
   "scripts": {
-    "dev": "node scripts/build-content.mjs && vite",
-    "start": "node scripts/build-content.mjs && vite",
+    "dev": "node scripts/build-content.mjs && node scripts/generate-mcp-data.mjs && vite",
+    "start": "node scripts/build-content.mjs && node scripts/generate-mcp-data.mjs && vite",
     "build:content": "node scripts/build-content.mjs",
-    "build": "node scripts/build-content.mjs && vite build && node scripts/postbuild-gh-pages.mjs",
+    "build:mcp": "node scripts/generate-mcp-data.mjs",
+    "test:mcp": "node --test tests/mcp.test.mjs",
+    "build": "node scripts/build-content.mjs && node scripts/generate-mcp-data.mjs && vite build && node scripts/postbuild-gh-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

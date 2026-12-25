@@ -28,6 +28,9 @@
     }
   ],
   "links": {
+    "mcp": "https://mcp.khalidnaami.com/mcp",
+    "mcpManifest": "https://khalidnaami.com/.well-known/mcp.json",
+    "mcpSkill": "https://khalidnaami.com/mcp/SKILL.md",
     "llms": "https://khalidnaami.com/llms.txt",
     "agents": "https://khalidnaami.com/AGENTS.md",
     "sitemap": "https://khalidnaami.com/sitemap-index.xml",
