@@ -168,9 +168,9 @@ const STATIC_ENTRIES: SearchEntry[] = [
     category: 'lab',
     badge: 'CLI',
     title: 'Official Terminal CLI (khalidnaami)',
-    subtitle: 'Zero-dependency Node.js CLI with TrueColor ReplSkin, 30 tools, live MCP, Quant Greeks/Kelly/Sharpe & arcade',
+    subtitle: 'Zero-dependency Node.js CLI for khalidnaami.com: Zoro AI, Intelligence Graph, Mewtwo game, live MCP & Quant Greeks',
     to: '/cli',
-    keywords: 'cli terminal khalidnaami kn greeks black scholes kelly sharpe command line repl nodejs mcp',
+    keywords: 'cli terminal khalidnaami kn zoro graph mewtwo game greeks black scholes kelly sharpe repl nodejs mcp',
   },
   // Core Pages
   {

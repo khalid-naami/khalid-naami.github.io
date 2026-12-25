@@ -16,7 +16,7 @@ $LegacyExe = Join-Path $InstallDir "khalidnaami.exe"
 if (Test-Path $LegacyExe) { Remove-Item -Force $LegacyExe }
 
 $CliScript = Join-Path $InstallDir "khalidnaami.mjs"
-Write-Host "Downloading khalidnaami CLI v2.0.0 from https://khalidnaami.com/cli/khalidnaami.mjs ..." -ForegroundColor Cyan
+Write-Host "Downloading khalidnaami CLI v2.1.0 from https://khalidnaami.com/cli/khalidnaami.mjs ..." -ForegroundColor Cyan
 Invoke-WebRequest -Uri "https://khalidnaami.com/cli/khalidnaami.mjs" -OutFile $CliScript -UseBasicParsing
 
 # Create Windows .cmd wrappers for both `khalidnaami` and `kn`

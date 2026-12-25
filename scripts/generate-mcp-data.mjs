@@ -339,8 +339,8 @@ if (fs.existsSync(cliPath)) {
 // 6. Lightweight build-time metadata for src/pages/mcp.tsx & src/pages/cli.tsx (< 1 KB)
 const mcpMetaPayload = {
   version: '1.0.0',
-  cliVersion: '2.0.0',
-  cliCapabilities: 30,
+  cliVersion: '2.1.0',
+  cliCapabilities: 22,
   cliSha256,
   cliBytes,
   generatedAt,

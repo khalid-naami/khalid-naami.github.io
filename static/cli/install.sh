@@ -12,7 +12,7 @@ INSTALL_DIR="${HOME}/.khalidnaami/bin"
 mkdir -p "${INSTALL_DIR}"
 
 CLI_PATH="${INSTALL_DIR}/khalidnaami.mjs"
-echo "Downloading khalidnaami CLI v2.0.0 from https://khalidnaami.com/cli/khalidnaami.mjs ..."
+echo "Downloading khalidnaami CLI v2.1.0 from https://khalidnaami.com/cli/khalidnaami.mjs ..."
 curl -fsSL "https://khalidnaami.com/cli/khalidnaami.mjs" -o "${CLI_PATH}"
 chmod +x "${CLI_PATH}"
 

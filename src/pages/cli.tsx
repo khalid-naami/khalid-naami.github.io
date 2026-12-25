@@ -20,14 +20,13 @@ import mcpMeta from '../generated/mcp-meta.json';
 type InstallTab = 'windows' | 'unix' | 'direct' | 'agent';
 type DemoTab =
   | 'repl'
-  | 'greeks'
-  | 'kelly'
+  | 'zoro'
+  | 'graph'
   | 'blog'
   | 'books'
-  | 'audit'
-  | 'scan'
-  | 'chess'
-  | 'bench'
+  | 'game'
+  | 'greeks'
+  | 'kelly'
   | 'mcp';
 
 const INSTALL_SNIPPETS: Record<
@@ -64,33 +63,116 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   repl: {
     label: 'Interactive REPL',
     command: 'khalidnaami',
-    output: `   ◢██████████◣     ██░░██░ ░░░ ██░░░██░ ░████░░ ░████░░ ██░░░██░ ████░
- ◢██▀  ◢◈◣   ▀██◣   ██░██░░ ░░░ ███░░██░ ██░░██░ ██░░██░ ███░███░ ░██░░
-██  ██◢◤ ██◣  ██    ████░░░ ░░░ ████░██░ ██████░ ██████░ ███████░ ░██░░
-██  ███  ██◥◣ ██    ██░██░░ ░░░ ██░████░ ██░░██░ ██░░██░ ██░█░██░ ░██░░
-██  ██◥◣ ██ ████    ██░░██░ ██░ ██░░███░ ██░░██░ ██░░██░ ██░░░██░ ░██░░
- ◥██▄  ◥◆◤   ▄██◤   ██░░██░ ██░ ██░░░██░ ██░░██░ ██░░██░ ██░░░██░ ████░
-   ◥██████████◤     ░░░░░░░ ░░░ ░░░░░░░░ ░░░░░░░ ░░░░░░░ ░░░░░░░░ ░░░░░
+    output: `   ◢██████████◣
+ ◢██▀  ◢◈◣   ▀██◣   ██  ██  ██  ██   ████   ██      ████  █████        ██   ██   ████    ████   ██   ██  ████
+██  ██◢◤ ██◣  ██    ██░██░░ ██░ ██░ ██░░██  ██░      ██░░ ██░░██       ███  ██░ ██░░██  ██░░██  ███ ███░  ██░░
+██  ███  ██◥◣ ██    ████░░  ██████░ ██████░ ██░      ██░  ██░ ██░      ██░█ ██░ ██████░ ██████░ ██░█ ██░  ██░
+██  ██◥◣ ██ ████    ██░██   ██░░██░ ██░░██░ ██░      ██░  ██░ ██░      ██░ ███░ ██░░██░ ██░░██░ ██░ ░██░  ██░
+ ◥██▄  ◥◆◤   ▄██◤   ██░ ██  ██░ ██░ ██░ ██░ ██████  ████  █████░░      ██░  ██░ ██░ ██░ ██░ ██░ ██░  ██░ ████
+   ◥██████████◤      ░░  ░░  ░░  ░░  ░░  ░░  ░░░░░░  ░░░░  ░░░░░        ░░   ░░  ░░  ░░  ░░  ░░  ░░   ░░  ░░░░
 
-  ◈ KHALID NAAMI · Founder of KRONVEX · Quantitative Finance · Systems & AI
+  ◈ KHALID NAAMI · Founder of KRONVEX · Quantitative Finance · AI & Systems
     "He who owns the data, owns the market."
 
-  Tips for getting started:
-  1. Research:    profile, blog, books, search "polars", doctor
-  2. Quant & Sec: greeks 100 105 30 25 4.5, kelly 55 1.8, audit https://khalidnaami.com, scan .
-  3. AI & Arcade: chess, quiz --lang ar, 2048, chat, /help · /json · /theme
+  Explore khalidnaami.com from your terminal:
+  1. Archive:  profile, blog, books, resume, projects, timeline
+  2. AI & Lab: zoro "polars", graph, search "macro", greeks 100 105 30 25 4.5, game
+  3. MCP & UI: doctor, mcp config, /help · /json · /crest · /theme
 
   ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ● 30 Capabilities · Quant Greeks · 26 Articles · 200 Books · Live MCP · 0D │
+  │ ● khalidnaami.com · 26 Articles · 200 Books · Zoro AI · Mewtwo Game · MCP  │
   ╰────────────────────────────────────────────────────────────────────────────╯
-  ~/projects (khalidnaami v2.0.0)  ·  mcp.khalidnaami.com/mcp (read-only)  ·  theme:quant
+  ~/projects (khalidnaami v2.1.0)  ·  mcp.khalidnaami.com/mcp (read-only)  ·  theme:quant
   ❯ `,
+  },
+  zoro: {
+    label: 'zoro (AI RAG)',
+    command: 'khalidnaami zoro "polars fintech"',
+    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Zoro AI Research Assistant  Question: "polars fintech" (4 sources · 142ms)│
+  ╰────────────────────────────────────────────────────────────────────────────╯
+
+  ◈ Grounded Synthesis from "Polars in Fintech: Next-Gen High-Performance DataFrames"
+  Polars uses an Apache Arrow columnar memory format and Rust multi-threaded lazy
+  execution to outperform single-threaded Pandas by orders of magnitude on tick data…
+
+  ◈ Verified Citations from khalidnaami.com
+    [1] Polars in Fintech: Next-Gen High-Performance DataFrames (blog)
+        https://khalidnaami.com/blog/polars-fintech-high-performance-data-frames/
+    [2] Quant & Full-Stack Systems Architect (experience)
+        https://khalidnaami.com/resume/experience/`,
+  },
+  graph: {
+    label: 'graph (/intelligence)',
+    command: 'khalidnaami graph',
+    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Intelligence Knowledge Graph  26 Articles · Topic Nodes (live MCP)       │
+  ╰────────────────────────────────────────────────────────────────────────────╯
+
+  ◈ Top Research Clusters
+    quantitative-finance       ████████████████████████ 11 articles
+    python                     ██████████████████       8 articles
+    macroeconomics             ██████████████           6 articles
+    ai                         ██████████               5 articles
+
+  ◈ Strongest Topic Co-Occurrences
+    ◈ python ↔ quantitative-finance (6 shared articles)
+    ◈ bond-yields ↔ macroeconomics (4 shared articles)`,
+  },
+  blog: {
+    label: 'blog (26)',
+    command: 'khalidnaami blog',
+    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Research Blog  26 published articles  (118ms MCP)                        │
+  ╰────────────────────────────────────────────────────────────────────────────╯
+
+  ┌────┬────────────┬───────────────────────┬──────────────────────────────────────────────────┐
+  │ #  │ DATE       │ TAGS                  │ TITLE                                            │
+  ├────┼────────────┼───────────────────────┼──────────────────────────────────────────────────┤
+  │ 1  │ 2026-04-06 │ quant, data           │ Polars in Fintech: Next-Gen High-Performance…    │
+  │ 2  │ 2026-03-22 │ python, numba         │ Numba & Python for High-Speed Data Analysis      │
+  │ 3  │ 2026-03-08 │ macro, bonds          │ Repo Fails, Collateral Chains & Bond Yields      │
+  └────┴────────────┴───────────────────────┴──────────────────────────────────────────────────┘
+
+  ◈ Read: khalidnaami blog read 1  ·  Tags: blog tags  ·  Stats: blog stats`,
+  },
+  books: {
+    label: 'books (200)',
+    command: 'khalidnaami books search taleb',
+    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Curated Books Library  Search "taleb" (4 matches)                        │
+  ╰────────────────────────────────────────────────────────────────────────────╯
+
+  ┌────┬─────────┬───────────────────────────────────────────┬──────────────────────┐
+  │ #  │ STATUS  │ TITLE                                     │ AUTHOR               │
+  ├────┼─────────┼───────────────────────────────────────────┼──────────────────────┤
+  │ 1  │ READ    │ Antifragile                               │ Nassim Nicholas Taleb│
+  │ 2  │ READ    │ The Black Swan                            │ Nassim Nicholas Taleb│
+  │ 3  │ READ    │ Fooled by Randomness                      │ Nassim Nicholas Taleb│
+  │ 4  │ TO-READ │ Dynamic Hedging                           │ Nassim Nicholas Taleb│
+  └────┴─────────┴───────────────────────────────────────────┴──────────────────────┘`,
+  },
+  game: {
+    label: 'game (Mewtwo)',
+    command: 'khalidnaami game',
+    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
+  │ ◈ Mewtwo Pokéball Collector  Score: 180 · Best: 320 · Wave 2 (♥♥♥ · x3)    │
+  ╰────────────────────────────────────────────────────────────────────────────╯
+  ┌────────────────────────────────────────────┐
+  │           ◉                    ★           │
+  │                         ✖                  │
+  │     ◉                                      │
+  │                                  ◉         │
+  │                  ◢M◣                       │
+  └────────────────────────────────────────────┘
+  ◉ Pokéball (+10)  ★ Master Ball (+50)  ✖ Shadow Orb (-1 ♥)
+  Controls: ← / → or A / D to guide Mewtwo · Q to quit · khalidnaami.com/game`,
   },
   greeks: {
     label: 'greeks (BSM)',
     command: 'khalidnaami greeks 100 105 30 25 4.5',
     output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Black-Scholes Options Greeks  S=100 · K=105 · T=30d · IV=25%  (offline)  │
+  │ ◈ Black-Scholes Options Greeks  S=100 · K=105 · T=30d · IV=25% (offline)   │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
   ┌───────────────────┬─────────┬─────────┐
@@ -121,90 +203,11 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   │ Quarter Kelly (0.25x) │ 7.5%     │ $750       │ Institutional drawdown protection       │
   └───────────────────────┴──────────┴────────────┴─────────────────────────────────────────┘`,
   },
-  blog: {
-    label: 'blog (26)',
-    command: 'khalidnaami blog',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Research Blog  26 published articles  (118ms MCP)                        │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-
-  ┌────┬────────────┬───────────────────────┬──────────────────────────────────────────────────┐
-  │ #  │ DATE       │ TAGS                  │ TITLE                                            │
-  ├────┼────────────┼───────────────────────┼──────────────────────────────────────────────────┤
-  │ 1  │ 2026-04-06 │ quant, data           │ Polars in Fintech: Next-Gen High-Performance…    │
-  │ 2  │ 2026-03-22 │ python, numba         │ Numba & Python for High-Speed Data Analysis      │
-  │ 3  │ 2026-03-08 │ macro, bonds          │ Repo Fails, Collateral Chains & Bond Yields      │
-  └────┴────────────┴───────────────────────┴──────────────────────────────────────────────────┘
-
-  ◈ Read any article: khalidnaami blog read 1  ·  RSS: https://khalidnaami.com/blog/rss.xml`,
-  },
-  books: {
-    label: 'books (200)',
-    command: 'khalidnaami books search taleb',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Curated Books Library  Search "taleb" (4 matches)                        │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-
-  ┌────┬─────────┬───────────────────────────────────────────┬──────────────────────┐
-  │ #  │ STATUS  │ TITLE                                     │ AUTHOR               │
-  ├────┼─────────┼───────────────────────────────────────────┼──────────────────────┤
-  │ 1  │ READ    │ Antifragile                               │ Nassim Nicholas Taleb│
-  │ 2  │ READ    │ The Black Swan                            │ Nassim Nicholas Taleb│
-  │ 3  │ READ    │ Fooled by Randomness                      │ Nassim Nicholas Taleb│
-  │ 4  │ TO-READ │ Dynamic Hedging                           │ Nassim Nicholas Taleb│
-  └────┴─────────┴───────────────────────────────────────────┴──────────────────────┘`,
-  },
-  audit: {
-    label: 'audit <url>',
-    command: 'khalidnaami audit https://khalidnaami.com',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Live Security & SEO/GEO Audit  https://khalidnaami.com (Grade A+ · 100)  │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-
-    Security Headers Score   100 / 100  (HSTS, CSP, X-Frame, Referrer, Permissions)
-    SEO & GEO/AI Score       100 / 100  (Title, Canonical, JSON-LD, robots.txt, llms.txt)`,
-  },
-  scan: {
-    label: 'scan (secrets)',
-    command: 'khalidnaami scan .',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Secret Leak Scanner  Scanned 142 files  (CLEAN · 0 LEAKS)                │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-
-  ✓ Zero leaked API keys, tokens, or private keys detected.`,
-  },
-  chess: {
-    label: 'chess (AI)',
-    command: 'khalidnaami chess --move e2e4',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Neural Chess  You: e2e4 · AI: b8c6  (Alpha-Beta depth 2)                 │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-
-     a  b  c  d  e  f  g  h
-  8  ♜     ♝  ♛  ♚  ♝  ♞  ♜  8
-  7  ♟  ♟  ♟  ♟  ♟  ♟  ♟  ♟  7
-  6        ♞                 6
-  4              ♙           4
-  2  ♙  ♙  ♙  ♙     ♙  ♙  ♙  2
-  1  ♖  ♘  ♗  ♕  ♔  ♗  ♘  ♖  1`,
-  },
-  bench: {
-    label: 'bench (AI Tier)',
-    command: 'khalidnaami bench',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Local Compute Benchmark  Readiness Tier: A (Pro Local AI)                │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-
-    SHA-256 Throughput       1,693 MB/s
-    CPU Prime Sieve (250k)   6.69 ms (22,044 primes)
-    JSON Codec (150x)        12.49 ms
-    Recommended Local LLM    7B – 14B Q4_K_M`,
-  },
   mcp: {
     label: 'mcp config',
     command: 'khalidnaami mcp config antigravity',
     output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ MCP Config Generator  Client: antigravity (http)  (mcp.khalidnaami.com)  │
+  │ ◈ MCP Config Generator  Client: antigravity (http) (mcp.khalidnaami.com)   │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
   {
@@ -219,31 +222,24 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
 };
 
 const COMMAND_GROUPS = [
-  { cmd: 'khalidnaami / kn', mode: 'REPL', desc: 'Launch TrueColor KN Quant-Lattice interactive ReplSkin with persistent history, Tab autocomplete & /json toggle' },
-  { cmd: 'khalidnaami doctor', mode: 'Edge', desc: 'Probe live latency of khalidnaami.com, mcp.khalidnaami.com/health & /.well-known/mcp.json + host CPU/RAM diagnostics' },
-  { cmd: 'khalidnaami profile', mode: 'MCP', desc: 'Display verified identity, philosophy ("He who owns the data, owns the market."), KRONVEX pillars & research emails' },
-  { cmd: 'khalidnaami search "<q>"', mode: 'MCP', desc: 'Live fuzzy search via Remote Code-Mode MCP across all 26 blog articles, 200 books, resume & flagship projects' },
-  { cmd: 'khalidnaami blog [list|read <slug|#>]', mode: 'Research', desc: 'Browse all 26 quantitative finance, Python & macro articles or render full Markdown in ANSI inside your terminal' },
-  { cmd: 'khalidnaami books [read|toread|search]', mode: 'Library', desc: 'Query and filter the curated 200-book library (94 already read + 106 to-read) with --json export' },
-  { cmd: 'khalidnaami resume | experience | education', mode: 'CV', desc: 'Inspect structured career history, academic credentials, and featured publications via live MCP' },
-  { cmd: 'khalidnaami projects | timeline', mode: 'Portfolio', desc: 'List flagship quant/AI projects (Seasonality-data, Black-Scholes, Financial-Dashboard, Zoro AI) & 2022–2026 timeline' },
-  { cmd: 'khalidnaami mcp [discover|tools|call|config]', mode: 'MCP', desc: 'Inspect mcp.khalidnaami.com/mcp, invoke Code-Mode tools, and generate configs for 8 coding agents' },
+  { cmd: 'khalidnaami / kn', mode: 'REPL', desc: 'Launch TrueColor KN Quant-Lattice interactive ReplSkin with Tab autocomplete, history & /json toggle' },
+  { cmd: 'khalidnaami profile | about | contact', mode: 'Identity', desc: 'Display verified bio, philosophy ("He who owns the data, owns the market."), KRONVEX pillars & contact emails' },
+  { cmd: 'khalidnaami blog [list|read|tags|stats]', mode: 'Blog', desc: 'Browse all 26 quantitative finance, Python & macro articles, read full Markdown in ANSI, or view archive stats' },
+  { cmd: 'khalidnaami books [read|toread|search|random]', mode: 'Books', desc: 'Explore the 200-book library (94 already read + 106 to-read) or draw a random curated recommendation' },
+  { cmd: 'khalidnaami resume | experience | education', mode: 'Resume', desc: 'Inspect structured career history, academic background & featured publications via live MCP' },
+  { cmd: 'khalidnaami projects | timeline', mode: 'Portfolio', desc: 'Explore Seasonality-data, Black-Scholes-Option, Financial-Dashboard, Zoro AI & 2022–2026 milestones' },
+  { cmd: 'khalidnaami search "<query>"', mode: 'MCP', desc: 'Live Code-Mode MCP fuzzy search across all 26 blog articles, 200 books, resume & flagship projects' },
+  { cmd: 'khalidnaami zoro "<question>"', mode: 'Zoro AI', desc: 'Zoro AI Research Assistant (/chat) — retrieves grounded excerpts & citations from khalidnaami.com articles' },
+  { cmd: 'khalidnaami graph [tag]', mode: 'Graph', desc: 'Intelligence Knowledge Graph (/intelligence) — visualizes topic clusters & co-occurring article links' },
+  { cmd: 'khalidnaami game | mewtwo', mode: 'Game', desc: 'Play the Mewtwo Pokéball Collector arcade (/game) in real-time TrueColor ANSI with saved high scores' },
   { cmd: 'khalidnaami greeks <S> <K> <d> <iv%> [r%]', mode: 'Quant', desc: 'Offline Black-Scholes-Merton pricing + 1st & 2nd-order Greeks (Delta, Gamma, Vega, Theta, Rho, Vanna, Charm)' },
-  { cmd: 'khalidnaami kelly <win%> <ratio>', mode: 'Quant', desc: 'Full, Half & Quarter Kelly Criterion optimal position sizing + expected geometric growth rate' },
-  { cmd: 'khalidnaami sharpe <r1,r2,...> [--rf]', mode: 'Quant', desc: 'Annualized Sharpe Ratio, Sortino Ratio, Volatility, Max Drawdown & CAGR portfolio risk analyzer' },
-  { cmd: 'khalidnaami compound <P> <rate%> <yrs>', mode: 'Quant', desc: 'Compound wealth simulator with monthly contributions & TrueColor ANSI growth bar chart' },
-  { cmd: 'khalidnaami chat [prompt]', mode: 'Local AI', desc: 'Private local AI chat via Ollama (127.0.0.1:11434) with automatic installed model detection' },
-  { cmd: 'khalidnaami bench', mode: 'Local AI', desc: 'Benchmark host SHA-256 MB/s, 250k Prime Sieve & JSON speed to compute Local-AI Readiness Tier (S/A/B/C)' },
-  { cmd: 'khalidnaami scan [dir]', mode: 'Security', desc: 'Recursive zero-dep repository secret & API-key leak scanner (CI/pre-push gate with redacted findings)' },
-  { cmd: 'khalidnaami audit <url>', mode: 'Sec + SEO', desc: 'Live Security Headers (HSTS/CSP/XFO) + SEO/GEO/AEO (JSON-LD, robots.txt, llms.txt) score out of 100' },
-  { cmd: 'khalidnaami hash <file> --verify <hex>', mode: 'Security', desc: 'Streaming SHA-256 / SHA-512 cryptographic integrity verification for binaries & scripts' },
-  { cmd: 'khalidnaami tree [dir]', mode: 'Codebase', desc: 'Color-coded project topology tree with automatic extension breakdown and Lines-of-Code counter' },
-  { cmd: 'khalidnaami chess [--move e2e4]', mode: 'Arcade', desc: 'Play Alpha-Beta Neural Chess on a TrueColor Unicode board (interactive TTY or --json agent mode)' },
-  { cmd: 'khalidnaami quiz [--lang en|fr|ar]', mode: 'Arcade', desc: 'Trilingual Quant Finance, Python, Systems, AI & MCP quiz arena with persistent high scores' },
-  { cmd: 'khalidnaami 2048', mode: 'Arcade', desc: 'Real-time TrueColor ANSI 2048 keyboard game right in your terminal with saved high scores' },
-  { cmd: 'khalidnaami open [page] | completion', mode: 'System', desc: 'Launch any khalidnaami.com page in your browser or generate native PowerShell / Bash / Zsh Tab completions' },
+  { cmd: 'khalidnaami kelly <win%> <ratio>', mode: 'Quant', desc: 'Full, Half & Quarter Kelly Criterion optimal sizing + expected geometric growth rate' },
+  { cmd: 'khalidnaami sharpe <r1,r2,...> [--rf]', mode: 'Quant', desc: 'Annualized Sharpe Ratio, Sortino Ratio, Volatility, Max Drawdown & CAGR calculator' },
+  { cmd: 'khalidnaami doctor', mode: 'Edge', desc: 'Live latency check of khalidnaami.com, mcp.khalidnaami.com/health, /.well-known/mcp.json & RSS feed' },
+  { cmd: 'khalidnaami mcp [discover|tools|call|config]', mode: 'MCP', desc: 'Inspect live mcp.khalidnaami.com/mcp, invoke Code-Mode tools, and generate configs for 8 coding agents' },
+  { cmd: 'khalidnaami open [page] | completion', mode: 'System', desc: 'Open any khalidnaami.com route in your browser or generate PowerShell / Bash / Zsh Tab completions' },
   { cmd: 'khalidnaami crest | theme [name]', mode: 'Brand', desc: 'Render the full KN Quant-Lattice emblem or switch 4 TrueColor themes (quant, obsidian, crimson, matrix)' },
-  { cmd: 'khalidnaami skill-md | cache | update', mode: 'Agent', desc: 'Export AI Agent SKILL.md, inspect/clear ~/.khalidnaami/cache, or self-update with SHA-256 verification' },
+  { cmd: 'khalidnaami skill-md | cache | update', mode: 'Agent', desc: 'Export AI Agent SKILL.md, manage local ~/.khalidnaami/cache, or self-update with SHA-256 verification' },
 ];
 
 export default function CliPage(): React.ReactElement {
@@ -254,8 +250,8 @@ export default function CliPage(): React.ReactElement {
 
   const activeInstall = INSTALL_SNIPPETS[installTab];
   const activeDemo = TERMINAL_DEMOS[demoTab];
-  const cliVersion = (mcpMeta as { cliVersion?: string }).cliVersion ?? '2.0.0';
-  const cliCapabilities = (mcpMeta as { cliCapabilities?: number }).cliCapabilities ?? 30;
+  const cliVersion = (mcpMeta as { cliVersion?: string }).cliVersion ?? '2.1.0';
+  const cliCapabilities = (mcpMeta as { cliCapabilities?: number }).cliCapabilities ?? 22;
   const cliSha256 = (mcpMeta as { cliSha256?: string | null }).cliSha256 ?? null;
 
   const copyText = (text: string, which: 'cmd' | 'sha') => {
@@ -272,7 +268,7 @@ export default function CliPage(): React.ReactElement {
   return (
     <Layout
       title="Official Terminal CLI (khalidnaami)"
-      description="Zero-dependency Node.js Terminal CLI (khalidnaami / kn v2.0.0) with TrueColor ReplSkin, 30 capabilities, live Code-Mode MCP, offline Quant Greeks/Kelly/Sharpe engine, security/SEO auditing, and terminal games."
+      description="Zero-dependency Node.js Terminal CLI built exclusively for khalidnaami.com — 26 research articles, 200 books, Zoro AI, Intelligence Graph, Mewtwo arcade, live Code-Mode MCP & offline Quant Greeks."
     >
       <div className="max-w-[1260px] mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-16 text-black dark:text-white">
         {/* Hero */}
@@ -283,17 +279,16 @@ export default function CliPage(): React.ReactElement {
               OFFICIAL TERMINAL CLI · KHALIDNAAMI / KN v{cliVersion}
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-black dark:text-white m-0">
-              One Terminal Interface for{' '}
-              <span className="text-sky-700 dark:text-emerald-400">
-                Quant Research, Systems &amp; AI Agents.
-              </span>
+              All of <span className="text-sky-700 dark:text-emerald-400">khalidnaami.com</span>{' '}
+              Right in Your Terminal.
             </h1>
             <p className="text-base sm:text-lg text-black dark:text-white leading-relaxed max-w-3xl m-0">
-              Operate <strong>khalidnaami.com</strong> and <strong>mcp.khalidnaami.com/mcp</strong>{' '}
-              straight from your shell: TrueColor <code>ReplSkin</code> with Tab completion &amp; 4
-              themes, deterministic <code>--json</code> and <code>--output-format stream-json</code>{' '}
-              agent modes, offline <strong>Black-Scholes Greeks / Kelly / Sharpe</strong> math
-              engines, security &amp; SEO/GEO auditing, secret scanning, and terminal games—all in{' '}
+              Built exclusively for <strong>khalidnaami.com</strong> with TrueColor{' '}
+              <code>ReplSkin</code>, 4 themes, and deterministic <code>--json</code> agent output:
+              read all 26 quant &amp; macro articles, explore 200 books, query{' '}
+              <strong>Zoro AI</strong> &amp; the <strong>Intelligence Graph</strong>, play the{' '}
+              <strong>Mewtwo Arcade</strong>, and run offline{' '}
+              <strong>Black-Scholes Greeks / Kelly / Sharpe</strong> math—in{' '}
               <strong>0 dependencies</strong>.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -354,7 +349,7 @@ export default function CliPage(): React.ReactElement {
                 {cliCapabilities} Tools
               </div>
               <div className="font-mono text-[11px] text-neutral-700 dark:text-neutral-300 mt-1">
-                Quant · Blog · 200 Books · Games
+                Zoro · Graph · Mewtwo · Quant
               </div>
             </div>
           </div>
@@ -445,7 +440,7 @@ export default function CliPage(): React.ReactElement {
                 <Sparkles className="w-3.5 h-3.5" /> Live Output Preview
               </div>
               <h2 className="font-bold text-2xl text-black dark:text-white mt-1 mb-0">
-                TrueColor ReplSkin &amp; Agent JSON Protocols
+                TrueColor ReplSkin &amp; khalidnaami.com Features
               </h2>
             </div>
 
@@ -496,7 +491,7 @@ export default function CliPage(): React.ReactElement {
                 <Cpu className="w-3.5 h-3.5" /> Complete Command Surface
               </div>
               <h2 className="font-bold text-2xl sm:text-3xl text-black dark:text-white mt-1 mb-0">
-                {cliCapabilities} Self-Describing Terminal Capabilities
+                {cliCapabilities} Native khalidnaami.com Capabilities
               </h2>
             </div>
             <span className="font-mono text-xs text-neutral-700 dark:text-neutral-300">
@@ -546,10 +541,10 @@ export default function CliPage(): React.ReactElement {
               Open MCP Hub <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </Link>
             <Link
-              to="/blog"
+              to="/game"
               className="px-5 py-3 rounded-full border border-neutral-300 dark:border-neutral-700 text-black dark:text-white font-bold text-sm inline-flex items-center gap-2 hover:border-sky-500 !no-underline transition"
             >
-              <Layers className="w-4 h-4" /> Explore Research Blog
+              <Layers className="w-4 h-4" /> Play Mewtwo Web Game
             </Link>
           </div>
         </section>
