@@ -30,19 +30,19 @@ jobs:
             target: x86_64-unknown-linux-gnu
             bin: khalidnaami
             asset: khalidnaami-linux-x64
-          - os: macos-14
+          - os: macos-latest
             target: aarch64-apple-darwin
             bin: khalidnaami
             asset: khalidnaami-macos-arm64
             run_tests: true
-          - os: macos-14
+          - os: macos-latest
             target: x86_64-apple-darwin
             bin: khalidnaami
             asset: khalidnaami-macos-x64
             run_tests: false
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -58,7 +58,7 @@ jobs:
         run: |
           mkdir -p release-artifacts
           cp "cli/target/${{ matrix.target }}/release/${{ matrix.bin }}" "release-artifacts/${{ matrix.asset }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: release-artifacts/${{ matrix.asset }}
@@ -67,7 +67,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist-cli
           merge-multiple: true
@@ -82,6 +82,7 @@ jobs:
           TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           gh release create "$TAG_NAME" dist-cli/* \
+            --repo "$GITHUB_REPOSITORY" \
             --title "khalidnaami CLI $TAG_NAME" \
             --notes "Official standalone Rust CLI binaries for Windows, macOS, and Linux with SHA-256 verification." \
-            --latest || gh release upload "$TAG_NAME" dist-cli/* --clobber
+            --latest || gh release upload "$TAG_NAME" dist-cli/* --repo "$GITHUB_REPOSITORY" --clobber
