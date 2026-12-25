@@ -270,6 +270,7 @@ const mcpManifest = {
     person: 'Khalid Naami',
     role: 'Founder of KRONVEX',
     url: SITE_URL,
+    documentationUrl: `${SITE_URL}/mcp/`,
     organizationUrl: 'https://kronvex.org',
     skillUrl: `${SITE_URL}/mcp/SKILL.md`,
     contact: 'research@khalidnaami.com',
@@ -324,6 +325,31 @@ const mcpManifest = {
 };
 
 fs.writeFileSync(path.join(wellKnownDir, 'mcp.json'), JSON.stringify(mcpManifest, null, 2), 'utf8');
+
+// 6. Lightweight build-time metadata for src/pages/mcp.tsx (< 1 KB)
+const mcpMetaPayload = {
+  version: '1.0.0',
+  generatedAt,
+  remoteUrl: 'https://mcp.khalidnaami.com/mcp',
+  stdioSha256,
+  stdioBytes,
+  approxSchemaTokens: 433,
+  counts: {
+    posts: blogPostsIndex.length,
+    booksAlreadyRead: booksPayload.counts.alreadyRead,
+    booksToRead: booksPayload.counts.toRead,
+    booksTotal: booksPayload.counts.total,
+    experience: resumePayload.experience.length,
+    education: resumePayload.education.length,
+    articles: resumePayload.articles.length,
+    projects: profilePayload.projects.length,
+  },
+};
+fs.writeFileSync(
+  path.join(rootDir, 'src', 'generated', 'mcp-meta.json'),
+  JSON.stringify(mcpMetaPayload, null, 2),
+  'utf8'
+);
 
 console.log(
   `[MCP] Generated static/mcp/data/*.json (${blogPostsIndex.length} posts, ${booksPayload.counts.total} books, ${resumePayload.experience.length} roles) & .well-known/mcp.json (sha256: ${stdioSha256 ? stdioSha256.slice(0, 12) + '...' : 'n/a'}).`

@@ -55,6 +55,7 @@ const FOOTER_COLUMNS = [
     {
       headingKey: 'feedsAgents',
       links: [
+        { labelKey: 'mcpServer', to: '/mcp' },
         { labelKey: 'rssFeed', href: '/blog/rss.xml', external: true },
         { labelKey: 'agentDiscovery', href: '/llms.txt', external: true },
         { labelKey: 'agentGuide', href: '/AGENTS.md', external: true },

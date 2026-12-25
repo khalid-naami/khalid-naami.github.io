@@ -69,6 +69,7 @@ export const fr: TranslationSchema = {
       intelligenceGraph: 'Graphe d’intelligence',
       zoroAiChat: 'Chat Zoro AI',
       interactiveGame: 'Jeu interactif',
+      mcpServer: 'Serveur MCP (Code Mode)',
       rssFeed: 'Flux RSS (/blog/rss.xml)',
       agentDiscovery: 'Découverte Agents (llms.txt)',
       agentGuide: 'Guide Agents (AGENTS.md)',

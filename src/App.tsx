@@ -12,6 +12,7 @@ import PrivacyPage from './pages/privacy';
 import IntelligencePage from './pages/intelligence';
 import ChatPage from './pages/chat';
 import GamePage from './pages/game';
+import McpPage from './pages/mcp';
 import NewsletterPage from './pages/newsletter';
 import SubscribePage from './pages/subscribe';
 import NotFoundPage from './pages/404';
@@ -42,6 +43,7 @@ export default function App() {
       <Route path="/intelligence" element={<IntelligencePage />} />
       <Route path="/chat" element={<ChatPage />} />
       <Route path="/game" element={<GamePage />} />
+      <Route path="/mcp" element={<McpPage />} />
       <Route path="/newsletter" element={<NewsletterPage />} />
       <Route path="/subscribe" element={<SubscribePage />} />
 

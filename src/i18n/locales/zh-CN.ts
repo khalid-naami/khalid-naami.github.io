@@ -69,6 +69,7 @@ export const zhCN: TranslationSchema = {
       intelligenceGraph: '知识图谱',
       zoroAiChat: 'Zoro AI 对话',
       interactiveGame: '互动游戏',
+      mcpServer: 'MCP 服务器 (Code Mode)',
       rssFeed: 'RSS 订阅 (/blog/rss.xml)',
       agentDiscovery: '智能体发现 (llms.txt)',
       agentGuide: '智能体指南 (AGENTS.md)',

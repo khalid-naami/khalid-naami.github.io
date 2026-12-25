@@ -154,6 +154,15 @@ const STATIC_ENTRIES: SearchEntry[] = [
     to: '/game',
     keywords: 'game arcade interactive pokemon play',
   },
+  {
+    id: 'lab-mcp',
+    category: 'lab',
+    badge: 'MCP',
+    title: 'MCP Server (Code Mode)',
+    subtitle: 'Connect any AI agent to khalidnaami.com in ~433 tokens via Streamable HTTP or local stdio',
+    to: '/mcp',
+    keywords: 'mcp model context protocol code mode server agent claude cursor antigravity api json-rpc',
+  },
   // Core Pages
   {
     id: 'page-blog',

@@ -85,6 +85,7 @@ export interface TranslationSchema {
       intelligenceGraph: string;
       zoroAiChat: string;
       interactiveGame: string;
+      mcpServer: string;
       rssFeed: string;
       agentDiscovery: string;
       agentGuide: string;

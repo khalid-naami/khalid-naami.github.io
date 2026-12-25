@@ -69,6 +69,7 @@ export const ar: TranslationSchema = {
       intelligenceGraph: 'خريطة الذكاء المعرفي',
       zoroAiChat: 'محادثة Zoro AI',
       interactiveGame: 'اللعبة التفاعلية',
+      mcpServer: 'خادم MCP (Code Mode)',
       rssFeed: 'خلاصة RSS (/blog/rss.xml)',
       agentDiscovery: 'اكتشاف الوكلاء (llms.txt)',
       agentGuide: 'دليل الوكلاء (AGENTS.md)',
