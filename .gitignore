@@ -40,3 +40,6 @@ analytics-key.json
 /static/scripts
 
 /reports
+
+/cli/target
+/repos

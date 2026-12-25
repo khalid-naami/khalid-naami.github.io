@@ -70,6 +70,7 @@ export const es: TranslationSchema = {
       zoroAiChat: 'Chat Zoro AI',
       interactiveGame: 'Juego interactivo',
       mcpServer: 'Servidor MCP (Code Mode)',
+      rustCli: 'CLI oficial en Rust (khalidnaami)',
       rssFeed: 'Feed RSS (/blog/rss.xml)',
       agentDiscovery: 'Descubrimiento de agentes (llms.txt)',
       agentGuide: 'Guía para agentes (AGENTS.md)',

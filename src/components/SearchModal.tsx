@@ -163,6 +163,15 @@ const STATIC_ENTRIES: SearchEntry[] = [
     to: '/mcp',
     keywords: 'mcp model context protocol code mode server agent claude cursor antigravity api json-rpc',
   },
+  {
+    id: 'lab-cli',
+    category: 'lab',
+    badge: 'CLI',
+    title: 'Official Rust CLI (khalidnaami)',
+    subtitle: 'Standalone native Rust binary with REPL, --json mode, live MCP search, and Black-Scholes Greeks',
+    to: '/cli',
+    keywords: 'cli rust terminal binary khalidnaami greeks black scholes command line repl cargo',
+  },
   // Core Pages
   {
     id: 'page-blog',
