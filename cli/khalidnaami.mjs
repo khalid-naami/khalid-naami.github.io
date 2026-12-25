@@ -184,9 +184,9 @@ function renderQuantLatticeMini(forceColor = false) {
   return [
     `   ${gold('◢')}${cyan('██████████')}${gold('◣')}   `,
     ` ${cyan('◢██▀')}  ${green('◢◈◣')}   ${cyan('▀██◣')} `,
-    `${cyan('██')}  ${white('██')}${green('◢◤')} ${white('██◣')}  ${cyan('██')}`,
-    `${azure('██')}  ${white('███')}  ${white('██')}${gold('◥◣')} ${azure('██')}`,
-    `${azure('██')}  ${white('██')}${ruby('◥◣')} ${white('██')} ${white('██')}${azure('██')}`,
+    `${cyan('██')}  ${white('██')}${green('◢◤')} ${white('██◣')}  ${cyan('██')}  `,
+    `${azure('██')}  ${white('███')}  ${white('██')}${gold('◥◣')} ${azure('██')}  `,
+    `${azure('██')}  ${white('██')}${ruby('◥◣')} ${white('██')} ${white('██')}${azure('██')}  `,
     ` ${azure('◥██▄')}  ${gold('◥◆◤')}   ${azure('▄██◤')} `,
     `   ${gold('◥')}${azure('██████████')}${gold('◤')}   `,
   ];
@@ -219,65 +219,56 @@ export function renderQuantCrest(forceColor = false) {
   return lines.map((l) => `  ${l}`).join('\n');
 }
 
-const GLYPHS = {
-  K: ['##..##', '##.##.', '####..', '##.##.', '##..##'],
-  H: ['##..##', '##..##', '######', '##..##', '##..##'],
-  A: ['.####.', '##..##', '######', '##..##', '##..##'],
-  L: ['##....', '##....', '##....', '##....', '######'],
-  I: ['####', '.##.', '.##.', '.##.', '####'],
-  D: ['#####.', '##..##', '##..##', '##..##', '#####.'],
-  N: ['##...##', '###..##', '##.#.##', '##..###', '##...##'],
-  M: ['##...##', '###.###', '##.#.##', '##...##', '##...##'],
-  ' ': ['...', '...', '...', '...', '...'],
-};
+const ANSI_SHADOW_KHALID = [
+  '██╗  ██╗ ██╗  ██╗  █████╗  ██╗      ██╗ ██████╗ ',
+  '██║ ██╔╝ ██║  ██║ ██╔══██╗ ██║      ██║ ██╔══██╗',
+  '█████╔╝  ███████║ ███████║ ██║      ██║ ██║  ██║',
+  '██╔═██╗  ██╔══██║ ██╔══██║ ██║      ██║ ██║  ██║',
+  '██║  ██╗ ██║  ██║ ██║  ██║ ███████╗ ██║ ██████╔╝',
+  '╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚══════╝ ╚═╝ ╚═════╝ ',
+];
 
-function renderWordBlock(text, themeName = ACTIVE_THEME, forceColor = false) {
+const ANSI_SHADOW_NAAMI = [
+  '███╗   ██╗  █████╗   █████╗  ███╗   ███╗ ██╗',
+  '████╗  ██║ ██╔══██╗ ██╔══██╗ ████╗ ████║ ██║',
+  '██╔██╗ ██║ ███████║ ███████║ ██╔████╔██║ ██║',
+  '██║╚██╗██║ ██╔══██║ ██╔══██║ ██║╚██╔╝██║ ██║',
+  '██║ ╚████║ ██║  ██║ ██║  ██║ ██║ ╚═╝ ██║ ██║',
+  '╚═╝  ╚═══╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝     ╚═╝ ╚═╝',
+];
+
+function colorizeWordRows(rows, themeName = ACTIVE_THEME, forceColor = false) {
   const theme = THEMES[themeName] || THEMES.quant;
   const colorEnabled = USE_COLOR || forceColor;
   const fgRgb = (r, g, b) => (colorEnabled ? `\x1b[38;2;${r};${g};${b}m` : '');
   const rst = colorEnabled ? '\x1b[0m' : '';
+  const totalCols = Math.max(1, ...rows.map((r) => r.length));
 
-  const chars = [...text];
-  const rows = 5;
-  const grid = Array.from({ length: rows }, () => []);
-
-  for (let ci = 0; ci < chars.length; ci++) {
-    const glyph = GLYPHS[chars[ci]] || GLYPHS[' '];
-    for (let r = 0; r < rows; r++) {
-      for (const ch of glyph[r]) grid[r].push(ch === '#');
-      // 2 full empty columns between letters so diagonal shadows never touch neighbors
-      if (ci < chars.length - 1) grid[r].push(false, false);
-    }
-  }
-
-  const totalCols = grid[0].length;
-  const lines = [];
-  for (let r = 0; r <= rows; r++) {
-    let line = '';
-    for (let c = 0; c <= totalCols; c++) {
-      const isSolid = r < rows && c < totalCols && grid[r][c];
-      const isShadow = !isSolid && r > 0 && c > 0 && grid[r - 1][c - 1];
-      if (isSolid) {
-        const [rr, gg, bb] = interpolateStops(theme.stops, c / Math.max(1, totalCols));
-        line += `${fgRgb(rr, gg, bb)}█`;
-      } else if (isShadow) {
-        const [rr, gg, bb] = interpolateStops(theme.stops, c / Math.max(1, totalCols));
-        line += `${fgRgb(Math.round(rr * 0.36), Math.round(gg * 0.36), Math.round(bb * 0.36))}░`;
+  return rows.map((row) => {
+    let out = '';
+    for (let c = 0; c < row.length; c++) {
+      const ch = row[c];
+      if (ch === ' ') {
+        out += ' ';
+      } else if (ch === '█') {
+        const [rr, gg, bb] = interpolateStops(theme.stops, c / totalCols);
+        out += `${fgRgb(rr, gg, bb)}█`;
       } else {
-        line += ' ';
+        const [rr, gg, bb] = interpolateStops(theme.stops, c / totalCols);
+        out += `${fgRgb(Math.round(rr * 0.55), Math.round(gg * 0.55), Math.round(bb * 0.55))}${ch}`;
       }
     }
-    lines.push(line + rst);
-  }
-  return lines;
+    return out + rst;
+  });
 }
 
 export function renderHeroHeader(themeName = ACTIVE_THEME, forceColor = false) {
-  const cols = process.stdout.columns || 116;
+  const cols = process.stdout.columns || 120;
   const emblemLines = renderQuantLatticeMini(forceColor);
 
-  if (cols >= 114) {
-    const wordLines = renderWordBlock('KHALID NAAMI', themeName, forceColor);
+  if (cols >= 118) {
+    const combined = ANSI_SHADOW_KHALID.map((l, i) => `${l}   ${ANSI_SHADOW_NAAMI[i]}`);
+    const wordLines = colorizeWordRows(combined, themeName, forceColor);
     const out = [];
     for (let i = 0; i < emblemLines.length; i++) {
       const right = i === 0 ? '' : wordLines[i - 1] || '';
@@ -286,9 +277,9 @@ export function renderHeroHeader(themeName = ACTIVE_THEME, forceColor = false) {
     return out.join('\n');
   }
 
-  // Narrow terminal (< 114 cols): crisp 2-line stacked KHALID / NAAMI right beside the logo
-  const topWord = renderWordBlock('KHALID', themeName, forceColor);
-  const botWord = renderWordBlock('NAAMI', themeName, forceColor);
+  // Standard / compact terminal (< 118 cols): crisp 2-line stacked KHALID / NAAMI right beside the logo
+  const topWord = colorizeWordRows(ANSI_SHADOW_KHALID, themeName, forceColor);
+  const botWord = colorizeWordRows(ANSI_SHADOW_NAAMI, themeName, forceColor);
   const stacked = [...topWord, ...botWord];
   const out = [];
   for (let i = 0; i < stacked.length; i++) {
@@ -1375,10 +1366,10 @@ async function cmdProjectsOrTimeline(kind, opts) {
   return 0;
 }
 
-// ── Mewtwo Pokéball Collector Terminal Game (mirrors khalidnaami.com/game) ──
+// ── Mewtwo Pokéball Collector Terminal Game (Alternate Screen, Zero Flicker)
 async function cmdGame(opts) {
   const stats = loadArcadeStats();
-  if (opts.format !== 'text' || !process.stdin.isTTY) {
+  if (opts.format !== 'text' || !process.stdin.isTTY || typeof process.stdin.setRawMode !== 'function') {
     outputResult(
       opts,
       {
@@ -1394,101 +1385,71 @@ async function cmdGame(opts) {
     return 0;
   }
 
-  const W = 44;
-  const H = 15;
+  const cols = process.stdout.columns || 100;
+  const rows = process.stdout.rows || 30;
+  const W = Math.min(72, Math.max(48, Math.floor(cols * 0.68)));
+  const H = Math.min(20, Math.max(14, rows - 9));
+  const pad = ' '.repeat(Math.max(2, Math.floor((cols - (W + 2)) / 2)));
+  const topPad = '\n'.repeat(Math.max(1, Math.floor((rows - H - 6) / 2)));
+
   let px = Math.floor(W / 2);
   let score = 0;
   let lives = 3;
   let combo = 0;
   let wave = 1;
-  let tickCount = 0;
   let best = stats.bestMewtwoScore;
-  let items = []; // { x, y, kind: 'ball' | 'master' | 'shadow' }
+  let items = [];
   let running = true;
+  const stars = Array.from({ length: 22 }, (_, i) => ({
+    x: ((i * 19 + 7) % (W - 2)) + 1,
+    y: (i * 7 + 2) % (H - 2),
+  }));
 
-  const render = () => {
-    const grid = Array.from({ length: H }, () => Array(W).fill(' '));
-    for (const it of items) {
-      const r = Math.floor(it.y);
-      if (r >= 0 && r < H && it.x >= 0 && it.x < W) {
-        grid[r][it.x] = it.kind;
-      }
-    }
+  return new Promise((resolve) => {
+    readline.emitKeypressEvents(process.stdin);
+    const prevRaw = process.stdin.isRaw;
+    process.stdin.setRawMode(true);
+    process.stdin.resume();
+    // Switch to Alternate Screen Buffer & hide cursor (locked viewport, zero scrollback)
+    process.stdout.write('\x1b[?1049h\x1b[?25l\x1b[2J');
 
-    const hearts = '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives));
-    const out = [
-      '\x1b[2J\x1b[0f',
-      ReplSkin.toolCard('Mewtwo Pokéball Collector', `Score: ${score} · Best: ${best} · Wave ${wave}`, `${hearts} · Combo x${Math.max(1, combo)}`),
-      `  ${paint(C.cyan, '┌' + '─'.repeat(W) + '┐')}`,
-    ];
-
-    for (let r = 0; r < H; r++) {
-      let rowStr = '';
-      for (let c = 0; c < W; c++) {
-        if (r === H - 1 && Math.abs(c - px) <= 1) {
-          if (c === px - 1) rowStr += paint(C.purple, '◢');
-          else if (c === px) rowStr += paint(C.bold + C.white, 'M');
-          else rowStr += paint(C.purple, '◣');
-        } else {
-          const cell = grid[r][c];
-          if (cell === 'ball') rowStr += paint(C.ruby, '◉');
-          else if (cell === 'master') rowStr += paint(C.gold, '★');
-          else if (cell === 'shadow') rowStr += paint(C.amber, '✖');
-          else rowStr += ' ';
-        }
-      }
-      out.push(`  ${paint(C.cyan, '│')}${rowStr}${paint(C.cyan, '│')}`);
-    }
-
-    out.push(`  ${paint(C.cyan, '└' + '─'.repeat(W) + '┘')}`);
-    out.push(`  ${paint(C.ruby, '◉')} Pokéball (+10)  ${paint(C.gold, '★')} Master Ball (+50)  ${paint(C.amber, '✖')} Shadow Orb (-1 ♥)`);
-    out.push(`  ${paint(C.gray, 'Controls: ← / → or A / D to guide Mewtwo · Q to quit · Web: khalidnaami.com/game')}`);
-    process.stdout.write(out.join('\n') + '\n');
-  };
-
-  readline.emitKeypressEvents(process.stdin);
-  const prevRaw = process.stdin.isRaw;
-  if (process.stdin.setRawMode) process.stdin.setRawMode(true);
-
-  await new Promise((resolve) => {
-    const finish = () => {
+    const cleanup = () => {
       if (!running) return;
       running = false;
       clearInterval(loop);
-      process.stdin.off('keypress', onKey);
-      if (process.stdin.setRawMode) process.stdin.setRawMode(Boolean(prevRaw));
+      process.stdin.removeListener('keypress', onKey);
+      process.stdin.setRawMode(Boolean(prevRaw));
+      process.stdout.write('\x1b[?25h\x1b[?1049l');
+      const finalBest = Math.max(best, score);
       saveArcadeStats({
-        bestMewtwoScore: Math.max(best, score),
+        bestMewtwoScore: finalBest,
         bestWave: Math.max(stats.bestWave, wave),
         gamesPlayed: stats.gamesPlayed + 1,
       });
-      process.stdout.write(`\n${ReplSkin.info(`Game Over! Score: ${paint(C.bold + C.gold, String(score))}  ·  Best: ${paint(C.green, String(Math.max(best, score)))}  ·  Wave ${wave}`)}\n\n`);
-      resolve();
+      process.stdout.write(`\n${ReplSkin.toolCard('Mewtwo Pokéball Collector — Game Over', `Final Score: ${score} · Wave ${wave}`, `Best: ${finalBest}`)}\n\n`);
+      resolve(0);
     };
 
-    const onKey = (_, key = {}) => {
-      if (key.name === 'q' || key.name === 'escape' || (key.ctrl && key.name === 'c')) {
-        finish();
-        return;
-      }
-      if (key.name === 'left' || key.name === 'a') px = Math.max(1, px - 3);
-      else if (key.name === 'right' || key.name === 'd') px = Math.min(W - 2, px + 3);
+    const onKey = (_, key) => {
+      if (!key) return;
+      if (key.name === 'q' || key.name === 'escape' || (key.ctrl && key.name === 'c')) return cleanup();
+      if (key.name === 'left' || key.name === 'a') px = Math.max(2, px - 3);
+      else if (key.name === 'right' || key.name === 'd') px = Math.min(W - 3, px + 3);
     };
     process.stdin.on('keypress', onKey);
 
     const loop = setInterval(() => {
-      tickCount++;
       wave = 1 + Math.floor(score / 120);
-      const spawnChance = Math.min(0.45, 0.18 + wave * 0.03);
+      const spawnChance = Math.min(0.42, 0.16 + wave * 0.025);
       if (Math.random() < spawnChance) {
         const roll = Math.random();
         const kind = roll < 0.14 ? 'master' : roll < 0.36 ? 'shadow' : 'ball';
-        items.push({ x: 1 + Math.floor(Math.random() * (W - 2)), y: 0, kind });
+        items.push({ x: 2 + Math.floor(Math.random() * (W - 4)), y: 0, kind });
       }
 
       const next = [];
       for (const it of items) {
-        it.y += 0.55 + Math.min(0.6, wave * 0.06);
+        it.y += 0.42 + Math.min(0.45, wave * 0.045);
         if (Math.floor(it.y) >= H - 1) {
           if (Math.abs(it.x - px) <= 2) {
             if (it.kind === 'shadow') {
@@ -1496,8 +1457,8 @@ async function cmdGame(opts) {
               combo = 0;
             } else {
               combo++;
-              const pts = (it.kind === 'master' ? 50 : 10) * Math.min(4, 1 + Math.floor(combo / 4));
-              score += pts;
+              const mult = Math.min(4, 1 + Math.floor(combo / 4));
+              score += (it.kind === 'master' ? 50 : 10) * mult;
               if (score > best) best = score;
             }
           } else if (it.kind === 'ball') {
@@ -1508,11 +1469,41 @@ async function cmdGame(opts) {
         }
       }
       items = next;
-      render();
-      if (lives <= 0) finish();
-    }, 110);
+      if (lives <= 0) return cleanup();
+
+      const grid = Array.from({ length: H }, () => Array(W).fill(' '));
+      for (const s of stars) grid[s.y][s.x] = '.';
+      for (const it of items) {
+        const r = Math.floor(it.y);
+        if (r >= 0 && r < H && it.x >= 0 && it.x < W) grid[r][it.x] = it.kind;
+      }
+
+      const hearts = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
+      let frame = `\x1b[H${topPad}${pad}${paint(C.purple, '◈ MEWTWO POKÉBALL COLLECTOR')}   ${paint(C.gold, `SCORE:${score}`)}   ${paint(C.green, `WAVE:${wave}`)}   ${paint(C.cyan, `x${Math.max(1, combo)}`)}   ${paint(C.ruby, hearts)}   ${paint(C.gray, '[←/→ · A/D · Q]')}\x1b[K\n`;
+      frame += `${pad}${paint(C.azure, `╔${'═'.repeat(W)}╗`)}\x1b[K\n`;
+      for (let r = 0; r < H; r++) {
+        let rowStr = '';
+        for (let c = 0; c < W; c++) {
+          if (r === H - 1 && Math.abs(c - px) <= 1) {
+            if (c === px - 1) rowStr += paint(C.purple, '◢');
+            else if (c === px) rowStr += paint(C.bold + C.white, 'M');
+            else rowStr += paint(C.purple, '◣');
+          } else {
+            const cell = grid[r][c];
+            if (cell === 'ball') rowStr += paint(C.ruby, '◉');
+            else if (cell === 'master') rowStr += paint(C.gold, '★');
+            else if (cell === 'shadow') rowStr += paint(C.amber, '✖');
+            else if (cell === '.') rowStr += paint(C.gray, '·');
+            else rowStr += ' ';
+          }
+        }
+        frame += `${pad}${paint(C.azure, '║')}${rowStr}${paint(C.azure, '║')}\x1b[K\n`;
+      }
+      frame += `${pad}${paint(C.azure, `╚${'═'.repeat(W)}╝`)}\x1b[K\n`;
+      frame += `${pad}${paint(C.ruby, '◉')} Pokéball (+10)   ${paint(C.gold, '★')} Master Ball (+50)   ${paint(C.amber, '✖')} Shadow Orb (-1 ♥)   ${paint(C.gray, `BEST: ${best}`)}\x1b[K\n`;
+      process.stdout.write(frame);
+    }, 65);
   });
-  return 0;
 }
 
 // ── Quant Finance Commands ──────────────────────────────────────────────────
