@@ -72,7 +72,10 @@ export default function Layout({ title, description, noFooter = false, children 
       const isTyping =
         !!target &&
         (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'k' || e.code === 'KeyK')) {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping) {
         e.preventDefault();
         setSearchOpen(true);
       } else if (e.key === 'Escape') {
@@ -184,7 +187,7 @@ export default function Layout({ title, description, noFooter = false, children 
                 onClick={() => setSearchOpen(true)}
                 className="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-black dark:text-white hover:text-sky-700 dark:hover:text-sky-300 transition cursor-pointer"
                 aria-label="Search khalidnaami.com"
-                title="Search (/)"
+                title="Search (Ctrl+K or /)"
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
               </button>

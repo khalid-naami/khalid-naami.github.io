@@ -298,6 +298,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
 
   useEffect(() => {
     if (!open) return;
+    inputRef.current?.focus();
     const id = window.setTimeout(() => inputRef.current?.focus(), 20);
     return () => window.clearTimeout(id);
   }, [open]);
@@ -344,6 +345,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
           <Search className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
+            autoFocus
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
