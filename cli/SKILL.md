@@ -1,26 +1,29 @@
 ---
 name: khalidnaami-cli
-description: Official Khalid Naami standalone Rust CLI (`khalidnaami` v1.0.0) — zero-runtime-dependency native binary with deterministic `--json` output, live Code-Mode MCP integration (`mcp.khalidnaami.com/mcp`), 26 quant/AI/macro blog articles, 200 curated books, resume, and an offline Black-Scholes Options Greeks engine (Delta, Gamma, Vega, Theta, Rho, Vanna, Charm).
+description: Official Khalid Naami Terminal CLI (`khalidnaami` / `kn` v2.0.0) — 30-capability zero-dependency Node.js CLI with TrueColor ReplSkin, deterministic `--json` & `--output-format stream-json` agent modes, live Code-Mode MCP integration (`mcp.khalidnaami.com/mcp`), offline Quantitative Finance engine (Black-Scholes Greeks, Kelly Criterion, Sharpe/Sortino, Compounding), Security/SEO auditor, Secret scanner, and terminal games.
 ---
 
-# Khalid Naami Official Rust CLI (`khalidnaami` v1.0.0)
+# Khalid Naami Official Terminal CLI (`khalidnaami` / `kn` v2.0.0)
 
-Standalone native Rust binary (no Node.js or Python required) with interactive REPL, deterministic `--json` mode for AI agents, live Code-Mode MCP client, and offline quantitative Options Greeks math.
+Zero-dependency ES module (`Node.js >= 18`, ~45ms boot) connecting humans and AI agents to [khalidnaami.com](https://khalidnaami.com) and `https://mcp.khalidnaami.com/mcp`.
 
-## Installation
+## 1-Command Install
 - **Windows (PowerShell):** `irm https://khalidnaami.com/cli/install.ps1 | iex`
 - **macOS / Linux:** `curl -fsSL https://khalidnaami.com/cli/install.sh | sh`
-- **From Source (Rust):** `cargo install --git https://github.com/khalid-naami/khalid-naami.github.io khalidnaami`
+- **Zero-Install:** `curl -fsSLO https://khalidnaami.com/cli/khalidnaami.mjs && node khalidnaami.mjs doctor`
 
-## Commands (All support `--json`)
-- `khalidnaami` — Launch interactive REPL (`/json` toggle, `/help`, `/exit`)
-- `khalidnaami doctor --json` — Probe live latency of `khalidnaami.com` & `mcp.khalidnaami.com/health`
-- `khalidnaami profile --json` — Verified Khalid Naami identity, KRONVEX pillars, and links
-- `khalidnaami search "<query>" [--category all|blog|books|resume|projects|pages] [--limit N] --json`
-- `khalidnaami blog [list [--tag <t>] | read <slug|#>] --json`
-- `khalidnaami books [read|to-read|all] [--filter <q>] [--limit N] --json`
-- `khalidnaami resume [exp|edu|articles|all] --json`
-- `khalidnaami projects --json` / `khalidnaami timeline --json`
-- `khalidnaami mcp [discover|tools|config <antigravity|claude-desktop|claude-code|cursor|vscode|windsurf|cline|codex>] --json`
-- `khalidnaami greeks <spot> <strike> <days> <iv%> [rate%] --json` — Offline Black-Scholes + 1st & 2nd-order Greeks
-- `khalidnaami open <home|blog|books|resume|mcp|cli|kronvex>`
+## Deterministic Agent Commands (`--json` / `--output-format stream-json`)
+- `khalidnaami doctor --json` — Live edge latency check (`khalidnaami.com`, `mcp.khalidnaami.com/health`, `/.well-known/mcp.json`)
+- `khalidnaami profile --json` — Verified bio, philosophy, KRONVEX pillars & contact emails
+- `khalidnaami search "<query>" --json` — Live fuzzy search via Code-Mode MCP across 26 articles, 200 books, resume & projects
+- `khalidnaami blog --json` / `khalidnaami blog read <slug|#> --json` — List or read full research articles
+- `khalidnaami books [read|toread|search <q>] --json` — Query the curated 200-book library
+- `khalidnaami resume --json` — Experience, education & publications
+- `khalidnaami greeks <S> <K> <days> <iv%> [r%] --json` — Offline Black-Scholes-Merton pricing & 1st/2nd-order Greeks
+- `khalidnaami kelly <winProb%> <ratio> [--bankroll 10000] --json` — Kelly Criterion optimal position sizing
+- `khalidnaami sharpe <r1,r2,...> [--rf 4.5] --json` — Sharpe, Sortino, Volatility, Max Drawdown & CAGR
+- `khalidnaami compound <principal> <rate%> <years> --json` — Compound wealth trajectory
+- `khalidnaami audit <url> --json` — Live Security Headers + SEO/GEO/AEO score out of 100
+- `khalidnaami scan [dir] --json` — Recursive secret leak scanner (redacted matches, non-zero exit on leak)
+- `khalidnaami bench --json` — Local SHA-256 MB/s, Prime Sieve & AI Readiness Tier
+- `khalidnaami mcp config <antigravity|claude-desktop|claude-code|cursor|vscode|windsurf|zed|codex>` — Generate MCP config
