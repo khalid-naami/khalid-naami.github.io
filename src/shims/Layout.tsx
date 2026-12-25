@@ -68,9 +68,15 @@ export default function Layout({ title, description, noFooter = false, children 
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        !!target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping) {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        setSearchOpen(true);
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -172,25 +178,25 @@ export default function Layout({ title, description, noFooter = false, children 
               </a>
             </nav>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="p-2 rounded-lg text-black dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition-colors bg-transparent border-0 cursor-pointer"
-                aria-label="Search site"
-                title="Search (Ctrl+K)"
+                className="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-black dark:text-white hover:text-sky-700 dark:hover:text-sky-300 transition cursor-pointer"
+                aria-label="Search khalidnaami.com"
+                title="Search (/)"
               >
-                <Search size={18} aria-hidden="true" />
+                <Search className="w-4 h-4" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={toggleColorMode}
-                className="p-2 rounded-lg text-black dark:text-white hover:bg-black/10 dark:hover:bg-white/15 transition-colors bg-transparent border-0 cursor-pointer"
+                className="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-black dark:text-white transition cursor-pointer"
                 aria-label={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
                 title={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
               >
-                {colorMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                {colorMode === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
               </button>
             </div>
           </div>
