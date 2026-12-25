@@ -44,6 +44,18 @@ export default defineConfig({
               name: 'icons',
               test: /node_modules[\\/]lucide-react[\\/]/,
             },
+            {
+              name: 'blog-data',
+              test: /src[\\/]generated[\\/]blog-data\.json$/,
+            },
+            {
+              name: 'games',
+              test: /src[\\/]components[\\/](PokemonGame|BlogPokemonGame)[\\/]/,
+            },
+            {
+              name: 'markdown',
+              test: /node_modules[\\/](react-markdown|remark-.*|rehype-.*|mdast-.*|hast-.*|micromark.*|unist-.*|vfile.*|react-select|@emotion|marked)[\\/]/,
+            },
           ],
         },
       },
