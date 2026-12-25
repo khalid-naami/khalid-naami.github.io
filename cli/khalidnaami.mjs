@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Khalid Naami Official CLI (khalidnaami / kn) — v2.0.0
- * Flagship 30-Capability Quant, Research & Agent-Native Terminal Suite
+ * Khalid Naami Official Terminal CLI (khalidnaami / kn) — v2.1.0
+ * 100% Native CLI for khalidnaami.com & mcp.khalidnaami.com/mcp
  *
  * Zero Dependencies · Pure Node.js >= 18 · Cross-Platform (Windows / macOS / Linux)
- * - Bespoke TrueColor Quant-Lattice Emblem + 3D Shaded Wordmark + 4 Brand Themes
+ * - Signature KN Quant-Lattice TrueColor Logo + Crisp 3D KHALID NAAMI Wordmark + 4 Themes
  * - Stateful Interactive ReplSkin (Tab Autocomplete, Persistent History, /json Toggle)
  * - Live Code-Mode MCP Client (https://mcp.khalidnaami.com/mcp) + 10-Min Offline Cache
- * - Offline Quantitative Finance Suite (Black-Scholes Greeks, Kelly Criterion, Sharpe/Sortino, Compounding)
- * - Local AI & Engineering Auditors (Ollama Chat, Compute Benchmark, Secret Scanner, Live SEO/Security Audit, SHA-256, Repo Tree/LOC)
- * - 3 Playable Terminal Games (Alpha-Beta Neural Chess, EN/FR/AR Quant/Tech Quiz, Real-Time TrueColor 2048)
+ * - Full khalidnaami.com Mirror: Profile, 26 Research Articles, 200 Books, Resume, Projects, Timeline
+ * - Intelligence Knowledge Graph (/intelligence), Zoro AI Research Assistant (/chat), Mewtwo Arcade (/game)
+ * - Offline Quantitative Finance Engine (Black-Scholes Greeks + Vanna/Charm, Kelly Criterion, Sharpe/Sortino)
  *
  * Docs & Install: https://khalidnaami.com/cli
  */
@@ -24,8 +24,8 @@ import { performance } from 'node:perf_hooks';
 
 export const CLI_NAME = 'khalidnaami';
 export const CLI_ALIAS = 'kn';
-export const CLI_VERSION = '2.0.0';
-export const CLI_CAPABILITIES = 30;
+export const CLI_VERSION = '2.1.0';
+export const CLI_CAPABILITIES = 22;
 export const SITE_ORIGIN = 'https://khalidnaami.com';
 export const MCP_ENDPOINT = 'https://mcp.khalidnaami.com/mcp';
 
@@ -147,6 +147,7 @@ const C = {
   gold: fg(255, 214, 36),
   amber: fg(255, 172, 24),
   ruby: fg(255, 56, 92),
+  purple: fg(192, 132, 252),
   bronze: fg(212, 144, 86),
   white: fg(248, 250, 252),
   slate: fg(175, 190, 210),
@@ -154,7 +155,6 @@ const C = {
 };
 
 const paint = (color, text) => `${color}${text}${C.reset}`;
-const stripAnsi = (s) => String(s).replace(/\x1b\[[0-9;]*m/g, '');
 
 function interpolateStops(stops, t) {
   const clamped = Math.max(0, Math.min(1, t));
@@ -170,7 +170,7 @@ function interpolateStops(stops, t) {
   ];
 }
 
-// ── Bespoke KN Quant-Lattice Emblem & 3D Shaded Wordmark ────────────────────
+// ── Signature KN Quant-Lattice Logo (Preserved) + Crisp KHALID NAAMI Wordmark
 function renderQuantLatticeMini(forceColor = false) {
   const on = USE_COLOR || forceColor;
   const col = (r, g, b, s) => (on ? `\x1b[38;2;${r};${g};${b}m${s}\x1b[0m` : s);
@@ -220,32 +220,33 @@ export function renderQuantCrest(forceColor = false) {
 }
 
 const GLYPHS = {
-  K: ['##..##', '##.##.', '####..', '##.##.', '##..##', '##..##'],
-  H: ['##..##', '##..##', '######', '##..##', '##..##', '##..##'],
-  A: ['.####.', '##..##', '######', '##..##', '##..##', '##..##'],
-  L: ['##....', '##....', '##....', '##....', '##....', '######'],
-  I: ['####', '.##.', '.##.', '.##.', '.##.', '####'],
-  D: ['#####.', '##..##', '##..##', '##..##', '##..##', '#####.'],
-  N: ['##...##', '###..##', '####.##', '##.####', '##..###', '##...##'],
-  M: ['##...##', '###.###', '#######', '##.#.##', '##...##', '##...##'],
-  '.': ['..', '..', '..', '..', '##', '##'],
+  K: ['##..##', '##.##.', '####..', '##.##.', '##..##'],
+  H: ['##..##', '##..##', '######', '##..##', '##..##'],
+  A: ['.####.', '##..##', '######', '##..##', '##..##'],
+  L: ['##....', '##....', '##....', '##....', '######'],
+  I: ['####', '.##.', '.##.', '.##.', '####'],
+  D: ['#####.', '##..##', '##..##', '##..##', '#####.'],
+  N: ['##...##', '###..##', '##.#.##', '##..###', '##...##'],
+  M: ['##...##', '###.###', '##.#.##', '##...##', '##...##'],
+  ' ': ['...', '...', '...', '...', '...'],
 };
 
-function renderWordmarkLines(themeName = ACTIVE_THEME, forceColor = false, compact = false) {
+function renderWordBlock(text, themeName = ACTIVE_THEME, forceColor = false) {
   const theme = THEMES[themeName] || THEMES.quant;
   const colorEnabled = USE_COLOR || forceColor;
   const fgRgb = (r, g, b) => (colorEnabled ? `\x1b[38;2;${r};${g};${b}m` : '');
   const rst = colorEnabled ? '\x1b[0m' : '';
 
-  const chars = compact ? ['K', '.', 'N', 'A', 'A', 'M', 'I'] : ['K', 'H', 'A', 'L', 'I', 'D', '.', 'N', 'A', 'A', 'M', 'I'];
-  const rows = 6;
+  const chars = [...text];
+  const rows = 5;
   const grid = Array.from({ length: rows }, () => []);
 
   for (let ci = 0; ci < chars.length; ci++) {
-    const glyph = GLYPHS[chars[ci]];
+    const glyph = GLYPHS[chars[ci]] || GLYPHS[' '];
     for (let r = 0; r < rows; r++) {
       for (const ch of glyph[r]) grid[r].push(ch === '#');
-      if (ci < chars.length - 1) grid[r].push(false);
+      // 2 full empty columns between letters so diagonal shadows never touch neighbors
+      if (ci < chars.length - 1) grid[r].push(false, false);
     }
   }
 
@@ -255,18 +256,13 @@ function renderWordmarkLines(themeName = ACTIVE_THEME, forceColor = false, compa
     let line = '';
     for (let c = 0; c <= totalCols; c++) {
       const isSolid = r < rows && c < totalCols && grid[r][c];
-      const isShadow =
-        !isSolid &&
-        ((r > 0 && c < totalCols && grid[r - 1][c]) ||
-          (r < rows && c > 0 && grid[r][c - 1]) ||
-          (r > 0 && c > 0 && grid[r - 1][c - 1]));
-
+      const isShadow = !isSolid && r > 0 && c > 0 && grid[r - 1][c - 1];
       if (isSolid) {
         const [rr, gg, bb] = interpolateStops(theme.stops, c / Math.max(1, totalCols));
         line += `${fgRgb(rr, gg, bb)}█`;
       } else if (isShadow) {
         const [rr, gg, bb] = interpolateStops(theme.stops, c / Math.max(1, totalCols));
-        line += `${fgRgb(Math.round(rr * 0.38), Math.round(gg * 0.38), Math.round(bb * 0.38))}░`;
+        line += `${fgRgb(Math.round(rr * 0.36), Math.round(gg * 0.36), Math.round(bb * 0.36))}░`;
       } else {
         line += ' ';
       }
@@ -277,15 +273,28 @@ function renderWordmarkLines(themeName = ACTIVE_THEME, forceColor = false, compa
 }
 
 export function renderHeroHeader(themeName = ACTIVE_THEME, forceColor = false) {
-  const cols = process.stdout.columns || 96;
-  const compact = cols < 98;
+  const cols = process.stdout.columns || 116;
   const emblemLines = renderQuantLatticeMini(forceColor);
-  const wordLines = renderWordmarkLines(themeName, forceColor, compact);
+
+  if (cols >= 114) {
+    const wordLines = renderWordBlock('KHALID NAAMI', themeName, forceColor);
+    const out = [];
+    for (let i = 0; i < emblemLines.length; i++) {
+      const right = i === 0 ? '' : wordLines[i - 1] || '';
+      out.push(`  ${emblemLines[i]}   ${right}`);
+    }
+    return out.join('\n');
+  }
+
+  // Narrow terminal (< 114 cols): crisp 2-line stacked KHALID / NAAMI right beside the logo
+  const topWord = renderWordBlock('KHALID', themeName, forceColor);
+  const botWord = renderWordBlock('NAAMI', themeName, forceColor);
+  const stacked = [...topWord, ...botWord];
   const out = [];
-  for (let i = 0; i < Math.max(emblemLines.length, wordLines.length); i++) {
-    const left = emblemLines[i] || ' '.repeat(18);
-    const right = wordLines[i] || '';
-    out.push(`  ${left}  ${right}`);
+  for (let i = 0; i < stacked.length; i++) {
+    const emblemIdx = i - 2;
+    const left = emblemIdx >= 0 && emblemIdx < emblemLines.length ? emblemLines[emblemIdx] : ' '.repeat(18);
+    out.push(`  ${left}   ${stacked[i]}`);
   }
   return out.join('\n');
 }
@@ -309,29 +318,27 @@ export const ReplSkin = {
     const accentRgb = fg(...theme.accent);
     const secRgb = fg(...theme.secondary);
     const goldRgb = fg(...theme.gold);
-    const ramGb = (os.totalmem() / 1024 ** 3).toFixed(0);
-    const cores = os.cpus().length;
 
-    const noticeText = `30 Capabilities · Quant Greeks · 26 Articles · 200 Books · Live MCP · 0 Deps`;
+    const noticeText = `khalidnaami.com · 26 Articles · 200 Books · Zoro AI · Mewtwo Game · MCP`;
     const padNotice = Math.max(0, w - 5 - noticeText.length);
 
     return [
       '',
       renderHeroHeader(ACTIVE_THEME),
       '',
-      `  ${paint(goldRgb, '◈')} ${paint(C.bold + C.white, 'KHALID NAAMI')} ${paint(C.gray, '·')} ${paint(C.slate, 'Founder of KRONVEX · Quantitative Finance · Systems & AI')}`,
+      `  ${paint(goldRgb, '◈')} ${paint(C.bold + C.white, 'KHALID NAAMI')} ${paint(C.gray, '·')} ${paint(C.slate, 'Founder of KRONVEX · Quantitative Finance · AI & Systems')}`,
       `  ${paint(C.gray, '  "He who owns the data, owns the market."')}`,
       '',
-      `${paint(C.slate, '  Tips for getting started:')}`,
-      `  ${paint(C.gray, '1.')} Research:    ${paint(accentRgb, 'profile')}, ${paint(accentRgb, 'blog')}, ${paint(accentRgb, 'books')}, ${paint(accentRgb, 'search "polars"')}, ${paint(accentRgb, 'doctor')}`,
-      `  ${paint(C.gray, '2.')} Quant & Sec: ${paint(secRgb, 'greeks 100 105 30 25 4.5')}, ${paint(secRgb, 'kelly 55 1.8')}, ${paint(secRgb, 'audit https://khalidnaami.com')}, ${paint(secRgb, 'scan .')}`,
-      `  ${paint(C.gray, '3.')} AI & Arcade: ${paint(goldRgb, 'chess')}, ${paint(goldRgb, 'quiz --lang ar')}, ${paint(goldRgb, '2048')}, ${paint(goldRgb, 'chat')}, ${paint(goldRgb, '/help')} · ${paint(goldRgb, '/json')} · ${paint(goldRgb, '/theme')}`,
+      `${paint(C.slate, '  Explore khalidnaami.com from your terminal:')}`,
+      `  ${paint(C.gray, '1.')} Archive:  ${paint(accentRgb, 'profile')}, ${paint(accentRgb, 'blog')}, ${paint(accentRgb, 'books')}, ${paint(accentRgb, 'resume')}, ${paint(accentRgb, 'projects')}, ${paint(accentRgb, 'timeline')}`,
+      `  ${paint(C.gray, '2.')} AI & Lab: ${paint(secRgb, 'zoro "polars"')}, ${paint(secRgb, 'graph')}, ${paint(secRgb, 'search "macro"')}, ${paint(secRgb, 'greeks 100 105 30 25 4.5')}, ${paint(secRgb, 'game')}`,
+      `  ${paint(C.gray, '3.')} MCP & UI: ${paint(goldRgb, 'doctor')}, ${paint(goldRgb, 'mcp config')}, ${paint(goldRgb, '/help')} · ${paint(goldRgb, '/json')} · ${paint(goldRgb, '/crest')} · ${paint(goldRgb, '/theme')}`,
       '',
       `  ${paint(borderRgb, `╭${'─'.repeat(w - 2)}╮`)}`,
       `  ${paint(borderRgb, '│')} ${paint(C.ruby, '●')} ${paint(C.white, noticeText)}${' '.repeat(padNotice)}${paint(borderRgb, '│')}`,
       `  ${paint(borderRgb, `╰${'─'.repeat(w - 2)}╯`)}`,
       '',
-      `  ${paint(C.gray, `Workspace: ${shortCwd()}`)}   ${paint(C.gray, '│')}   ${paint(secRgb, `v${CLI_VERSION}`)}   ${paint(C.gray, '│')}   ${paint(C.bronze, `${ramGb}GB RAM · ${cores} cores`)}   ${paint(C.gray, '│')}   ${paint(accentRgb, `theme:${ACTIVE_THEME}`)}`,
+      `  ${paint(C.gray, `Workspace: ${shortCwd()}`)}   ${paint(C.gray, '│')}   ${paint(secRgb, `v${CLI_VERSION}`)}   ${paint(C.gray, '│')}   ${paint(C.green, 'mcp.khalidnaami.com/mcp')}   ${paint(C.gray, '│')}   ${paint(accentRgb, `theme:${ACTIVE_THEME}`)}`,
       '',
     ].join('\n');
   },
@@ -343,16 +350,15 @@ export const ReplSkin = {
     const accentRgb = fg(...theme.accent);
     const plain = `◈ ${toolLabel}  ${detail}${meta ? `  (${meta})` : ''}`;
     let detailStr = detail;
-    let metaStr = meta;
-    if (plain.length > w - 4) {
-      const budget = Math.max(8, w - 7 - toolLabel.length - (meta ? meta.length + 4 : 0));
+    if (plain.length > w - 5) {
+      const budget = Math.max(8, w - 8 - toolLabel.length - (meta ? meta.length + 4 : 0));
       detailStr = detail.length > budget ? `${detail.slice(0, budget - 1)}…` : detail;
     }
-    const visLen = `◈ ${toolLabel}  ${detailStr}${metaStr ? `  (${metaStr})` : ''}`.length;
+    const visLen = `◈ ${toolLabel}  ${detailStr}${meta ? `  (${meta})` : ''}`.length;
     const pad = Math.max(0, w - 5 - visLen);
     return [
       `  ${paint(borderRgb, `╭${'─'.repeat(w - 2)}╮`)}`,
-      `  ${paint(borderRgb, '│')} ${paint(accentRgb, '◈')} ${paint(C.bold + C.white, toolLabel)}  ${paint(C.slate, detailStr)}${metaStr ? `  ${paint(C.gold, `(${metaStr})`)}` : ''}${' '.repeat(pad)} ${paint(borderRgb, '│')}`,
+      `  ${paint(borderRgb, '│')} ${paint(accentRgb, '◈')} ${paint(C.bold + C.white, toolLabel)}  ${paint(C.slate, detailStr)}${meta ? `  ${paint(C.gold, `(${meta})`)}` : ''}${' '.repeat(pad)} ${paint(borderRgb, '│')}`,
       `  ${paint(borderRgb, `╰${'─'.repeat(w - 2)}╯`)}`,
     ].join('\n');
   },
@@ -657,212 +663,6 @@ export function buildMcpClientConfig(client = 'antigravity', transport = 'http')
   return JSON.stringify({ mcpServers: { khalidnaami: isStdio ? stdioDef : { type: 'http', ...httpDef } } }, null, 2);
 }
 
-// ── Alpha-Beta Chess Engine (Zero-Dep, TrueColor Unicode) ───────────────────
-const INIT_BOARD = [
-  'rnbqkbnr',
-  'pppppppp',
-  '........',
-  '........',
-  '........',
-  '........',
-  'PPPPPPPP',
-  'RNBQKBNR',
-];
-const PIECE_VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
-const PIECE_GLYPH = {
-  K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
-  k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟',
-};
-const isWhite = (p) => p >= 'A' && p <= 'Z';
-const isBlack = (p) => p >= 'a' && p <= 'z';
-const sameSide = (p, side) => (side === 'w' ? isWhite(p) : isBlack(p));
-const enemySide = (p, side) => (side === 'w' ? isBlack(p) : isWhite(p));
-const cloneBoard = (b) => b.map((row) => row.slice());
-const boardFromStrings = (rows) => rows.map((r) => r.split(''));
-
-function sqToCoord(sq) {
-  if (!/^[a-h][1-8]$/.test(sq)) return null;
-  return [8 - Number(sq[1]), sq.charCodeAt(0) - 97];
-}
-function coordToSq(r, c) {
-  return String.fromCharCode(97 + c) + String(8 - r);
-}
-function boardToFen(board, turn = 'w') {
-  const ranks = board.map((row) => {
-    let out = '';
-    let empty = 0;
-    for (const cell of row) {
-      if (cell === '.') empty++;
-      else {
-        if (empty) { out += empty; empty = 0; }
-        out += cell;
-      }
-    }
-    if (empty) out += empty;
-    return out;
-  });
-  return `${ranks.join('/')} ${turn} - - 0 1`;
-}
-
-function generatePseudoMoves(board, side) {
-  const moves = [];
-  const inBounds = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
-      if (!sameSide(p, side)) continue;
-      const t = p.toLowerCase();
-      if (t === 'p') {
-        const dir = side === 'w' ? -1 : 1;
-        const startRow = side === 'w' ? 6 : 1;
-        if (inBounds(r + dir, c) && board[r + dir][c] === '.') {
-          moves.push({ fr: r, fc: c, tr: r + dir, tc: c });
-          if (r === startRow && board[r + 2 * dir][c] === '.') {
-            moves.push({ fr: r, fc: c, tr: r + 2 * dir, tc: c });
-          }
-        }
-        for (const dc of [-1, 1]) {
-          const nr = r + dir;
-          const nc = c + dc;
-          if (inBounds(nr, nc) && enemySide(board[nr][nc], side)) {
-            moves.push({ fr: r, fc: c, tr: nr, tc: nc });
-          }
-        }
-      } else if (t === 'n') {
-        for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
-          const nr = r + dr, nc = c + dc;
-          if (inBounds(nr, nc) && !sameSide(board[nr][nc], side)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
-        }
-      } else if (t === 'k') {
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            if (!dr && !dc) continue;
-            const nr = r + dr, nc = c + dc;
-            if (inBounds(nr, nc) && !sameSide(board[nr][nc], side)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
-          }
-        }
-      } else {
-        const dirs = [];
-        if (t === 'b' || t === 'q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
-        if (t === 'r' || t === 'q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
-        for (const [dr, dc] of dirs) {
-          let nr = r + dr, nc = c + dc;
-          while (inBounds(nr, nc)) {
-            if (board[nr][nc] === '.') {
-              moves.push({ fr: r, fc: c, tr: nr, tc: nc });
-            } else {
-              if (enemySide(board[nr][nc], side)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
-              break;
-            }
-            nr += dr;
-            nc += dc;
-          }
-        }
-      }
-    }
-  }
-  return moves;
-}
-
-function applyMove(board, m) {
-  const next = cloneBoard(board);
-  let p = next[m.fr][m.fc];
-  next[m.fr][m.fc] = '.';
-  if (p === 'P' && m.tr === 0) p = 'Q';
-  if (p === 'p' && m.tr === 7) p = 'q';
-  next[m.tr][m.tc] = p;
-  return next;
-}
-
-function isKingInCheck(board, side) {
-  const king = side === 'w' ? 'K' : 'k';
-  let kr = -1, kc = -1;
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-      if (board[r][c] === king) { kr = r; kc = c; }
-    }
-  }
-  if (kr === -1) return true;
-  const opp = side === 'w' ? 'b' : 'w';
-  return generatePseudoMoves(board, opp).some((m) => m.tr === kr && m.tc === kc);
-}
-
-function generateLegalMoves(board, side) {
-  return generatePseudoMoves(board, side).filter((m) => !isKingInCheck(applyMove(board, m), side));
-}
-
-function evaluateBoard(board) {
-  let score = 0;
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
-      if (p === '.') continue;
-      const base = PIECE_VAL[p.toLowerCase()] || 0;
-      const centerBonus = (3.5 - Math.abs(3.5 - r)) * 4 + (3.5 - Math.abs(3.5 - c)) * 4;
-      score += isWhite(p) ? base + centerBonus : -(base + centerBonus);
-    }
-  }
-  return score;
-}
-
-function alphaBeta(board, depth, alpha, beta, maximizing) {
-  const side = maximizing ? 'w' : 'b';
-  const moves = generateLegalMoves(board, side);
-  if (!moves.length) return isKingInCheck(board, side) ? (maximizing ? -99999 : 99999) : 0;
-  if (depth === 0) return evaluateBoard(board);
-  if (maximizing) {
-    let best = -Infinity;
-    for (const m of moves) {
-      best = Math.max(best, alphaBeta(applyMove(board, m), depth - 1, alpha, beta, false));
-      alpha = Math.max(alpha, best);
-      if (beta <= alpha) break;
-    }
-    return best;
-  }
-  let best = Infinity;
-  for (const m of moves) {
-    best = Math.min(best, alphaBeta(applyMove(board, m), depth - 1, alpha, beta, true));
-    beta = Math.min(beta, best);
-    if (beta <= alpha) break;
-  }
-  return best;
-}
-
-function pickAiMove(board, depth = 2) {
-  const moves = generateLegalMoves(board, 'b');
-  if (!moves.length) return null;
-  let bestMove = moves[0];
-  let bestScore = Infinity;
-  for (const m of moves) {
-    const score = alphaBeta(applyMove(board, m), depth - 1, -Infinity, Infinity, true) + (Math.random() - 0.5) * 4;
-    if (score < bestScore) {
-      bestScore = score;
-      bestMove = m;
-    }
-  }
-  return bestMove;
-}
-
-function renderChessBoard(board, lastMove = null) {
-  const lines = [`     ${paint(C.cyan, 'a  b  c  d  e  f  g  h')}`];
-  for (let r = 0; r < 8; r++) {
-    let rowStr = `  ${paint(C.cyan, String(8 - r))} `;
-    for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
-      const light = (r + c) % 2 === 0;
-      const isLast = lastMove && ((lastMove.fr === r && lastMove.fc === c) || (lastMove.tr === r && lastMove.tc === c));
-      const sqBg = isLast ? bg(96, 130, 44) : light ? bg(48, 62, 84) : bg(22, 30, 44);
-      const glyph = p === '.' ? ' ' : PIECE_GLYPH[p] || p;
-      const pieceCol = p === '.' ? '' : isWhite(p) ? fg(248, 250, 252) : fg(255, 214, 36);
-      rowStr += `${sqBg}${pieceCol} ${glyph} ${C.reset}`;
-    }
-    rowStr += ` ${paint(C.cyan, String(8 - r))}`;
-    lines.push(rowStr);
-  }
-  lines.push(`     ${paint(C.cyan, 'a  b  c  d  e  f  g  h')}`);
-  return lines.join('\n');
-}
-
 // ── CLI Argument Parser ─────────────────────────────────────────────────────
 export function parseArgs(argv) {
   const positionals = [];
@@ -931,7 +731,7 @@ function loadArcadeStats() {
   } catch {
     // Ignore
   }
-  return { best2048: 0, bestQuiz: 0, chessWins: 0 };
+  return { bestMewtwoScore: 0, bestWave: 1, gamesPlayed: 0 };
 }
 
 function saveArcadeStats(patch) {
@@ -948,7 +748,7 @@ function saveArcadeStats(patch) {
 function buildAgentSkillMarkdown() {
   return `---
 name: khalidnaami-cli
-description: Official Khalid Naami Terminal CLI (khalidnaami / kn v${CLI_VERSION}) — 30-capability zero-dependency Node.js CLI with deterministic --json output, live Code-Mode MCP client (mcp.khalidnaami.com/mcp), offline Quant engine (Black-Scholes Greeks, Kelly, Sharpe/Sortino, Compound), Security/SEO auditing, and terminal arcade.
+description: Official Khalid Naami Terminal CLI (khalidnaami / kn v${CLI_VERSION}) — 22-capability zero-dependency Node.js CLI native to khalidnaami.com with deterministic --json output, live Code-Mode MCP (mcp.khalidnaami.com/mcp), 26 research articles, 200 books, resume, Intelligence Graph, Zoro AI RAG search, Mewtwo arcade, and offline Black-Scholes Greeks / Kelly / Sharpe engine.
 ---
 
 # Khalid Naami Official Terminal CLI (\`khalidnaami\` / \`kn\` v${CLI_VERSION})
@@ -957,19 +757,18 @@ description: Official Khalid Naami Terminal CLI (khalidnaami / kn v${CLI_VERSION
 - Windows (PowerShell): \`irm https://khalidnaami.com/cli/install.ps1 | iex\`
 - macOS / Linux: \`curl -fsSL https://khalidnaami.com/cli/install.sh | sh\`
 
-## Deterministic Agent Commands (Always pass \`--json\` or \`--output-format stream-json\`)
-- \`khalidnaami doctor --json\` — Live latency health check of khalidnaami.com & mcp.khalidnaami.com/mcp
-- \`khalidnaami profile --json\` — Verified profile, KRONVEX pillars, philosophy & contact emails
+## Deterministic Agent Commands (Pass \`--json\` or \`--output-format stream-json\`)
+- \`khalidnaami doctor --json\` — Live edge check of khalidnaami.com, mcp.khalidnaami.com/health & RSS
+- \`khalidnaami profile --json\` — Verified bio, philosophy, KRONVEX pillars & contact emails
 - \`khalidnaami search "<query>" --json\` — Live Code-Mode MCP search across 26 articles, 200 books, resume & projects
-- \`khalidnaami blog --json\` / \`khalidnaami blog read <slug> --json\` — List or read full research articles
-- \`khalidnaami books [read|toread] --json\` — Curated 200-book reading library
-- \`khalidnaami resume --json\` — Experience, education & publications
-- \`khalidnaami greeks <S> <K> <days> <iv%> [r%] --json\` — Offline Black-Scholes-Merton pricing & 1st/2nd-order Greeks
-- \`khalidnaami kelly <winProb%> <ratio> --json\` — Optimal Kelly Criterion position sizing
+- \`khalidnaami zoro "<question>" --json\` — Zoro AI archive research query with sourced article excerpts & URLs
+- \`khalidnaami blog [list|read <slug|#>|tags|stats] --json\` — List/read articles or inspect tags & archive stats
+- \`khalidnaami books [all|read|toread|search <q>|random] --json\` — Query the 200-book library
+- \`khalidnaami resume --json\` / \`experience\` / \`education\` / \`articles\` — Structured CV
+- \`khalidnaami graph [tag] --json\` — Intelligence Knowledge Graph connecting topics & articles
+- \`khalidnaami greeks <S> <K> <days> <iv%> [r%] --json\` — Offline Black-Scholes-Merton + Vanna/Charm
+- \`khalidnaami kelly <winProb%> <ratio> --json\` — Kelly Criterion optimal position sizing
 - \`khalidnaami sharpe <r1,r2,...> --rf 4.5 --json\` — Sharpe, Sortino, Volatility, Max Drawdown & CAGR
-- \`khalidnaami audit <url> --json\` — Live Security Headers + SEO/GEO/AEO score out of 100
-- \`khalidnaami scan <dir> --json\` — Recursive repository secret leak scanner (CI gate)
-- \`khalidnaami bench --json\` — Local compute & AI readiness tier benchmark
 - \`khalidnaami mcp config <antigravity|claude-desktop|claude-code|cursor|vscode|windsurf|zed|codex>\` — MCP setup generator
 `;
 }
@@ -983,47 +782,42 @@ function renderMainHelp() {
 
   const section = (title, items) =>
     `\n  ${paint(C.bold + gold, title)}\n` +
-    items.map(([c, d]) => `    ${paint(accent, c.padEnd(34))} ${paint(C.slate, d)}`).join('\n');
+    items.map(([c, d]) => `    ${paint(accent, c.padEnd(36))} ${paint(C.slate, d)}`).join('\n');
 
   return [
     '',
     renderHeroHeader(ACTIVE_THEME),
     '',
-    `  ${paint(C.bold + C.white, `khalidnaami / kn v${CLI_VERSION}`)} ${paint(C.gray, '—')} ${paint(C.slate, `${CLI_CAPABILITIES} Capabilities · Live Code-Mode MCP · Offline Quant · 0 Dependencies`)}`,
+    `  ${paint(C.bold + C.white, `khalidnaami / kn v${CLI_VERSION}`)} ${paint(C.gray, '—')} ${paint(C.slate, `${CLI_CAPABILITIES} khalidnaami.com Capabilities · Live MCP · Offline Quant · 0 Deps`)}`,
     `  ${paint(C.gray, 'Global flags:')} ${paint(sec, '--json')} · ${paint(sec, '--output-format stream-json')} · ${paint(sec, '--no-cache')} · ${paint(sec, '--version')}`,
-    section('RESEARCH & LIVE MCP (mcp.khalidnaami.com/mcp)', [
-      ['khalidnaami', 'Launch TrueColor interactive ReplSkin with Tab completion & /json'],
-      ['doctor', 'Live latency probe of khalidnaami.com & MCP + host diagnostics'],
-      ['profile', 'Verified bio, philosophy, KRONVEX pillars & contact emails'],
-      ['search "<query>"', 'Live fuzzy search across articles, 200 books, resume & projects'],
-      ['blog [list|read <slug|#>]', 'List all 26 articles or read full Markdown inside your terminal'],
-      ['books [read|toread|search <q>]', 'Explore the curated 200-book library (94 read + 106 to-read)'],
-      ['resume | experience | education', 'Structured CV, roles, academic background & publications'],
-      ['projects | timeline', 'Flagship open-source projects & 2022-2026 engineering timeline'],
-      ['mcp [discover|tools|call|config]', 'Inspect live MCP gateway & generate configs for 8 coding agents'],
+    section('KHALIDNAAMI.COM ARCHIVE (LIVE VIA MCP)', [
+      ['khalidnaami / kn', 'Launch TrueColor interactive ReplSkin with Tab completion & /json'],
+      ['profile | about', 'Verified bio, philosophy, KRONVEX pillars & expertise'],
+      ['contact', 'Direct research emails & verified official links'],
+      ['blog [list|read <slug|#>|tags|stats]', 'Browse 26 articles, read full Markdown, inspect tags & stats'],
+      ['books [all|read|toread|search|random]', 'Query the 200-book library or get a random book recommendation'],
+      ['resume | experience | education', 'Structured CV, engineering roles & academic background'],
+      ['articles', 'Featured publications & technical papers'],
+      ['projects | timeline', 'Flagship projects & 2022-2026 engineering milestones'],
+    ]),
+    section('INTELLIGENCE, ZORO AI & MEWTWO GAME', [
+      ['search "<query>"', 'Live Code-Mode MCP search across articles, books, resume & projects'],
+      ['zoro "<question>"', 'Zoro AI Research Assistant — sourced excerpts from khalidnaami.com'],
+      ['graph [tag]', 'Intelligence Knowledge Graph of topic clusters & article links'],
+      ['game | mewtwo', 'Play Mewtwo Pokéball Collector right in your terminal (TrueColor)'],
     ]),
     section('QUANTITATIVE FINANCE ENGINE (100% OFFLINE)', [
       ['greeks <S> <K> <days> <iv%> [r%]', 'Black-Scholes Call/Put + Delta, Gamma, Vega, Theta, Rho, Vanna, Charm'],
-      ['kelly <win%> <ratio> [--bankroll]', 'Full, Half & Quarter Kelly optimal sizing + geometric growth rate'],
+      ['kelly <win%> <ratio> [--bankroll]', 'Full, Half & Quarter Kelly sizing + expected log-growth rate'],
       ['sharpe <r1,r2,...> [--rf 4.5]', 'Annualized Sharpe, Sortino, Volatility, Max Drawdown & CAGR'],
-      ['compound <P> <rate%> <yrs>', 'Compound growth table + TrueColor ANSI trajectory bar chart'],
     ]),
-    section('LOCAL AI, SECURITY & ENGINEERING AUDITORS', [
-      ['chat [prompt]', 'Stream private local AI chat via Ollama (127.0.0.1:11434)'],
-      ['bench', 'SHA-256 MB/s + Prime Sieve + JSON speed -> Local-AI Readiness Tier'],
-      ['scan [dir]', 'Recursive zero-dep repository secret & API-key leak scanner'],
-      ['audit <url>', 'Live Security Headers + SEO/GEO/AEO audit score out of 100 (A+ - F)'],
-      ['hash <file> [--verify <hex>]', 'Streaming SHA-256 / SHA-512 cryptographic integrity verifier'],
-      ['tree [dir]', 'Color-coded project topology tree + language & LOC breakdown'],
-    ]),
-    section('TERMINAL ARCADE & SYSTEM', [
-      ['chess [--move e2e4]', 'Play Alpha-Beta Chess on TrueColor board (TTY or --json agent mode)'],
-      ['quiz [--lang en|fr|ar]', 'Trilingual Quant, Python, Systems, AI & MCP terminal quiz arena'],
-      ['2048', 'Real-time TrueColor ANSI 2048 game with saved local high scores'],
-      ['open [page]', 'Open any khalidnaami.com page in your default browser'],
+    section('MCP GATEWAY, DIAGNOSTICS & SYSTEM', [
+      ['doctor', 'Live latency check of khalidnaami.com, MCP gateway & RSS feed'],
+      ['mcp [discover|tools|call|config]', 'Inspect mcp.khalidnaami.com/mcp & generate configs for 8 AI agents'],
+      ['open [page]', 'Launch any khalidnaami.com page in your default browser'],
+      ['crest | theme [name]', 'Display large KN Quant-Lattice logo or switch 4 TrueColor themes'],
       ['completion [pwsh|bash|zsh]', 'Generate native OS shell Tab-completion script'],
-      ['crest | theme [name]', 'Render large KN Quant Lattice emblem or switch 4 TrueColor themes'],
-      ['skill-md | cache | update', 'Export AI SKILL.md, manage local cache, or self-update with SHA-256'],
+      ['skill-md | cache | update', 'Export agent SKILL.md, manage local cache, or self-update'],
     ]),
     '',
   ].join('\n');
@@ -1036,6 +830,7 @@ async function cmdDoctor(opts) {
     { name: 'Website', url: SITE_ORIGIN },
     { name: 'MCP Health', url: 'https://mcp.khalidnaami.com/health' },
     { name: 'MCP Manifest', url: `${SITE_ORIGIN}/.well-known/mcp.json` },
+    { name: 'Blog RSS', url: `${SITE_ORIGIN}/blog/rss.xml` },
   ];
 
   const results = [];
@@ -1053,8 +848,6 @@ async function cmdDoctor(opts) {
   const host = {
     platform: `${os.platform()}/${os.arch()}`,
     node: process.version,
-    cpuCores: os.cpus().length,
-    ramGb: +(os.totalmem() / 1024 ** 3).toFixed(1),
     cliVersion: CLI_VERSION,
     theme: ACTIVE_THEME,
   };
@@ -1062,7 +855,7 @@ async function cmdDoctor(opts) {
   outputResult(opts, { ok: results.every((r) => r.ok), host, checks: results }, () => {
     const lines = [
       '',
-      ReplSkin.toolCard('Doctor', 'Live Edge & Code-Mode MCP Diagnostics', `${host.platform} · Node ${host.node}`),
+      ReplSkin.toolCard('Doctor', 'Live khalidnaami.com & MCP Diagnostics', `${host.platform} · Node ${host.node}`),
       '',
     ];
     for (const r of results) {
@@ -1074,7 +867,6 @@ async function cmdDoctor(opts) {
       );
     }
     lines.push('');
-    lines.push(ReplSkin.kv('Host Hardware', `${host.cpuCores} CPU cores · ${host.ramGb} GB RAM`));
     lines.push(ReplSkin.kv('Cache Directory', CACHE_DIR));
     lines.push('');
     return lines.join('\n');
@@ -1090,7 +882,7 @@ async function cmdProfile(opts) {
   outputResult(opts, { ...data, cached, latencyMs }, () => {
     const id = data.identity || {};
     const kvx = data.kronvex || {};
-    const lines = [
+    return [
       '',
       ReplSkin.toolCard('Verified Profile', `${id.name || 'Khalid Naami'} — ${id.role || 'Founder of KRONVEX'}`, cached ? 'cache' : `${latencyMs}ms MCP`),
       '',
@@ -1104,9 +896,34 @@ async function cmdProfile(opts) {
       `  ${paint(C.bold + C.gold, '◈ KRONVEX Pillars')} ${paint(C.gray, `(${kvx.url || 'https://kronvex.org'})`)}`,
       ...(kvx.pillars || []).map((p) => `    ${paint(C.green, '•')} ${paint(C.white, p)}`),
       '',
-    ];
-    return lines.join('\n');
+    ].join('\n');
   });
+  return 0;
+}
+
+async function cmdContact(opts) {
+  const spin = startSpinner(opts, 'Fetching official contact details...');
+  const { data, cached, latencyMs } = await fetchMcpDataset('profile', opts);
+  spin.stop();
+  const id = data.identity || {};
+  const contact = {
+    emails: id.emails || { personal: 'research@khalidnaami.com', kronvex: 'research@kronvex.org' },
+    links: id.links || {},
+    contactPage: `${SITE_ORIGIN}/contact/`,
+  };
+  outputResult(opts, contact, () => [
+    '',
+    ReplSkin.toolCard('Contact & Official Links', 'Khalid Naami — Verified Channels', cached ? 'cache' : `${latencyMs}ms MCP`),
+    '',
+    ReplSkin.kv('Personal Research', paint(C.green, contact.emails.personal)),
+    ReplSkin.kv('KRONVEX Inquiries', paint(C.green, contact.emails.kronvex)),
+    ReplSkin.kv('Website', paint(C.cyan, contact.links.website || SITE_ORIGIN)),
+    ReplSkin.kv('KRONVEX', paint(C.cyan, contact.links.kronvex || 'https://kronvex.org')),
+    ReplSkin.kv('GitHub', paint(C.cyan, contact.links.github || 'https://github.com/khalid-naami')),
+    ReplSkin.kv('X / Twitter', paint(C.cyan, contact.links.x || 'https://x.com/khalidnaami0')),
+    ReplSkin.kv('YouTube', paint(C.cyan, contact.links.youtube || 'https://www.youtube.com/@khalid-naami')),
+    '',
+  ].join('\n'));
   return 0;
 }
 
@@ -1133,17 +950,178 @@ async function cmdSearch(args, opts) {
       '',
     ];
     if (!matches.length) {
-      lines.push(ReplSkin.warn('No matching records found.'));
+      lines.push(ReplSkin.warn('No matching records found in khalidnaami.com archive.'));
     } else {
       matches.forEach((m, i) => {
         const tag = paint(C.gold, `[${String(m.type || 'ITEM').toUpperCase()}]`);
         lines.push(`  ${paint(C.cyan, String(i + 1).padStart(2) + '.')} ${tag} ${paint(C.bold + C.white, m.title || m.slug || '')}`);
-        if (m.snippet || m.summary) {
-          lines.push(`      ${paint(C.slate, String(m.snippet || m.summary).slice(0, 112))}`);
-        }
+        if (m.snippet || m.summary) lines.push(`      ${paint(C.slate, String(m.snippet || m.summary).slice(0, 114))}`);
         if (m.url) lines.push(`      ${paint(C.gray, m.url)}`);
       });
     }
+    lines.push('');
+    return lines.join('\n');
+  });
+  return 0;
+}
+
+// ── Zoro AI Terminal Research Assistant (mirrors khalidnaami.com/chat) ──────
+async function cmdZoro(args, opts) {
+  const question = args.join(' ').trim();
+  if (!question) {
+    process.stderr.write(ReplSkin.error('Usage: khalidnaami zoro "<your question about Khalid Naami or his research>"\n'));
+    return 2;
+  }
+  const spin = startSpinner(opts, `Zoro AI retrieving verified sources for "${question}"...`);
+  const { latencyMs, result } = await callRemoteMcp('tools/call', {
+    name: 'khalidnaami_search',
+    arguments: { query: question, limit: 5 },
+  });
+  const parsed = result?.structuredContent || unwrapMcpText(result?.content?.[0]?.text || '{}');
+  const matches = parsed?.results || [];
+
+  // Pull full excerpt from top blog match if available
+  const topBlog = matches.find((m) => m.type === 'blog' && (m.slug || m.url));
+  const topSlug = topBlog ? topBlog.slug || topBlog.url?.match(/\/blog\/([^/]+)/)?.[1] : null;
+  let excerpt = null;
+  if (topBlog && topSlug) {
+    try {
+      const { result: postRes } = await callRemoteMcp('tools/call', {
+        name: 'khalidnaami_query',
+        arguments: { dataset: 'post', slug: topSlug },
+      });
+      const postData = postRes?.structuredContent || unwrapMcpText(postRes?.content?.[0]?.text || '{}');
+      const body = String(postData?.content || postData?.markdown || '');
+      const paras = body.split(/\r?\n\r?\n/).map((p) => p.replace(/[#>*`]/g, '').replace(/\s+/g, ' ').trim()).filter((p) => p.length > 60);
+      const qTerms = question.toLowerCase().split(/\s+/).filter((t) => t.length > 2);
+      const bestPara = paras.find((p) => qTerms.some((t) => p.toLowerCase().includes(t))) || paras[0] || '';
+      if (bestPara) excerpt = bestPara.slice(0, 420) + (bestPara.length > 420 ? '…' : '');
+    } catch {
+      // Fallback to search snippets
+    }
+  }
+  spin.stop();
+
+  const payload = {
+    assistant: 'Zoro AI (khalidnaami.com/chat)',
+    question,
+    latencyMs,
+    groundedSources: matches.length,
+    topExcerpt: excerpt,
+    sources: matches.map((m) => ({ type: m.type, title: m.title, url: m.url, snippet: m.snippet || m.summary || '' })),
+  };
+
+  outputResult(opts, payload, () => {
+    const lines = [
+      '',
+      ReplSkin.toolCard('Zoro AI Research Assistant', `Question: "${question}"`, `${matches.length} verified sources · ${latencyMs}ms`),
+      '',
+    ];
+    if (!matches.length) {
+      lines.push(ReplSkin.warn('No directly matching articles found. Try broader terms like "polars", "numba", "repo", "bonds", or "kronvex".'));
+    } else {
+      if (excerpt && topBlog) {
+        lines.push(`  ${paint(C.bold + C.green, '◈ Grounded Synthesis')} ${paint(C.gray, `from "${topBlog.title}"`)}`);
+        lines.push(`  ${paint(C.white, excerpt)}`);
+        lines.push('');
+      }
+      lines.push(`  ${paint(C.bold + C.gold, '◈ Verified Citations from khalidnaami.com')}`);
+      matches.forEach((m, i) => {
+        const label = m.title || m.degree || m.school || m.slug || 'Archive Entry';
+        lines.push(`    ${paint(C.cyan, `[${i + 1}]`)} ${paint(C.bold + C.white, label)} ${paint(C.gray, `(${m.type})`)}`);
+        if (m.snippet || m.summary) lines.push(`        ${paint(C.slate, String(m.snippet || m.summary).slice(0, 110))}`);
+        if (m.url) lines.push(`        ${paint(C.gray, m.url)}`);
+      });
+    }
+    lines.push('');
+    lines.push(ReplSkin.info(`Full interactive RAG chat: ${paint(C.cyan, 'https://khalidnaami.com/chat/')}`));
+    lines.push('');
+    return lines.join('\n');
+  });
+  return 0;
+}
+
+// ── Intelligence Knowledge Graph (mirrors khalidnaami.com/intelligence) ─────
+async function cmdGraph(args, opts) {
+  const focusTag = args.join(' ').trim().toLowerCase();
+  const spin = startSpinner(opts, 'Building Intelligence Knowledge Graph from 26 articles...');
+  const { data: blog, cached, latencyMs } = await fetchMcpDataset('blog', opts);
+  spin.stop();
+
+  const posts = blog.posts || [];
+  const tagMap = new Map();
+  const edges = new Map();
+
+  for (const p of posts) {
+    const tags = (p.tags || []).map((t) => String(t).trim()).filter(Boolean);
+    for (const t of tags) {
+      if (!tagMap.has(t)) tagMap.set(t, []);
+      tagMap.get(t).push(p);
+    }
+    for (let i = 0; i < tags.length; i++) {
+      for (let j = i + 1; j < tags.length; j++) {
+        const pair = [tags[i], tags[j]].sort().join(' ↔ ');
+        edges.set(pair, (edges.get(pair) || 0) + 1);
+      }
+    }
+  }
+
+  const clusters = [...tagMap.entries()]
+    .map(([tag, list]) => ({ tag, count: list.length, posts: list.map((p) => ({ slug: p.slug, title: p.title, url: p.url })) }))
+    .sort((a, b) => b.count - a.count);
+
+  const topEdges = [...edges.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([pair, weight]) => ({ pair, weight }));
+
+  if (focusTag) {
+    const matched = clusters.filter((c) => c.tag.toLowerCase().includes(focusTag));
+    outputResult(opts, { focusTag, clusters: matched }, () => {
+      const lines = [
+        '',
+        ReplSkin.toolCard('Intelligence Graph', `Topic Focus: "${focusTag}"`, `${matched.length} matching clusters`),
+        '',
+      ];
+      if (!matched.length) {
+        lines.push(ReplSkin.warn(`No topic node matched "${focusTag}". Run \`khalidnaami graph\` to see all clusters.`));
+      } else {
+        for (const c of matched) {
+          lines.push(`  ${paint(C.bold + C.gold, `◉ [${c.tag}]`)} ${paint(C.gray, `(${c.count} linked articles)`)}`);
+          c.posts.forEach((p, idx) => {
+            const branch = idx === c.posts.length - 1 ? '└──' : '├──';
+            lines.push(`    ${paint(C.cyan, branch)} ${paint(C.white, p.title)}`);
+            lines.push(`        ${paint(C.gray, p.url)}`);
+          });
+          lines.push('');
+        }
+      }
+      return lines.join('\n');
+    });
+    return 0;
+  }
+
+  outputResult(opts, { totalArticles: posts.length, totalTopics: clusters.length, topClusters: clusters.slice(0, 12), strongestLinks: topEdges }, () => {
+    const maxCount = clusters[0]?.count || 1;
+    const lines = [
+      '',
+      ReplSkin.toolCard('Intelligence Knowledge Graph', `${posts.length} Articles · ${clusters.length} Topic Nodes`, cached ? 'cache' : `${latencyMs}ms MCP`),
+      '',
+      `  ${paint(C.bold + C.gold, '◈ Top Research Clusters')}`,
+    ];
+    for (const c of clusters.slice(0, 10)) {
+      const bar = '█'.repeat(Math.max(2, Math.round((c.count / maxCount) * 24)));
+      lines.push(`    ${paint(C.cyan, c.tag.padEnd(26))} ${paint(C.green, bar.padEnd(24))} ${paint(C.white, `${c.count} articles`)}`);
+    }
+    if (topEdges.length) {
+      lines.push('');
+      lines.push(`  ${paint(C.bold + C.gold, '◈ Strongest Topic Co-Occurrences')}`);
+      for (const e of topEdges) {
+        lines.push(`    ${paint(C.amber, '◈')} ${paint(C.white, e.pair)} ${paint(C.gray, `(${e.weight} shared articles)`)}`);
+      }
+    }
+    lines.push('');
+    lines.push(ReplSkin.info(`Inspect a cluster: ${paint(C.green, 'khalidnaami graph python')}  ·  Web D3 Graph: ${paint(C.gray, 'https://khalidnaami.com/intelligence/')}`));
     lines.push('');
     return lines.join('\n');
   });
@@ -1174,6 +1152,41 @@ async function cmdBlog(args, opts) {
   const spin = startSpinner(opts, 'Loading research articles via Code-Mode MCP...');
   const { data: blog, cached, latencyMs } = await fetchMcpDataset('blog', opts);
   const posts = blog.posts || [];
+
+  if (sub === 'tags') {
+    spin.stop();
+    const counts = {};
+    for (const p of posts) for (const t of p.tags || []) counts[t] = (counts[t] || 0) + 1;
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    outputResult(opts, { totalTags: sorted.length, tags: Object.fromEntries(sorted) }, () => [
+      '',
+      ReplSkin.toolCard('Blog Tags', `${sorted.length} topics across ${posts.length} articles`, cached ? 'cache' : `${latencyMs}ms MCP`),
+      '',
+      ReplSkin.table(['TAG', 'ARTICLES'], sorted.map(([t, n]) => [t, String(n)]), 40),
+      '',
+    ].join('\n'));
+    return 0;
+  }
+
+  if (sub === 'stats') {
+    spin.stop();
+    const totalWords = posts.reduce((s, p) => s + (p.wordCount || 0), 0);
+    const totalMin = posts.reduce((s, p) => s + (p.readingTimeMin || 0), 0);
+    const avgWords = Math.round(totalWords / Math.max(1, posts.length));
+    const stats = { totalArticles: posts.length, totalWords, avgWordsPerArticle: avgWords, totalReadingMinutes: totalMin, latestDate: posts[0]?.date || null };
+    outputResult(opts, stats, () => [
+      '',
+      ReplSkin.toolCard('Blog Archive Statistics', 'khalidnaami.com/blog', `${posts.length} articles`),
+      '',
+      ReplSkin.kv('Published Articles', stats.totalArticles),
+      ReplSkin.kv('Total Word Count', stats.totalWords.toLocaleString()),
+      ReplSkin.kv('Average Words / Post', stats.avgWordsPerArticle.toLocaleString()),
+      ReplSkin.kv('Total Reading Time', `${stats.totalReadingMinutes} minutes (~${(stats.totalReadingMinutes / 60).toFixed(1)} hrs)`),
+      ReplSkin.kv('Latest Dispatch', stats.latestDate),
+      '',
+    ].join('\n'));
+    return 0;
+  }
 
   if (sub === 'read') {
     const target = args.slice(1).join(' ').trim();
@@ -1222,7 +1235,7 @@ async function cmdBlog(args, opts) {
       '',
       ReplSkin.table(['#', 'DATE', 'TAGS', 'TITLE'], rows, 48),
       '',
-      ReplSkin.info(`Read any article: ${paint(C.green, 'khalidnaami blog read 1')}  ·  RSS: ${paint(C.gray, 'https://khalidnaami.com/blog/rss.xml')}`),
+      ReplSkin.info(`Read: ${paint(C.green, 'khalidnaami blog read 1')}  ·  Tags: ${paint(C.cyan, 'blog tags')}  ·  Stats: ${paint(C.gold, 'blog stats')}`),
       '',
     ].join('\n');
   });
@@ -1235,6 +1248,22 @@ async function cmdBooks(args, opts) {
   spin.stop();
 
   const sub = (args[0] || 'all').toLowerCase();
+  const allBooks = [...(books.alreadyRead || []), ...(books.toRead || [])];
+
+  if (sub === 'random' || sub === 'pick') {
+    const pick = allBooks[Math.floor(Math.random() * allBooks.length)];
+    outputResult(opts, { pick, totalLibrary: allBooks.length }, () => [
+      '',
+      ReplSkin.toolCard('Curated Book Pick', pick?.title || 'N/A', pick?.status === 'already-read' ? 'ALREADY READ' : 'TO READ'),
+      '',
+      ReplSkin.kv('Title', pick?.title),
+      ReplSkin.kv('Author', pick?.author),
+      ReplSkin.kv('Shelf', pick?.status === 'already-read' ? 'khalidnaami.com/books/already-read' : 'khalidnaami.com/books/to-read'),
+      '',
+    ].join('\n'));
+    return 0;
+  }
+
   let list = [];
   let label = 'All Books';
   if (sub === 'read' || sub === 'already-read') {
@@ -1245,12 +1274,10 @@ async function cmdBooks(args, opts) {
     label = `To Read (${list.length})`;
   } else if (sub === 'search' || (sub !== 'all' && args.length > 0)) {
     const q = (sub === 'search' ? args.slice(1) : args).join(' ').toLowerCase();
-    list = [...(books.alreadyRead || []), ...(books.toRead || [])].filter(
-      (b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
-    );
+    list = allBooks.filter((b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
     label = `Search "${q}" (${list.length})`;
   } else {
-    list = [...(books.alreadyRead || []), ...(books.toRead || [])];
+    list = allBooks;
     label = `Full Library (${books.counts?.alreadyRead || 0} read · ${books.counts?.toRead || 0} to-read)`;
   }
 
@@ -1266,7 +1293,7 @@ async function cmdBooks(args, opts) {
       shown.map((b, i) => [String(i + 1), b.status === 'already-read' ? 'READ' : 'TO-READ', b.title, b.author]),
       42
     ),
-    list.length > shown.length ? `\n  ${paint(C.gray, `Showing ${shown.length} of ${list.length}. Pass --limit ${list.length} or \`books read\` / \`books toread\` / \`books search <q>\`.`)}` : '',
+    list.length > shown.length ? `\n  ${paint(C.gray, `Showing ${shown.length} of ${list.length}. Try \`books read\`, \`books toread\`, \`books search <q>\`, or \`books random\`.`)}` : '',
     '',
   ].join('\n'));
   return 0;
@@ -1280,6 +1307,7 @@ async function cmdResume(section, opts) {
   const payload =
     section === 'experience' ? { experience: resume.experience } :
     section === 'education' ? { education: resume.education } :
+    section === 'articles' ? { articles: resume.articles } :
     resume;
 
   outputResult(opts, { ...payload, cached, latencyMs }, () => {
@@ -1303,10 +1331,11 @@ async function cmdResume(section, opts) {
       }
       lines.push('');
     }
-    if (section === 'all' && (resume.articles || []).length) {
+    if ((section === 'all' || section === 'articles') && (resume.articles || []).length) {
       lines.push(`  ${paint(C.bold + C.gold, '◈ Featured Publications')}`);
       for (const a of resume.articles) {
         lines.push(`    ${paint(C.green, '•')} ${paint(C.white, a.title)} ${paint(C.gray, `(${a.conference})`)}`);
+        if (a.url) lines.push(`      ${paint(C.gray, a.url)}`);
       }
       lines.push('');
     }
@@ -1346,6 +1375,237 @@ async function cmdProjectsOrTimeline(kind, opts) {
   return 0;
 }
 
+// ── Mewtwo Pokéball Collector Terminal Game (mirrors khalidnaami.com/game) ──
+async function cmdGame(opts) {
+  const stats = loadArcadeStats();
+  if (opts.format !== 'text' || !process.stdin.isTTY) {
+    outputResult(
+      opts,
+      {
+        game: 'Mewtwo Pokéball Collector',
+        webUrl: `${SITE_ORIGIN}/game/`,
+        bestScore: stats.bestMewtwoScore,
+        bestWave: stats.bestWave,
+        gamesPlayed: stats.gamesPlayed,
+        controls: 'Left/Right Arrows or A/D to move Mewtwo, Q to quit',
+      },
+      () => ReplSkin.info(`Run \`khalidnaami game\` in an interactive terminal to play Mewtwo Pokéball Collector! (Best: ${stats.bestMewtwoScore})`)
+    );
+    return 0;
+  }
+
+  const W = 44;
+  const H = 15;
+  let px = Math.floor(W / 2);
+  let score = 0;
+  let lives = 3;
+  let combo = 0;
+  let wave = 1;
+  let tickCount = 0;
+  let best = stats.bestMewtwoScore;
+  let items = []; // { x, y, kind: 'ball' | 'master' | 'shadow' }
+  let running = true;
+
+  const render = () => {
+    const grid = Array.from({ length: H }, () => Array(W).fill(' '));
+    for (const it of items) {
+      const r = Math.floor(it.y);
+      if (r >= 0 && r < H && it.x >= 0 && it.x < W) {
+        grid[r][it.x] = it.kind;
+      }
+    }
+
+    const hearts = '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives));
+    const out = [
+      '\x1b[2J\x1b[0f',
+      ReplSkin.toolCard('Mewtwo Pokéball Collector', `Score: ${score} · Best: ${best} · Wave ${wave}`, `${hearts} · Combo x${Math.max(1, combo)}`),
+      `  ${paint(C.cyan, '┌' + '─'.repeat(W) + '┐')}`,
+    ];
+
+    for (let r = 0; r < H; r++) {
+      let rowStr = '';
+      for (let c = 0; c < W; c++) {
+        if (r === H - 1 && Math.abs(c - px) <= 1) {
+          if (c === px - 1) rowStr += paint(C.purple, '◢');
+          else if (c === px) rowStr += paint(C.bold + C.white, 'M');
+          else rowStr += paint(C.purple, '◣');
+        } else {
+          const cell = grid[r][c];
+          if (cell === 'ball') rowStr += paint(C.ruby, '◉');
+          else if (cell === 'master') rowStr += paint(C.gold, '★');
+          else if (cell === 'shadow') rowStr += paint(C.amber, '✖');
+          else rowStr += ' ';
+        }
+      }
+      out.push(`  ${paint(C.cyan, '│')}${rowStr}${paint(C.cyan, '│')}`);
+    }
+
+    out.push(`  ${paint(C.cyan, '└' + '─'.repeat(W) + '┘')}`);
+    out.push(`  ${paint(C.ruby, '◉')} Pokéball (+10)  ${paint(C.gold, '★')} Master Ball (+50)  ${paint(C.amber, '✖')} Shadow Orb (-1 ♥)`);
+    out.push(`  ${paint(C.gray, 'Controls: ← / → or A / D to guide Mewtwo · Q to quit · Web: khalidnaami.com/game')}`);
+    process.stdout.write(out.join('\n') + '\n');
+  };
+
+  readline.emitKeypressEvents(process.stdin);
+  const prevRaw = process.stdin.isRaw;
+  if (process.stdin.setRawMode) process.stdin.setRawMode(true);
+
+  await new Promise((resolve) => {
+    const finish = () => {
+      if (!running) return;
+      running = false;
+      clearInterval(loop);
+      process.stdin.off('keypress', onKey);
+      if (process.stdin.setRawMode) process.stdin.setRawMode(Boolean(prevRaw));
+      saveArcadeStats({
+        bestMewtwoScore: Math.max(best, score),
+        bestWave: Math.max(stats.bestWave, wave),
+        gamesPlayed: stats.gamesPlayed + 1,
+      });
+      process.stdout.write(`\n${ReplSkin.info(`Game Over! Score: ${paint(C.bold + C.gold, String(score))}  ·  Best: ${paint(C.green, String(Math.max(best, score)))}  ·  Wave ${wave}`)}\n\n`);
+      resolve();
+    };
+
+    const onKey = (_, key = {}) => {
+      if (key.name === 'q' || key.name === 'escape' || (key.ctrl && key.name === 'c')) {
+        finish();
+        return;
+      }
+      if (key.name === 'left' || key.name === 'a') px = Math.max(1, px - 3);
+      else if (key.name === 'right' || key.name === 'd') px = Math.min(W - 2, px + 3);
+    };
+    process.stdin.on('keypress', onKey);
+
+    const loop = setInterval(() => {
+      tickCount++;
+      wave = 1 + Math.floor(score / 120);
+      const spawnChance = Math.min(0.45, 0.18 + wave * 0.03);
+      if (Math.random() < spawnChance) {
+        const roll = Math.random();
+        const kind = roll < 0.14 ? 'master' : roll < 0.36 ? 'shadow' : 'ball';
+        items.push({ x: 1 + Math.floor(Math.random() * (W - 2)), y: 0, kind });
+      }
+
+      const next = [];
+      for (const it of items) {
+        it.y += 0.55 + Math.min(0.6, wave * 0.06);
+        if (Math.floor(it.y) >= H - 1) {
+          if (Math.abs(it.x - px) <= 2) {
+            if (it.kind === 'shadow') {
+              lives--;
+              combo = 0;
+            } else {
+              combo++;
+              const pts = (it.kind === 'master' ? 50 : 10) * Math.min(4, 1 + Math.floor(combo / 4));
+              score += pts;
+              if (score > best) best = score;
+            }
+          } else if (it.kind === 'ball') {
+            combo = 0;
+          }
+        } else {
+          next.push(it);
+        }
+      }
+      items = next;
+      render();
+      if (lives <= 0) finish();
+    }, 110);
+  });
+  return 0;
+}
+
+// ── Quant Finance Commands ──────────────────────────────────────────────────
+async function cmdGreeks(args, opts) {
+  const S = Number(args[0] ?? 100);
+  const K = Number(args[1] ?? 105);
+  const days = Number(args[2] ?? 30);
+  const iv = Number(args[3] ?? 25);
+  const r = Number(args[4] ?? 4.5);
+  if ([S, K, days, iv, r].some((n) => !Number.isFinite(n) || S <= 0 || K <= 0 || days <= 0 || iv <= 0)) {
+    process.stderr.write(ReplSkin.error('Usage: khalidnaami greeks <spot> <strike> <days> <iv%> [rate%]\nExample: khalidnaami greeks 100 105 30 25 4.5\n'));
+    return 2;
+  }
+  const data = computeBlackScholes(S, K, days, iv, r);
+  outputResult(opts, data, () => [
+    '',
+    ReplSkin.toolCard('Black-Scholes Options Greeks', `S=${S} · K=${K} · T=${days}d · IV=${iv}% · r=${r}%`, '100% offline'),
+    '',
+    ReplSkin.table(
+      ['METRIC', 'CALL', 'PUT'],
+      [
+        ['Theoretical Price', data.call.price.toFixed(4), data.put.price.toFixed(4)],
+        ['Delta (Δ)', data.call.delta.toFixed(4), data.put.delta.toFixed(4)],
+        ['Gamma (Γ)', data.call.gamma.toFixed(4), data.put.gamma.toFixed(4)],
+        ['Vega (ν / 1% IV)', data.call.vega.toFixed(4), data.put.vega.toFixed(4)],
+        ['Theta (Θ / day)', data.call.theta.toFixed(4), data.put.theta.toFixed(4)],
+        ['Rho (ρ / 1% r)', data.call.rho.toFixed(4), data.put.rho.toFixed(4)],
+        ['Vanna (∂Δ/∂σ)', data.call.vanna.toFixed(4), data.put.vanna.toFixed(4)],
+        ['Charm (∂Δ/∂t day)', data.call.charm.toFixed(4), data.put.charm.toFixed(4)],
+      ],
+      28
+    ),
+    `\n  ${paint(C.gray, `d1 = ${data.inputs.d1}  ·  d2 = ${data.inputs.d2}  ·  Project: github.com/khalid-naami/black-scholes-option`)}\n`,
+  ].join('\n'));
+  return 0;
+}
+
+async function cmdKelly(args, opts) {
+  const winProb = Number(args[0] ?? 55);
+  const ratio = Number(args[1] ?? 1.8);
+  const bankroll = Number(opts.flags.bankroll ?? args[2] ?? 10000);
+  if (!Number.isFinite(winProb) || !Number.isFinite(ratio) || winProb <= 0 || ratio <= 0) {
+    process.stderr.write(ReplSkin.error('Usage: khalidnaami kelly <winProb%> <winLossRatio> [--bankroll 10000]\n'));
+    return 2;
+  }
+  const data = computeKelly(winProb, ratio, bankroll);
+  outputResult(opts, data, () => [
+    '',
+    ReplSkin.toolCard('Kelly Criterion Sizing', `Win=${data.inputs.winProbability}% · Payoff=${ratio}:1 · $${bankroll.toLocaleString()}`, data.positiveEdge ? 'POSITIVE EDGE' : 'NO EDGE'),
+    '',
+    ReplSkin.table(
+      ['STRATEGY', 'FRACTION', 'ALLOCATION', 'RISK PROFILE'],
+      [
+        ['Full Kelly (1.0x)', `${data.fullKellyPct}%`, `$${data.allocations.full.toLocaleString()}`, 'Max log-growth · high volatility'],
+        ['Half Kelly (0.5x)', `${data.halfKellyPct}%`, `$${data.allocations.half.toLocaleString()}`, '75% growth · 50% variance (recommended)'],
+        ['Quarter Kelly (0.25x)', `${data.quarterKellyPct}%`, `$${data.allocations.quarter.toLocaleString()}`, 'Institutional drawdown protection'],
+      ],
+      40
+    ),
+    `\n  ${ReplSkin.kv('Expected Value / Unit', (data.expectedValuePerUnit >= 0 ? '+' : '') + data.expectedValuePerUnit)}`,
+    `  ${ReplSkin.kv('Log Growth / Trade', `${data.geometricGrowthPerBetPct}%`)}\n`,
+  ].join('\n'));
+  return 0;
+}
+
+async function cmdSharpe(args, opts) {
+  const raw = (args[0] || '2.1,-0.8,3.4,1.2,-1.5,2.8,1.9,0.5,-0.4,3.1,2.2,1.6').split(',').map(Number).filter(Number.isFinite);
+  if (raw.length < 2) {
+    process.stderr.write(ReplSkin.error('Usage: khalidnaami sharpe 2.1,-0.8,3.4,1.2,... [--rf 4.5] [--periods 12]\n'));
+    return 2;
+  }
+  const rf = Number(opts.flags.rf ?? 4.5);
+  const periods = Number(opts.flags.periods ?? 12);
+  const data = computeSharpe(raw, rf, periods);
+  outputResult(opts, data, () => {
+    const rating = data.sharpeRatio >= 2 ? paint(C.green, 'EXCELLENT (>= 2.0)') : data.sharpeRatio >= 1 ? paint(C.cyan, 'STRONG (>= 1.0)') : paint(C.gold, 'MODERATE (< 1.0)');
+    return [
+      '',
+      ReplSkin.toolCard('Portfolio Risk Metrics', `${data.periods} periods · Rf=${rf}%`, `Sharpe ${data.sharpeRatio}`),
+      '',
+      ReplSkin.kv('Sharpe Ratio', `${paint(C.bold + C.green, String(data.sharpeRatio))}  (${rating})`),
+      ReplSkin.kv('Sortino Ratio', paint(C.cyan, String(data.sortinoRatio))),
+      ReplSkin.kv('CAGR (Annualized)', `${data.cagrPct}%`),
+      ReplSkin.kv('Annualized Volatility', `${data.annualizedVolatilityPct}%`),
+      ReplSkin.kv('Max Drawdown', paint(C.ruby, `-${data.maxDrawdownPct}%`)),
+      ReplSkin.kv('Cumulative Return', `${data.totalReturnPct}%`),
+      '',
+    ].join('\n');
+  });
+  return 0;
+}
+
+// ── MCP Inspector & System Commands ─────────────────────────────────────────
 async function cmdMcp(args, opts) {
   const sub = (args[0] || 'discover').toLowerCase();
   if (sub === 'config') {
@@ -1414,689 +1674,21 @@ async function cmdMcp(args, opts) {
   return 0;
 }
 
-// ── Quant Finance Commands ──────────────────────────────────────────────────
-async function cmdGreeks(args, opts) {
-  const S = Number(args[0] ?? 100);
-  const K = Number(args[1] ?? 105);
-  const days = Number(args[2] ?? 30);
-  const iv = Number(args[3] ?? 25);
-  const r = Number(args[4] ?? 4.5);
-  if ([S, K, days, iv, r].some((n) => !Number.isFinite(n) || S <= 0 || K <= 0 || days <= 0 || iv <= 0)) {
-    process.stderr.write(ReplSkin.error('Usage: khalidnaami greeks <spot> <strike> <days> <iv%> [rate%]\nExample: khalidnaami greeks 100 105 30 25 4.5\n'));
-    return 2;
-  }
-  const data = computeBlackScholes(S, K, days, iv, r);
-  outputResult(opts, data, () => [
-    '',
-    ReplSkin.toolCard('Black-Scholes Options Greeks', `S=${S} · K=${K} · T=${days}d · IV=${iv}% · r=${r}%`, '100% offline'),
-    '',
-    ReplSkin.table(
-      ['METRIC', 'CALL', 'PUT'],
-      [
-        ['Theoretical Price', data.call.price.toFixed(4), data.put.price.toFixed(4)],
-        ['Delta (Δ)', data.call.delta.toFixed(4), data.put.delta.toFixed(4)],
-        ['Gamma (Γ)', data.call.gamma.toFixed(4), data.put.gamma.toFixed(4)],
-        ['Vega (ν / 1% IV)', data.call.vega.toFixed(4), data.put.vega.toFixed(4)],
-        ['Theta (Θ / day)', data.call.theta.toFixed(4), data.put.theta.toFixed(4)],
-        ['Rho (ρ / 1% r)', data.call.rho.toFixed(4), data.put.rho.toFixed(4)],
-        ['Vanna (∂Δ/∂σ)', data.call.vanna.toFixed(4), data.put.vanna.toFixed(4)],
-        ['Charm (∂Δ/∂t day)', data.call.charm.toFixed(4), data.put.charm.toFixed(4)],
-      ],
-      28
-    ),
-    `\n  ${paint(C.gray, `d1 = ${data.inputs.d1}  ·  d2 = ${data.inputs.d2}  ·  Zero-network pure math engine`)}\n`,
-  ].join('\n'));
-  return 0;
-}
-
-async function cmdKelly(args, opts) {
-  const winProb = Number(args[0] ?? 55);
-  const ratio = Number(args[1] ?? 1.8);
-  const bankroll = Number(opts.flags.bankroll ?? args[2] ?? 10000);
-  if (!Number.isFinite(winProb) || !Number.isFinite(ratio) || winProb <= 0 || ratio <= 0) {
-    process.stderr.write(ReplSkin.error('Usage: khalidnaami kelly <winProb%> <winLossRatio> [--bankroll 10000]\n'));
-    return 2;
-  }
-  const data = computeKelly(winProb, ratio, bankroll);
-  outputResult(opts, data, () => [
-    '',
-    ReplSkin.toolCard('Kelly Criterion Sizing', `Win=${data.inputs.winProbability}% · Payoff=${ratio}:1 · Bankroll=$${bankroll.toLocaleString()}`, data.positiveEdge ? 'POSITIVE EDGE' : 'NO EDGE'),
-    '',
-    ReplSkin.table(
-      ['STRATEGY', 'FRACTION', 'ALLOCATION', 'RISK PROFILE'],
-      [
-        ['Full Kelly (1.0x)', `${data.fullKellyPct}%`, `$${data.allocations.full.toLocaleString()}`, 'Max log-growth · high volatility'],
-        ['Half Kelly (0.5x)', `${data.halfKellyPct}%`, `$${data.allocations.half.toLocaleString()}`, '75% growth · 50% variance (recommended)'],
-        ['Quarter Kelly (0.25x)', `${data.quarterKellyPct}%`, `$${data.allocations.quarter.toLocaleString()}`, 'Institutional drawdown protection'],
-      ],
-      40
-    ),
-    `\n  ${ReplSkin.kv('Expected Value / Unit', (data.expectedValuePerUnit >= 0 ? '+' : '') + data.expectedValuePerUnit)}`,
-    `  ${ReplSkin.kv('Log Growth / Trade', `${data.geometricGrowthPerBetPct}%`)}\n`,
-  ].join('\n'));
-  return 0;
-}
-
-async function cmdSharpe(args, opts) {
-  const raw = (args[0] || '2.1,-0.8,3.4,1.2,-1.5,2.8,1.9,0.5,-0.4,3.1,2.2,1.6').split(',').map(Number).filter(Number.isFinite);
-  if (raw.length < 2) {
-    process.stderr.write(ReplSkin.error('Usage: khalidnaami sharpe 2.1,-0.8,3.4,1.2,... [--rf 4.5] [--periods 12]\n'));
-    return 2;
-  }
-  const rf = Number(opts.flags.rf ?? 4.5);
-  const periods = Number(opts.flags.periods ?? 12);
-  const data = computeSharpe(raw, rf, periods);
-  outputResult(opts, data, () => {
-    const rating = data.sharpeRatio >= 2 ? paint(C.green, 'EXCELLENT (>= 2.0)') : data.sharpeRatio >= 1 ? paint(C.cyan, 'STRONG (>= 1.0)') : paint(C.gold, 'MODERATE (< 1.0)');
-    return [
-      '',
-      ReplSkin.toolCard('Portfolio Risk Metrics', `${data.periods} periods · Rf=${rf}%`, `Sharpe ${data.sharpeRatio}`),
-      '',
-      ReplSkin.kv('Sharpe Ratio', `${paint(C.bold + C.green, String(data.sharpeRatio))}  (${rating})`),
-      ReplSkin.kv('Sortino Ratio', paint(C.cyan, String(data.sortinoRatio))),
-      ReplSkin.kv('CAGR (Annualized)', `${data.cagrPct}%`),
-      ReplSkin.kv('Annualized Volatility', `${data.annualizedVolatilityPct}%`),
-      ReplSkin.kv('Max Drawdown', paint(C.ruby, `-${data.maxDrawdownPct}%`)),
-      ReplSkin.kv('Cumulative Return', `${data.totalReturnPct}%`),
-      '',
-    ].join('\n');
-  });
-  return 0;
-}
-
-async function cmdCompound(args, opts) {
-  const principal = Number(args[0] ?? 10000);
-  const ratePct = Number(args[1] ?? 12);
-  const years = Math.min(50, Math.max(1, Math.trunc(Number(args[2] ?? 10))));
-  const monthly = Number(opts.flags.monthly ?? 0);
-  const r = ratePct / 100 / 12;
-
-  let bal = principal;
-  let contributed = principal;
-  const series = [];
-  for (let y = 1; y <= years; y++) {
-    for (let m = 0; m < 12; m++) {
-      bal = bal * (1 + r) + monthly;
-      contributed += monthly;
-    }
-    series.push({ year: y, balance: Math.round(bal), contributed: Math.round(contributed), gain: Math.round(bal - contributed) });
-  }
-  const finalVal = series[series.length - 1].balance;
-
-  outputResult(opts, { principal, ratePct, years, monthly, finalBalance: finalVal, totalContributed: Math.round(contributed), totalGain: Math.round(finalVal - contributed), series }, () => {
-    const lines = [
-      '',
-      ReplSkin.toolCard('Compound Growth Engine', `$${principal.toLocaleString()} @ ${ratePct}% for ${years}y${monthly ? ` + $${monthly}/mo` : ''}`, `Final: $${finalVal.toLocaleString()}`),
-      '',
-    ];
-    const step = years > 12 ? Math.ceil(years / 10) : 1;
-    for (const pt of series) {
-      if (pt.year % step !== 0 && pt.year !== years) continue;
-      const barLen = Math.max(1, Math.round((pt.balance / finalVal) * 34));
-      lines.push(
-        `  ${paint(C.cyan, `Y${String(pt.year).padStart(2, '0')}`)}  ${paint(C.green, '█'.repeat(barLen).padEnd(34))}  ${paint(C.bold + C.white, `$${pt.balance.toLocaleString()}`)} ${paint(C.gray, `(+ $${pt.gain.toLocaleString()})`)}`
-      );
-    }
-    lines.push('');
-    return lines.join('\n');
-  });
-  return 0;
-}
-
-// ── Local AI, Security & Engineering Auditors ───────────────────────────────
-async function cmdChat(args, opts) {
-  const prompt = args.join(' ').trim();
-  const base = process.env.OLLAMA_HOST || 'http://127.0.0.1:11434';
-  const spin = startSpinner(opts, `Connecting to local Ollama (${base})...`);
-  let models = [];
-  try {
-    const res = await fetch(`${base}/api/tags`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    models = (data.models || []).map((m) => m.name);
-  } catch {
-    spin.stop();
-    const msg = `Ollama not reachable at ${base}. Start Ollama locally (\`ollama serve\`) and retry.`;
-    outputResult(opts, { ok: false, error: msg }, () => `\n${ReplSkin.warn(msg)}\n`);
-    return 1;
-  }
-  spin.stop();
-  const model = opts.flags.model || models[0];
-  if (!model) {
-    process.stderr.write(ReplSkin.warn('Ollama is running but has 0 models. Run `ollama pull llama3.2` first.\n'));
-    return 1;
-  }
-  if (!prompt) {
-    outputResult(opts, { ok: true, endpoint: base, activeModel: model, availableModels: models }, () => [
-      '',
-      ReplSkin.toolCard('Local AI (Ollama)', `Connected to ${base}`, `${models.length} models`),
-      '',
-      ReplSkin.kv('Active Model', model),
-      ReplSkin.kv('Installed Models', models.join(', ')),
-      '',
-      ReplSkin.info(`Ask a question: ${paint(C.green, `khalidnaami chat "Explain Vanna and Charm in options"`)}`),
-      '',
-    ].join('\n'));
-    return 0;
-  }
-
-  const res = await fetch(`${base}/api/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, prompt, stream: false }),
-  });
-  const data = await res.json();
-  outputResult(opts, { model, prompt, response: data.response || '' }, () => [
-    '',
-    ReplSkin.toolCard('Local AI Response', model, '100% private · localhost'),
-    '',
-    renderMarkdownAnsi(data.response || ''),
-    '',
-  ].join('\n'));
-  return 0;
-}
-
-async function cmdBench(opts) {
-  const spin = startSpinner(opts, 'Running SHA-256, Prime Sieve & JSON compute benchmarks...');
-  // 1. SHA-256 throughput (32 MB)
-  const buf = crypto.randomBytes(1024 * 1024);
-  const tHash0 = performance.now();
-  for (let i = 0; i < 32; i++) crypto.createHash('sha256').update(buf).digest();
-  const hashMs = performance.now() - tHash0;
-  const shaMbPerSec = Math.round(32 / (hashMs / 1000));
-
-  // 2. Prime Sieve (250k)
-  const tSieve0 = performance.now();
-  const limit = 250_000;
-  const sieve = new Uint8Array(limit + 1);
-  let primes = 0;
-  for (let i = 2; i <= limit; i++) {
-    if (!sieve[i]) {
-      primes++;
-      for (let j = i * i; j <= limit; j += i) sieve[j] = 1;
-    }
-  }
-  const sieveMs = +(performance.now() - tSieve0).toFixed(2);
-
-  // 3. JSON parse/stringify ops
-  const sample = { items: Array.from({ length: 200 }, (_, i) => ({ id: i, v: Math.sin(i), tag: 'quant' })) };
-  const tJson0 = performance.now();
-  for (let i = 0; i < 150; i++) JSON.parse(JSON.stringify(sample));
-  const jsonMs = +(performance.now() - tJson0).toFixed(2);
-
-  spin.stop();
-  const ramGb = +(os.totalmem() / 1024 ** 3).toFixed(1);
-  const cores = os.cpus().length;
-  const tier = ramGb >= 30 && cores >= 8 ? 'S (Workstation AI)' : ramGb >= 15 && cores >= 6 ? 'A (Pro Local AI)' : ramGb >= 7.5 ? 'B (Edge / 7B Quant)' : 'C (Nano / 1B-3B)';
-  const llmRec = ramGb >= 30 ? '14B – 32B Q4_K_M' : ramGb >= 15 ? '7B – 14B Q4_K_M' : ramGb >= 7.5 ? '3B – 7B Q4_K_M' : '1B – 3B Q4_K_M';
-
-  const data = { shaMbPerSec, sieveMs, primes, jsonMs, ramGb, cores, tier, recommendedLocalLlm: llmRec };
-  outputResult(opts, data, () => [
-    '',
-    ReplSkin.toolCard('Local Compute Benchmark', `Readiness Tier: ${tier}`, `${cores} cores · ${ramGb}GB RAM`),
-    '',
-    ReplSkin.kv('SHA-256 Throughput', paint(C.green, `${shaMbPerSec.toLocaleString()} MB/s`)),
-    ReplSkin.kv('CPU Prime Sieve (250k)', paint(C.cyan, `${sieveMs} ms (${primes.toLocaleString()} primes)`)),
-    ReplSkin.kv('JSON Codec (150x)', paint(C.cyan, `${jsonMs} ms`)),
-    ReplSkin.kv('Recommended Local LLM', paint(C.gold, llmRec)),
-    '',
-  ].join('\n'));
-  return 0;
-}
-
-const SECRET_RULES = [
-  { name: 'AWS Access Key', re: /\bAKIA[0-9A-Z]{16}\b/g },
-  { name: 'GitHub Token', re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{36,}\b/g },
-  { name: 'OpenAI / Anthropic Key', re: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{24,}\b/g },
-  { name: 'Stripe Live Key', re: /\bsk_live_[0-9a-zA-Z]{24,}\b/g },
-  { name: 'Private Key PEM', re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g },
-  { name: 'Generic Bearer/JWT', re: /\beyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\b/g },
-];
-
-const IGNORE_DIRS = new Set(['.git', 'node_modules', 'dist', 'build', 'target', '.next', '.cache', '.synapse', 'coverage']);
-
-async function cmdScan(args, opts) {
-  const targetDir = path.resolve(args[0] || '.');
-  const spin = startSpinner(opts, `Scanning ${targetDir} for leaked secrets...`);
-  let filesScanned = 0;
-  const findings = [];
-
-  function walk(dir) {
-    let entries = [];
-    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
-    for (const ent of entries) {
-      if (IGNORE_DIRS.has(ent.name)) continue;
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) {
-        walk(full);
-      } else if (ent.isFile()) {
-        try {
-          const st = fs.statSync(full);
-          if (st.size > 512 * 1024) continue;
-          const content = fs.readFileSync(full, 'utf8');
-          if (content.includes('\0')) continue;
-          filesScanned++;
-          const lines = content.split(/\r?\n/);
-          lines.forEach((line, idx) => {
-            for (const rule of SECRET_RULES) {
-              rule.re.lastIndex = 0;
-              const m = rule.re.exec(line);
-              if (m) {
-                const raw = m[0];
-                const redacted = raw.length > 10 ? `${raw.slice(0, 6)}…${raw.slice(-4)}` : '***';
-                findings.push({ file: path.relative(targetDir, full), line: idx + 1, type: rule.name, match: redacted });
-              }
-            }
-          });
-        } catch {
-          // Skip unreadable
-        }
-      }
-    }
-  }
-  walk(targetDir);
-  spin.stop();
-
-  outputResult(opts, { targetDir, filesScanned, leaksFound: findings.length, clean: findings.length === 0, findings }, () => {
-    const status = findings.length === 0 ? 'CLEAN · 0 LEAKS' : `${findings.length} POTENTIAL LEAKS`;
-    const lines = [
-      '',
-      ReplSkin.toolCard('Secret Leak Scanner', `Scanned ${filesScanned} files`, status),
-      '',
-    ];
-    if (!findings.length) {
-      lines.push(ReplSkin.success('Zero leaked API keys, tokens, or private keys detected.'));
-    } else {
-      lines.push(ReplSkin.table(['TYPE', 'FILE', 'LINE', 'REDACTED'], findings.map((f) => [f.type, f.file, String(f.line), f.match]), 40));
-    }
-    lines.push('');
-    return lines.join('\n');
-  });
-  return findings.length === 0 ? 0 : 1;
-}
-
-async function cmdAudit(args, opts) {
-  const rawUrl = args[0] || SITE_ORIGIN;
-  const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
-  const spin = startSpinner(opts, `Auditing Security Headers & SEO/GEO on ${url}...`);
-  const t0 = performance.now();
-  const res = await fetch(url, { headers: { 'User-Agent': `khalidnaami-cli/${CLI_VERSION}` } });
-  const html = await res.text();
-  const latencyMs = Math.round(performance.now() - t0);
-  const origin = new URL(url).origin;
-
-  const [robotsRes, llmsRes] = await Promise.all([
-    fetch(`${origin}/robots.txt`).catch(() => null),
-    fetch(`${origin}/llms.txt`).catch(() => null),
-  ]);
-  spin.stop();
-
-  const h = res.headers;
-  const secChecks = [
-    ['Strict-Transport-Security', Boolean(h.get('strict-transport-security'))],
-    ['Content-Security-Policy', Boolean(h.get('content-security-policy')) || /http-equiv=["']Content-Security-Policy["']/i.test(html)],
-    ['X-Content-Type-Options', Boolean(h.get('x-content-type-options'))],
-    ['X-Frame-Options', Boolean(h.get('x-frame-options')) || /frame-ancestors/i.test(h.get('content-security-policy') || '')],
-    ['Referrer-Policy', Boolean(h.get('referrer-policy')) || /name=["']referrer["']/i.test(html)],
-    ['Permissions-Policy', Boolean(h.get('permissions-policy'))],
-  ];
-  const seoChecks = [
-    ['<title> tag', /<title[^>]*>[^<]+<\/title>/i.test(html)],
-    ['Meta description', /name=["']description["']/i.test(html)],
-    ['Canonical URL', /rel=["']canonical["']/i.test(html)],
-    ['JSON-LD Schema', /type=["']application\/ld\+json["']/i.test(html)],
-    ['robots.txt', Boolean(robotsRes?.ok)],
-    ['llms.txt (AI/GEO)', Boolean(llmsRes?.ok)],
-  ];
-
-  const secScore = Math.round((secChecks.filter((x) => x[1]).length / secChecks.length) * 100);
-  const seoScore = Math.round((seoChecks.filter((x) => x[1]).length / seoChecks.length) * 100);
-  const total = Math.round((secScore + seoScore) / 2);
-  const grade = total >= 95 ? 'A+' : total >= 85 ? 'A' : total >= 75 ? 'B' : total >= 60 ? 'C' : 'D';
-
-  const data = {
-    url,
-    httpStatus: res.status,
-    latencyMs,
-    grade,
-    overallScore: total,
-    securityScore: secScore,
-    seoGeoScore: seoScore,
-    security: Object.fromEntries(secChecks),
-    seoGeo: Object.fromEntries(seoChecks),
-  };
-
-  outputResult(opts, data, () => [
-    '',
-    ReplSkin.toolCard('Live Security & SEO/GEO Audit', url, `Grade ${grade} · ${total}/100 · ${latencyMs}ms`),
-    '',
-    ReplSkin.kv('Security Headers Score', paint(secScore >= 80 ? C.green : C.gold, `${secScore} / 100`)),
-    ReplSkin.kv('SEO & GEO/AI Score', paint(seoScore >= 80 ? C.green : C.gold, `${seoScore} / 100`)),
-    '',
-    ReplSkin.table(
-      ['CATEGORY', 'CHECK', 'STATUS'],
-      [
-        ...secChecks.map(([k, ok]) => ['Security', k, ok ? 'PASS' : 'MISSING']),
-        ...seoChecks.map(([k, ok]) => ['SEO / GEO', k, ok ? 'PASS' : 'MISSING']),
-      ],
-      34
-    ),
-    '',
-  ].join('\n'));
-  return 0;
-}
-
-async function cmdHash(args, opts) {
-  const filePath = args[0];
-  if (!filePath || !fs.existsSync(filePath)) {
-    process.stderr.write(ReplSkin.error('Usage: khalidnaami hash <file> [--algo sha256|sha512] [--verify <expectedHex>]\n'));
-    return 2;
-  }
-  const algo = String(opts.flags.algo || 'sha256').toLowerCase();
-  const hash = crypto.createHash(algo);
-  await new Promise((resolve, reject) => {
-    fs.createReadStream(filePath)
-      .on('data', (chunk) => hash.update(chunk))
-      .on('end', resolve)
-      .on('error', reject);
-  });
-  const digest = hash.digest('hex');
-  const expected = opts.flags.verify ? String(opts.flags.verify).toLowerCase().trim() : null;
-  const verified = expected ? digest === expected : null;
-
-  outputResult(opts, { file: path.resolve(filePath), algorithm: algo, digest, verified }, () => [
-    '',
-    ReplSkin.toolCard('Cryptographic Hash', path.basename(filePath), algo.toUpperCase()),
-    '',
-    ReplSkin.kv('File', path.resolve(filePath)),
-    ReplSkin.kv(algo.toUpperCase(), paint(C.cyan, digest)),
-    verified !== null ? (verified ? ReplSkin.success('Integrity VERIFIED — digest matches expected hash.') : ReplSkin.error('Integrity MISMATCH — digest does NOT match!')) : '',
-    '',
-  ].join('\n'));
-  return verified === false ? 1 : 0;
-}
-
-async function cmdTree(args, opts) {
-  const root = path.resolve(args[0] || '.');
-  const maxDepth = Number(opts.flags.depth || 3);
-  const langCounts = {};
-  let totalFiles = 0;
-  let totalLoc = 0;
-  const treeLines = [];
-
-  function walk(dir, prefix, depth) {
-    if (depth > maxDepth) return;
-    let entries = [];
-    try { entries = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => !IGNORE_DIRS.has(e.name)); } catch { return; }
-    entries.sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name));
-    entries.slice(0, 40).forEach((ent, idx) => {
-      const isLast = idx === Math.min(entries.length, 40) - 1;
-      const conn = isLast ? '└── ' : '├── ';
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) {
-        treeLines.push(`  ${paint(C.gray, prefix + conn)}${paint(C.bold + C.cyan, ent.name + '/')}`);
-        walk(full, prefix + (isLast ? '    ' : '│   '), depth + 1);
-      } else {
-        totalFiles++;
-        const ext = path.extname(ent.name).toLowerCase() || '(no ext)';
-        langCounts[ext] = (langCounts[ext] || 0) + 1;
-        try {
-          const st = fs.statSync(full);
-          if (st.size < 256 * 1024) {
-            const text = fs.readFileSync(full, 'utf8');
-            if (!text.includes('\0')) totalLoc += text.split('\n').length;
-          }
-        } catch {
-          // Ignore
-        }
-        treeLines.push(`  ${paint(C.gray, prefix + conn)}${paint(C.white, ent.name)}`);
-      }
-    });
-  }
-  walk(root, '', 1);
-  const topLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-
-  outputResult(opts, { root, totalFiles, totalLoc, languages: Object.fromEntries(topLangs) }, () => [
-    '',
-    ReplSkin.toolCard('Codebase Topology', path.basename(root), `${totalFiles} files · ${totalLoc.toLocaleString()} LOC`),
-    '',
-    ...treeLines.slice(0, 60),
-    treeLines.length > 60 ? paint(C.gray, `  … (${treeLines.length - 60} more entries truncated)`) : '',
-    '',
-    `  ${paint(C.bold + C.gold, 'Top Extensions:')} ${topLangs.map(([k, v]) => `${paint(C.cyan, k)}:${paint(C.white, String(v))}`).join('  ')}`,
-    '',
-  ].join('\n'));
-  return 0;
-}
-
-// ── Terminal Games (Chess, EN/FR/AR Quiz, Real-Time 2048) ───────────────────
-async function cmdChess(args, opts) {
-  let board = boardFromStrings(INIT_BOARD);
-  const singleMove = opts.flags.move || (args[0] && /^[a-h][1-8][a-h][1-8]$/.test(args[0]) ? args[0] : null);
-
-  if (singleMove || opts.format !== 'text' || !process.stdin.isTTY) {
-    const mvStr = String(singleMove || 'e2e4').toLowerCase();
-    const from = sqToCoord(mvStr.slice(0, 2));
-    const to = sqToCoord(mvStr.slice(2, 4));
-    const legal = generateLegalMoves(board, 'w');
-    const chosen = from && to ? legal.find((m) => m.fr === from[0] && m.fc === from[1] && m.tr === to[0] && m.tc === to[1]) : null;
-    if (!chosen) {
-      process.stderr.write(ReplSkin.error(`Illegal move: ${mvStr}. Example: e2e4\n`));
-      return 2;
-    }
-    board = applyMove(board, chosen);
-    const ai = pickAiMove(board, 2);
-    const aiStr = ai ? `${coordToSq(ai.fr, ai.fc)}${coordToSq(ai.tr, ai.tc)}` : null;
-    if (ai) board = applyMove(board, ai);
-    outputResult(opts, { yourMove: mvStr, aiMove: aiStr, fen: boardToFen(board, 'w') }, () => [
-      '',
-      ReplSkin.toolCard('Neural Chess', `You: ${mvStr} · AI: ${aiStr || 'none'}`, 'Alpha-Beta depth 2'),
-      '',
-      renderChessBoard(board, ai || chosen),
-      '',
-    ].join('\n'));
-    return 0;
-  }
-
-  process.stdout.write(`\n${ReplSkin.toolCard('Neural Chess', 'Interactive TrueColor Alpha-Beta Chess', 'Type e2e4 or quit')}\n\n${renderChessBoard(board)}\n\n`);
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  let last = null;
-  await new Promise((resolve) => {
-    const ask = () => rl.question(`  ${paint(C.green, 'Your move (e.g. e2e4, or quit):')} `, (ans) => {
-      const s = ans.trim().toLowerCase();
-      if (!s || s === 'quit' || s === 'exit' || s === 'q') { rl.close(); resolve(); return; }
-      const from = sqToCoord(s.slice(0, 2));
-      const to = sqToCoord(s.slice(2, 4));
-      const legal = generateLegalMoves(board, 'w');
-      const mv = from && to ? legal.find((m) => m.fr === from[0] && m.fc === from[1] && m.tr === to[0] && m.tc === to[1]) : null;
-      if (!mv) {
-        process.stdout.write(ReplSkin.warn('Illegal move. Try standard UCI like e2e4, g1f3.\n'));
-        ask();
-        return;
-      }
-      board = applyMove(board, mv);
-      const ai = pickAiMove(board, 2);
-      if (!ai) {
-        process.stdout.write(`\n${renderChessBoard(board, mv)}\n\n${ReplSkin.success('Checkmate / Stalemate — You win!')}\n`);
-        saveArcadeStats({ chessWins: loadArcadeStats().chessWins + 1 });
-        rl.close();
-        resolve();
-        return;
-      }
-      board = applyMove(board, ai);
-      last = ai;
-      const aiNotation = `${coordToSq(ai.fr, ai.fc)}${coordToSq(ai.tr, ai.tc)}`;
-      process.stdout.write(`\n  ${paint(C.gold, `AI plays ${aiNotation}`)}\n\n${renderChessBoard(board, last)}\n\n`);
-      ask();
-    });
-    ask();
-  });
-  return 0;
-}
-
-const QUIZ_BANK = {
-  en: [
-    { q: 'Which second-order Greek measures sensitivity of Delta to changes in Implied Volatility?', opts: ['Gamma', 'Vanna', 'Charm', 'Theta'], a: 1 },
-    { q: 'In Black-Scholes, what does Charm (∂Δ/∂t) measure?', opts: ['Rate of Delta decay over time', 'Interest rate sensitivity', 'Convexity of Vega', 'Skew slope'], a: 0 },
-    { q: 'Why does Code-Mode MCP expose 2 meta-tools instead of 30+ individual tools?', opts: ['Faster DNS', 'Drastically lower LLM context token footprint', 'Bigger JSON payloads', 'Requires WebSockets'], a: 1 },
-    { q: 'What is Half-Kelly compared to Full-Kelly in portfolio sizing?', opts: ['50% growth, 50% variance', '75% of growth rate with 50% of variance', 'Higher drawdown risk', 'Zero edge required'], a: 1 },
-    { q: 'Why is Polars significantly faster than single-threaded Pandas on large datasets?', opts: ['Uses Python GIL', 'Rust Apache Arrow columnar engine + SIMD + lazy query optimization', 'Runs in CSS', 'No memory allocation'], a: 1 },
-  ],
-  fr: [
-    { q: 'Quel grec du second ordre mesure la sensibilité du Delta à la volatilité implicite ?', opts: ['Gamma', 'Vanna', 'Charm', 'Rhô'], a: 1 },
-    { q: 'Pourquoi le mode Code-Mode MCP n’expose-t-il que 2 outils en lecture seule ?', opts: ['Réduire fortement le coût en tokens du contexte LLM', 'Bloquer HTTPS', 'Supprimer JSON-RPC', 'Augmenter la latence'], a: 0 },
-    { q: 'Quel moteur rend Polars ultra-rapide en finance quantitative ?', opts: ['PHP', 'Rust + Apache Arrow + exécution paresseuse multi-thread', 'jQuery', 'SQLite seul'], a: 1 },
-  ],
-  ar: [
-    { q: 'أي معامل يوناني (Greek) من الدرجة الثانية يقيس حساسية Delta لتغير التقلب الضمني (IV)؟', opts: ['Gamma', 'Vanna', 'Theta', 'Rho'], a: 1 },
-    { q: 'لماذا يعتمد خادم Code-Mode MCP على أداتين فقط بدلاً من 30 أداة؟', opts: ['لتقليل استهلاك التوكنز في سياق الذكاء الاصطناعي بشكل كبير', 'لزيادة حجم الملفات', 'لإلغاء JSON', 'لإبطاء الاستجابة'], a: 0 },
-    { q: 'ما هي ميزة Half-Kelly مقارنة بـ Full-Kelly في إدارة المخاطر؟', opts: ['يحقق 75% من معدل النمو بنصف التقلب والمخاطرة', 'يضاعف الخسارة', 'يحتاج لإنترنت دائم', 'لا يعتمد على الاحتمالات'], a: 0 },
-  ],
-};
-
-async function cmdQuiz(args, opts) {
-  const lang = String(opts.flags.lang || args[0] || 'en').toLowerCase();
-  const bank = QUIZ_BANK[lang] || QUIZ_BANK.en;
-  if (opts.format !== 'text' || !process.stdin.isTTY) {
-    outputResult(opts, { lang, count: bank.length, questions: bank.map(({ q, opts: choices }) => ({ q, choices })) }, () => '');
-    return 0;
-  }
-  const stats = loadArcadeStats();
-  process.stdout.write(`\n${ReplSkin.toolCard('Quant & AI Quiz Arena', `Language: ${lang.toUpperCase()} · ${bank.length} questions`, `Best: ${stats.bestQuiz}`)}\n\n`);
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  let score = 0;
-  for (let i = 0; i < bank.length; i++) {
-    const item = bank[i];
-    process.stdout.write(`  ${paint(C.bold + C.cyan, `Q${i + 1}.`)} ${paint(C.white, item.q)}\n`);
-    item.opts.forEach((o, idx) => process.stdout.write(`      ${paint(C.gold, `${idx + 1})`)} ${paint(C.slate, o)}\n`));
-    const ans = await new Promise((res) => rl.question(`  ${paint(C.green, 'Answer (1-4):')} `, res));
-    if (Number(ans.trim()) - 1 === item.a) {
-      score++;
-      process.stdout.write(`${ReplSkin.success('Correct!')}\n\n`);
-    } else {
-      process.stdout.write(`${ReplSkin.error(`Wrong — correct answer: ${item.opts[item.a]}`)}\n\n`);
-    }
-  }
-  rl.close();
-  if (score > stats.bestQuiz) saveArcadeStats({ bestQuiz: score });
-  process.stdout.write(`${ReplSkin.info(`Final Score: ${paint(C.bold + C.gold, `${score} / ${bank.length}`)}`)}\n\n`);
-  return 0;
-}
-
-async function cmd2048(opts) {
-  if (opts.format !== 'text' || !process.stdin.isTTY) {
-    outputResult(opts, { game: '2048', bestScore: loadArcadeStats().best2048, hint: 'Run interactively in a TTY terminal.' }, () => ReplSkin.info('Run `khalidnaami 2048` in an interactive terminal to play!'));
-    return 0;
-  }
-  const grid = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
-  let score = 0;
-  let best = loadArcadeStats().best2048;
-
-  const spawnTile = () => {
-    const empty = [];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (grid[r][c] === 0) empty.push([r, c]);
-    if (!empty.length) return;
-    const [r, c] = empty[Math.floor(Math.random() * empty.length)];
-    grid[r][c] = Math.random() < 0.9 ? 2 : 4;
-  };
-  const slideRow = (row) => {
-    const vals = row.filter(Boolean);
-    const out = [];
-    for (let i = 0; i < vals.length; i++) {
-      if (vals[i] === vals[i + 1]) {
-        const merged = vals[i] * 2;
-        score += merged;
-        out.push(merged);
-        i++;
-      } else out.push(vals[i]);
-    }
-    while (out.length < 4) out.push(0);
-    return out;
-  };
-  const move = (dir) => {
-    const prev = JSON.stringify(grid);
-    if (dir === 'left') {
-      for (let r = 0; r < 4; r++) grid[r] = slideRow(grid[r]);
-    } else if (dir === 'right') {
-      for (let r = 0; r < 4; r++) grid[r] = slideRow(grid[r].slice().reverse()).reverse();
-    } else if (dir === 'up') {
-      for (let c = 0; c < 4; c++) {
-        const col = slideRow([grid[0][c], grid[1][c], grid[2][c], grid[3][c]]);
-        for (let r = 0; r < 4; r++) grid[r][c] = col[r];
-      }
-    } else if (dir === 'down') {
-      for (let c = 0; c < 4; c++) {
-        const col = slideRow([grid[3][c], grid[2][c], grid[1][c], grid[0][c]]).reverse();
-        for (let r = 0; r < 4; r++) grid[r][c] = col[r];
-      }
-    }
-    if (JSON.stringify(grid) !== prev) spawnTile();
-    if (score > best) { best = score; saveArcadeStats({ best2048: best }); }
-  };
-
-  const tileColor = (v) => {
-    const map = {
-      0: [30, 41, 59], 2: [51, 65, 85], 4: [30, 90, 120], 8: [16, 130, 110],
-      16: [22, 163, 74], 32: [202, 138, 4], 64: [234, 88, 12], 128: [220, 38, 38],
-      256: [190, 24, 93], 512: [147, 51, 234], 1024: [37, 99, 235], 2048: [255, 214, 36],
-    };
-    const rgb = map[v] || [255, 56, 92];
-    const txt = v === 0 ? '  ·   ' : String(v).padStart(4).padEnd(6);
-    const fgCol = v === 2048 ? fg(15, 23, 42) : fg(248, 250, 252);
-    return `${bg(...rgb)}${fgCol}${C.bold}${txt}${C.reset}`;
-  };
-
-  const render = () => {
-    process.stdout.write('\x1b[2J\x1b[0f');
-    const lines = [
-      '',
-      ReplSkin.toolCard('Terminal 2048', `Score: ${score}  ·  Best: ${best}`, 'Arrows / WASD · Q to quit'),
-      '',
-    ];
-    for (let r = 0; r < 4; r++) {
-      lines.push('    ' + grid[r].map(tileColor).join(' '));
-      lines.push('');
-    }
-    process.stdout.write(lines.join('\n'));
-  };
-
-  spawnTile();
-  spawnTile();
-  render();
-
-  readline.emitKeypressEvents(process.stdin);
-  const prevRaw = process.stdin.isRaw;
-  if (process.stdin.setRawMode) process.stdin.setRawMode(true);
-
-  await new Promise((resolve) => {
-    const onKey = (_, key = {}) => {
-      if (key.name === 'q' || key.name === 'escape' || (key.ctrl && key.name === 'c')) {
-        process.stdin.off('keypress', onKey);
-        if (process.stdin.setRawMode) process.stdin.setRawMode(Boolean(prevRaw));
-        process.stdout.write(`\n${ReplSkin.info(`2048 session ended — Final Score: ${score} (Best: ${best})`)}\n\n`);
-        resolve();
-        return;
-      }
-      if (key.name === 'up' || key.name === 'w') move('up');
-      else if (key.name === 'down' || key.name === 's') move('down');
-      else if (key.name === 'left' || key.name === 'a') move('left');
-      else if (key.name === 'right' || key.name === 'd') move('right');
-      render();
-    };
-    process.stdin.on('keypress', onKey);
-  });
-  return 0;
-}
-
-// ── System, Brand & Maintenance Commands ────────────────────────────────────
 async function cmdOpen(args, opts) {
   const routes = {
     home: `${SITE_ORIGIN}/`,
+    about: `${SITE_ORIGIN}/about/`,
+    contact: `${SITE_ORIGIN}/contact/`,
     blog: `${SITE_ORIGIN}/blog/`,
-    books: `${SITE_ORIGIN}/books/`,
-    resume: `${SITE_ORIGIN}/resume/`,
-    media: `${SITE_ORIGIN}/media/`,
-    games: `${SITE_ORIGIN}/games/`,
+    books: `${SITE_ORIGIN}/books/already-read/`,
+    resume: `${SITE_ORIGIN}/resume/experience/`,
+    media: `${SITE_ORIGIN}/media/interviews/`,
+    intelligence: `${SITE_ORIGIN}/intelligence/`,
+    graph: `${SITE_ORIGIN}/intelligence/`,
+    chat: `${SITE_ORIGIN}/chat/`,
+    zoro: `${SITE_ORIGIN}/chat/`,
+    game: `${SITE_ORIGIN}/game/`,
+    mewtwo: `${SITE_ORIGIN}/game/`,
     mcp: `${SITE_ORIGIN}/mcp/`,
     cli: `${SITE_ORIGIN}/cli/`,
     github: 'https://github.com/khalid-naami',
@@ -2113,9 +1705,9 @@ async function cmdOpen(args, opts) {
 }
 
 const ALL_TOP_COMMANDS = [
-  'doctor', 'profile', 'search', 'blog', 'books', 'resume', 'experience', 'education',
-  'projects', 'timeline', 'mcp', 'greeks', 'kelly', 'sharpe', 'compound', 'chat', 'bench',
-  'scan', 'audit', 'hash', 'tree', 'chess', 'quiz', '2048', 'open', 'completion',
+  'doctor', 'profile', 'about', 'contact', 'search', 'zoro', 'blog', 'books',
+  'resume', 'experience', 'education', 'articles', 'projects', 'timeline',
+  'graph', 'game', 'greeks', 'kelly', 'sharpe', 'mcp', 'open', 'completion',
   'crest', 'theme', 'skill-md', 'cache', 'update', 'help',
 ];
 
@@ -2225,34 +1817,29 @@ export async function dispatch(argv) {
   try {
     switch (cmd) {
       case 'doctor': case 'status': return await cmdDoctor(opts);
-      case 'profile': case 'bio': case 'whoami': return await cmdProfile(opts);
+      case 'profile': case 'about': case 'bio': case 'whoami': return await cmdProfile(opts);
+      case 'contact': return await cmdContact(opts);
       case 'search': return await cmdSearch(rest, opts);
-      case 'blog': case 'articles': return await cmdBlog(rest, opts);
+      case 'zoro': case 'ask': case 'chat': return await cmdZoro(rest, opts);
+      case 'blog': return await cmdBlog(rest, opts);
       case 'books': case 'library': return await cmdBooks(rest, opts);
       case 'resume': case 'cv': return await cmdResume('all', opts);
       case 'experience': return await cmdResume('experience', opts);
       case 'education': return await cmdResume('education', opts);
+      case 'articles': return await cmdResume('articles', opts);
       case 'projects': return await cmdProjectsOrTimeline('projects', opts);
       case 'timeline': return await cmdProjectsOrTimeline('timeline', opts);
-      case 'mcp': return await cmdMcp(rest, opts);
+      case 'graph': case 'intelligence': return await cmdGraph(rest, opts);
+      case 'game': case 'mewtwo': case 'play': case 'arcade': return await cmdGame(opts);
       case 'greeks': case 'bs': return await cmdGreeks(rest, opts);
       case 'kelly': return await cmdKelly(rest, opts);
       case 'sharpe': case 'sortino': return await cmdSharpe(rest, opts);
-      case 'compound': return await cmdCompound(rest, opts);
-      case 'chat': return await cmdChat(rest, opts);
-      case 'bench': return await cmdBench(opts);
-      case 'scan': return await cmdScan(rest, opts);
-      case 'audit': return await cmdAudit(rest, opts);
-      case 'hash': return await cmdHash(rest, opts);
-      case 'tree': return await cmdTree(rest, opts);
-      case 'chess': return await cmdChess(rest, opts);
-      case 'quiz': return await cmdQuiz(rest, opts);
-      case '2048': case 'arcade': case 'game': return await cmd2048(opts);
+      case 'mcp': return await cmdMcp(rest, opts);
       case 'open': return await cmdOpen(rest, opts);
       case 'completion': return await cmdCompletion(rest, opts);
       case 'crest': case 'logo': {
         outputResult(opts, { emblem: 'Khalid Naami KN Quant Lattice', theme: ACTIVE_THEME, version: CLI_VERSION }, () =>
-          `\n${renderQuantCrest()}\n\n${renderHeroHeader(ACTIVE_THEME)}\n\n  ${paint(C.gold, '◈')} ${paint(C.slate, 'Khalid Naami — Founder of KRONVEX · Quantitative Finance · Systems & AI')}\n`
+          `\n${renderQuantCrest()}\n\n${renderHeroHeader(ACTIVE_THEME)}\n\n  ${paint(C.gold, '◈')} ${paint(C.slate, 'Khalid Naami — Founder of KRONVEX · khalidnaami.com')}\n`
         );
         return 0;
       }
@@ -2265,7 +1852,7 @@ export async function dispatch(argv) {
         return 0;
       }
       default:
-        process.stderr.write(ReplSkin.error(`Unknown command: "${rawCmd}". Run \`khalidnaami --help\` for all ${CLI_CAPABILITIES} capabilities.\n`));
+        process.stderr.write(ReplSkin.error(`Unknown command: "${rawCmd}". Run \`khalidnaami --help\` for all ${CLI_CAPABILITIES} khalidnaami.com tools.\n`));
         return 2;
     }
   } catch (err) {
@@ -2331,7 +1918,7 @@ async function runRepl() {
       const tokens = splitReplLine(line);
       if (jsonMode && !tokens.includes('--json')) tokens.push('--json');
       const baseCmd = (tokens[0] || '').replace(/^\//, '').toLowerCase();
-      const needsExclusiveStdin = ['chess', 'quiz', '2048', 'arcade', 'game'].includes(baseCmd) && !tokens.includes('--json');
+      const needsExclusiveStdin = ['game', 'mewtwo', 'play', 'arcade'].includes(baseCmd) && !tokens.includes('--json');
       if (needsExclusiveStdin) rl.pause();
       await dispatch(tokens);
       if (needsExclusiveStdin) rl.resume();
