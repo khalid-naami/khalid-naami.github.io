@@ -5,6 +5,7 @@ export const zhCN: TranslationSchema = {
     books: '书籍',
     media: '媒体',
     resume: '简历',
+    game: '游戏',
     blog: '博客',
     intelligence: '知识图谱',
     chat: '对话',

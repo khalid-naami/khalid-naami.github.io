@@ -9,6 +9,7 @@ import {
   BookOpen,
   PlayCircle,
   FileText,
+  Gamepad2,
   PenLine,
   Network,
   MessageSquare,
@@ -32,6 +33,7 @@ const LEFT_NAV = [
   { key: 'books' as const, to: '/books/to-read', match: '/books', Icon: BookOpen },
   { key: 'media' as const, to: '/media/interviews', match: '/media', Icon: PlayCircle },
   { key: 'resume' as const, to: '/resume/experience', match: '/resume', Icon: FileText },
+  { key: 'game' as const, to: '/game', match: '/game', Icon: Gamepad2 },
 ];
 
 const CENTER_NAV = { key: 'blog' as const, to: '/blog', match: '/blog', Icon: PenLine };
@@ -100,7 +102,7 @@ export default function Layout({ title, description, noFooter = false, children 
       <header className="sticky top-0 z-50 h-[60px] border-b border-[var(--border-primary)] bg-white dark:bg-black text-black dark:text-white">
         <div className="navbar__inner relative w-full h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           {/* Brand + Left Nav */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 xl:gap-6">
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -124,7 +126,7 @@ export default function Layout({ title, description, noFooter = false, children 
               <span className="navbar__title text-black dark:text-white">Khalid Naami</span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5" aria-label="Main navigation">
               {LEFT_NAV.map(({ key, to, match, Icon }) => (
                 <Link
                   key={to}

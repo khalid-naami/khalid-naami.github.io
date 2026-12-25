@@ -5,6 +5,7 @@ export const es: TranslationSchema = {
     books: 'Libros',
     media: 'Medios',
     resume: 'Currículum',
+    game: 'Juego',
     blog: 'Blog',
     intelligence: 'Inteligencia',
     chat: 'Chat',

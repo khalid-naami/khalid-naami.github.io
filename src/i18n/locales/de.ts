@@ -5,6 +5,7 @@ export const de: TranslationSchema = {
     books: 'Bücher',
     media: 'Medien',
     resume: 'Lebenslauf',
+    game: 'Spiel',
     blog: 'Blog',
     intelligence: 'Intelligenz',
     chat: 'Chat',

@@ -21,6 +21,7 @@ export interface TranslationSchema {
     books: string;
     media: string;
     resume: string;
+    game: string;
     blog: string;
     intelligence: string;
     chat: string;

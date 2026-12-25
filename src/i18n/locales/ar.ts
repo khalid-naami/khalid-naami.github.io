@@ -5,6 +5,7 @@ export const ar: TranslationSchema = {
     books: 'الكتب',
     media: 'الإعلام',
     resume: 'السيرة الذاتية',
+    game: 'اللعبة',
     blog: 'المدونة',
     intelligence: 'الذكاء المعرفي',
     chat: 'المحادثة',
