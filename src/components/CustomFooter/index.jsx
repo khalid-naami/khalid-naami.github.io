@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import TickerTape from '../TickerTape';
 import PolymarketTape from '../PolymarketTape';
+import { useI18n } from '../../i18n/I18nContext';
 
 // Suppress TradingView cross-origin errors during development across the whole site
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
@@ -26,76 +27,76 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
 const FOOTER_COLUMNS = [
   [
     {
-      heading: 'WRITING',
+      headingKey: 'writing',
       links: [
-        { label: 'Blog Articles', to: '/blog' },
-        { label: 'Blog Tags', to: '/blog/tags' },
-        { label: 'Authors', to: '/blog/authors' },
-        { label: 'Newsletter', href: 'https://x.com/khalidnaami0', external: true },
+        { labelKey: 'blogArticles', to: '/blog' },
+        { labelKey: 'blogTags', to: '/blog/tags' },
+        { labelKey: 'authors', to: '/blog/authors' },
+        { labelKey: 'newsletter', href: 'https://x.com/khalidnaami0', external: true },
       ],
     },
     {
-      heading: 'READING',
+      headingKey: 'reading',
       links: [
-        { label: 'Books to Read', to: '/books/to-read' },
-        { label: 'Books Already Read', to: '/books/already-read' },
-      ],
-    },
-  ],
-  [
-    {
-      heading: 'INTERACTIVE LAB',
-      links: [
-        { label: 'Intelligence Graph', to: '/intelligence' },
-        { label: 'Zoro AI Chat', to: '/chat' },
-        { label: 'Interactive Game', to: '/game' },
-      ],
-    },
-    {
-      heading: 'FEEDS & AGENTS',
-      links: [
-        { label: 'RSS Feed (/blog/rss.xml)', href: '/blog/rss.xml', external: true },
-        { label: 'Agent Discovery (llms.txt)', href: '/llms.txt', external: true },
-        { label: 'Agent Guide (AGENTS.md)', href: '/AGENTS.md', external: true },
+        { labelKey: 'booksToRead', to: '/books/to-read' },
+        { labelKey: 'booksAlreadyRead', to: '/books/already-read' },
       ],
     },
   ],
   [
     {
-      heading: 'RESUME',
+      headingKey: 'interactiveLab',
       links: [
-        { label: 'Experience', to: '/resume/experience' },
-        { label: 'Education', to: '/resume/education' },
-        { label: 'Published Articles', to: '/resume/articles' },
+        { labelKey: 'intelligenceGraph', to: '/intelligence' },
+        { labelKey: 'zoroAiChat', to: '/chat' },
+        { labelKey: 'interactiveGame', to: '/game' },
       ],
     },
     {
-      heading: 'MEDIA',
+      headingKey: 'feedsAgents',
       links: [
-        { label: 'Interviews', to: '/media/interviews' },
-        { label: 'News Mentions', to: '/media/news-mentions' },
-        { label: 'Podcasts', to: '/media/podcasts' },
-        { label: 'Webinars', to: '/media/webinars' },
+        { labelKey: 'rssFeed', href: '/blog/rss.xml', external: true },
+        { labelKey: 'agentDiscovery', href: '/llms.txt', external: true },
+        { labelKey: 'agentGuide', href: '/AGENTS.md', external: true },
       ],
     },
   ],
   [
     {
-      heading: 'KHALID NAAMI',
+      headingKey: 'resume',
       links: [
-        { label: 'About Me', to: '/about' },
-        { label: 'Contact', to: '/contact' },
-        { label: 'Book a Call', href: 'https://cal.com/khnaami', external: true },
-        { label: 'KRONVEX', href: 'https://kronvex.org', external: true },
-        { label: 'GitHub Profile', href: 'https://github.com/khalid-naami', external: true },
+        { labelKey: 'experience', to: '/resume/experience' },
+        { labelKey: 'education', to: '/resume/education' },
+        { labelKey: 'publishedArticles', to: '/resume/articles' },
       ],
     },
     {
-      heading: 'LEGAL & TRUST',
+      headingKey: 'media',
       links: [
-        { label: 'Privacy Policy', to: '/privacy' },
-        { label: 'Terms of Service', to: '/terms' },
-        { label: 'Disclaimer', to: '/disclaimer' },
+        { labelKey: 'interviews', to: '/media/interviews' },
+        { labelKey: 'newsMentions', to: '/media/news-mentions' },
+        { labelKey: 'podcasts', to: '/media/podcasts' },
+        { labelKey: 'webinars', to: '/media/webinars' },
+      ],
+    },
+  ],
+  [
+    {
+      headingKey: 'khalidNaami',
+      links: [
+        { labelKey: 'aboutMe', to: '/about' },
+        { labelKey: 'contact', to: '/contact' },
+        { labelKey: 'bookCall', href: 'https://cal.com/khnaami', external: true },
+        { labelKey: 'kronvex', href: 'https://kronvex.org', external: true },
+        { labelKey: 'githubProfile', href: 'https://github.com/khalid-naami', external: true },
+      ],
+    },
+    {
+      headingKey: 'legalTrust',
+      links: [
+        { labelKey: 'privacyPolicy', to: '/privacy' },
+        { labelKey: 'termsOfService', to: '/terms' },
+        { labelKey: 'disclaimer', to: '/disclaimer' },
       ],
     },
   ],
@@ -106,6 +107,7 @@ const linkClass =
 
 export default function CustomFooter() {
   const location = useLocation();
+  const { t } = useI18n();
   const pagesToHideTapes = ['/intelligence', '/blog', '/chat'];
 
   const shouldShowTapes = !pagesToHideTapes.some((page) =>
@@ -115,7 +117,7 @@ export default function CustomFooter() {
   return (
     <div className="mt-4">
       {shouldShowTapes && (
-        <aside aria-label="Live market tickers" style={{ minHeight: '116px' }}>
+        <aside aria-label="Live market tickers" dir="ltr" style={{ minHeight: '116px' }}>
           <PolymarketTape />
           <TickerTape />
         </aside>
@@ -125,24 +127,24 @@ export default function CustomFooter() {
           {/* Structured 4-Column Directory */}
           <nav
             aria-label="Footer directory"
-            className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 text-left"
+            className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 text-start"
           >
             {FOOTER_COLUMNS.map((column, colIdx) => (
               <div key={colIdx} className="space-y-8">
                 {column.map((group) => (
-                  <div key={group.heading}>
+                  <div key={group.headingKey}>
                     <h2
                       className="text-xs font-bold uppercase tracking-[0.14em] text-black dark:text-white mb-4"
                       style={{ fontSize: '0.75rem', fontWeight: 700, marginBottom: '1rem' }}
                     >
-                      {group.heading}
+                      {t.footer.groups[group.headingKey]}
                     </h2>
-                    <ul className="list-none p-0 m-0 space-y-2.5" style={{ listStyle: 'none', paddingLeft: 0 }}>
+                    <ul className="list-none p-0 m-0 space-y-2.5" style={{ listStyle: 'none', paddingInlineStart: 0 }}>
                       {group.links.map((item) => (
-                        <li key={item.label}>
+                        <li key={item.labelKey}>
                           {item.to ? (
                             <Link to={item.to} className={linkClass}>
-                              {item.label}
+                              {t.footer.links[item.labelKey]}
                             </Link>
                           ) : (
                             <a
@@ -151,7 +153,7 @@ export default function CustomFooter() {
                               rel="noopener noreferrer"
                               className={linkClass}
                             >
-                              <span>{item.label}</span>
+                              <span>{t.footer.links[item.labelKey]}</span>
                               {item.external && (
                                 <ExternalLink size={12} aria-hidden="true" className="opacity-70 shrink-0" />
                               )}
@@ -169,7 +171,7 @@ export default function CustomFooter() {
           {/* Centered Social Media Section */}
           <div className="mt-14 pb-10 text-center">
             <p className="m-0 mb-5 text-xl font-bold tracking-tight text-black dark:text-white">
-              Let&apos;s stay in touch.
+              {t.footer.stayInTouch}
             </p>
             <div className="flex items-center justify-center gap-6">
               {/* Personal X */}
@@ -276,7 +278,7 @@ export default function CustomFooter() {
         {/* Full-Width Divider & Centered Copyright */}
         <div className="border-t border-[var(--border-primary)] pt-6 px-6 text-center">
           <p className="m-0 text-sm font-mono text-black dark:text-white">
-            © {new Date().getFullYear()} Khalid Naami. Founder of KRONVEX.
+            © {new Date().getFullYear()} {t.footer.copyright}
           </p>
         </div>
       </footer>

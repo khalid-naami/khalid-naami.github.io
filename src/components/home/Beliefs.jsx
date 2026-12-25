@@ -1,8 +1,10 @@
 import React from 'react';
 import Section from '../common/Section';
+import { useI18n } from '../../i18n/I18nContext';
 
 
 function Beliefs({ isDesktop, isTablet, githubSrc, githubChartSrc }) {
+  const { t } = useI18n();
   const subtitleDesktop = 'Continuous learning to build a legacy that benefits everyone, step by step.';
   const subtitleMobile = 'Continuous learning to build a legacy\nthat benefits everyone, step by step.';
 
@@ -21,7 +23,7 @@ function Beliefs({ isDesktop, isTablet, githubSrc, githubChartSrc }) {
   }, []);
 
   return (
-    <Section title="What I believe in" subtitle="Mastery is a journey, not a destination. Despite my deep expertise in quantitative finance and technology, I maintain a student's mindset. My core belief is that constant evolution and daily self-development are the only ways to stay ahead in an ever-changing world—because in the realm of innovation, learning never truly ends." className="px-4">
+    <Section title={t.home.beliefs.title} subtitle={t.home.beliefs.subtitle} className="px-4">
       <div className="mb-2">
         <div
           tabIndex={0}
@@ -72,18 +74,18 @@ function Beliefs({ isDesktop, isTablet, githubSrc, githubChartSrc }) {
                 borderRadius: '8px',
                 maxWidth: '100%',
               }}>
-                Interactive chart loads on scroll...
+                {t.home.beliefs.chartLoading}
               </div>
             )}
           </div>
         </div>
       </div>
       <p className="text-center mb-4">
-        Follow my progress on{' '}
+        {t.home.beliefs.followProgressPrefix}{' '}
         <a href="https://github.com/khalid-naami" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
-        .
+        {t.home.beliefs.followProgressSuffix}
       </p>
     </Section>
   );

@@ -5,8 +5,10 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import ThemedImage from '@theme/ThemedImage';
 
 import GraphContainer from '../components/Intelligence/GraphContainer';
+import { useI18n } from '../i18n/I18nContext';
 
 function IntelligencePage() {
+  const { t } = useI18n();
   return (
     <Layout
       title="Intelligence Graph — Second Brain"
@@ -25,11 +27,11 @@ function IntelligencePage() {
       </Head>
       <main style={{ padding: '2rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <h1>Intelligence</h1>
+            <h1>{t.intelligence.title}</h1>
         </div>
         <div className="intelligence-page-desktop">
             <div style={{ width: '60%', margin: '0 auto' }}>
-                <BrowserOnly fallback={<div>Loading graph...</div>}>
+                <BrowserOnly fallback={<div>{t.intelligence.loading}</div>}>
                     {() => <GraphContainer />}
                 </BrowserOnly>
             </div>
@@ -47,7 +49,7 @@ function IntelligencePage() {
                 style={{ width: '100%', height: 'auto', filter: 'blur(2px)' }}
                 />
                 <div className="intelligence-bubble">
-                    Visualize my second brain on desktop
+                    {t.intelligence.mobileHint}
                 </div>
             </div>
         </div>

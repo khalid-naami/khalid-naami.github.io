@@ -12,6 +12,7 @@ import LatestPosts from '../components/home/LatestPosts';
 import NewsletterCTA from '../components/NewsletterCTA';
 import OutsideWork from '../components/home/OutsideWork';
 import Journey from '../components/home/Journey';
+import { useI18n } from '../i18n/I18nContext';
 
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
   // Prevent TradingView cross-origin "Script error." from triggering the dev-server overlay
@@ -35,6 +36,7 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
 }
 
 export default function Home() {
+  const { t } = useI18n();
   const [hasMounted, setHasMounted] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -199,14 +201,14 @@ export default function Home() {
         <div className="w-full py-3 sm:py-4">
           <div className="max-w-[880px] mx-auto px-4 flex items-center justify-center">
             <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer" className="pill-banner-link">
-              <span className="pill-banner-text">Get updates on AI, open source, startups and finance.</span>
+              <span className="pill-banner-text">{t.home.banner1}</span>
             </a>
           </div>
         </div>
         <div className="w-full py-3 sm:py-4">
           <div className="max-w-[880px] mx-auto px-4 flex items-center justify-center">
             <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer" className="pill-banner-link">
-              <span className="pill-banner-text">Follow me on X to explore insights on fintech, derivatives and market analysis</span>
+              <span className="pill-banner-text">{t.home.banner2}</span>
             </a>
           </div>
         </div>

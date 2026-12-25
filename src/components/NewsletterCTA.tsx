@@ -1,10 +1,12 @@
 import React from 'react';
+import { useI18n } from '../i18n/I18nContext';
 
 interface NewsletterCTAProps {
   variant?: 'default' | 'compact';
 }
 
 export default function NewsletterCTA({ variant = 'default' }: NewsletterCTAProps) {
+  const { t } = useI18n();
   const isCompact = variant === 'compact';
 
   // Default variant: simple centered button for blog posts
@@ -30,8 +32,8 @@ export default function NewsletterCTA({ variant = 'default' }: NewsletterCTAProp
             fontSize: '14px',
           }}
         >
-          Subscribe to my newsletter
-          <span style={{ marginLeft: '6px' }}>»</span>
+          {t.home.newsletterCta.subscribeLong}
+          <span style={{ marginInlineStart: '6px' }}>»</span>
         </a>
       </div>
     );
@@ -73,7 +75,7 @@ export default function NewsletterCTA({ variant = 'default' }: NewsletterCTAProp
               color: 'var(--ds-gray-medium)',
             }}
           >
-            Newsletter
+            {t.home.newsletterCta.label}
           </div>
           <div
             style={{
@@ -81,7 +83,7 @@ export default function NewsletterCTA({ variant = 'default' }: NewsletterCTAProp
               lineHeight: 1.5,
             }}
           >
-            Get updates on AI, open source, startups and finance.
+            {t.home.newsletterCta.description}
           </div>
         </div>
         <a
@@ -94,8 +96,8 @@ export default function NewsletterCTA({ variant = 'default' }: NewsletterCTAProp
             whiteSpace: 'nowrap',
           }}
         >
-          Subscribe
-          <span style={{ marginLeft: '4px' }}>»</span>
+          {t.home.newsletterCta.subscribe}
+          <span style={{ marginInlineStart: '4px' }}>»</span>
         </a>
       </div>
     </div>

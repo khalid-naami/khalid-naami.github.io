@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import blogPosts from '../generated/blog-data.json';
+import { useI18n } from '../i18n/I18nContext';
 
 type SearchCategory = 'all' | 'blog' | 'books' | 'media' | 'resume' | 'lab' | 'pages';
 
@@ -210,15 +211,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
   },
 ];
 
-const CATEGORY_TABS: { id: SearchCategory; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'books', label: 'Books' },
-  { id: 'media', label: 'Media' },
-  { id: 'resume', label: 'Resume' },
-  { id: 'lab', label: 'Lab & Tools' },
-  { id: 'pages', label: 'Pages' },
-];
+const CATEGORY_TABS: SearchCategory[] = ['all', 'blog', 'books', 'media', 'resume', 'lab', 'pages'];
 
 function CategoryIcon({ category }: { category: SearchEntry['category'] }) {
   switch (category) {
@@ -241,6 +234,7 @@ const posts = blogPosts as BlogPostItem[];
 
 export default function SearchModal({ open, onClose }: SearchModalProps) {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SearchCategory>('all');
@@ -332,7 +326,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
       className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Search khalidnaami.com"
+      aria-label={t.nav.search}
       onClick={onClose}
       onKeyDown={handleKeyDown}
     >
@@ -349,8 +343,8 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search khalidnaami.com — blog, books, media, resume, tools..."
-            aria-label="Search khalidnaami.com"
+            placeholder={t.search.placeholder}
+            aria-label={t.nav.search}
             className="w-full bg-transparent border-0 text-sm sm:text-base text-black dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none"
           />
           {query && (
@@ -359,13 +353,13 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
               onClick={() => setQuery('')}
               className="text-xs font-mono px-2 py-1 rounded text-black dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border-0 bg-transparent cursor-pointer transition"
             >
-              Clear
+              {t.search.clear}
             </button>
           )}
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t.search.close}
             className="p-1.5 rounded-lg text-black dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border-0 bg-transparent cursor-pointer transition"
           >
             <X className="w-4 h-4" />
@@ -374,20 +368,20 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
 
         {/* Category Filter Strip */}
         <div className="flex items-center gap-1.5 px-4 py-2.5 overflow-x-auto border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-[#070B14]/80">
-          {CATEGORY_TABS.map((tab) => {
-            const active = category === tab.id;
+          {CATEGORY_TABS.map((tabId) => {
+            const active = category === tabId;
             return (
               <button
-                key={tab.id}
+                key={tabId}
                 type="button"
-                onClick={() => setCategory(tab.id)}
+                onClick={() => setCategory(tabId)}
                 className={`px-2.5 py-1 rounded-md text-xs font-mono font-semibold whitespace-nowrap border-0 cursor-pointer transition ${
                   active
                     ? 'bg-sky-500 text-slate-950'
                     : 'bg-transparent text-black dark:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800'
                 }`}
               >
-                {tab.label}
+                {t.search.tabs[tabId]}
               </button>
             );
           })}
@@ -399,12 +393,11 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
             <div className="px-6 py-12 text-center space-y-2">
               <Layers className="w-6 h-6 mx-auto text-slate-400" aria-hidden="true" />
               <p className="text-sm font-semibold text-black dark:text-white m-0">
-                No matches for &ldquo;{query}&rdquo;
+                {t.search.noMatchesPrefix} &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400 m-0">
-                Try keywords like <span className="font-mono">Python</span>, <span className="font-mono">Numba</span>,{' '}
-                <span className="font-mono">Polars</span>, <span className="font-mono">Credit</span>, or{' '}
-                <span className="font-mono">Macro</span>.
+                {t.search.tryKeywords} <span className="font-mono">Python</span>, <span className="font-mono">Numba</span>,{' '}
+                <span className="font-mono">Polars</span>, <span className="font-mono">Credit</span>, <span className="font-mono">Macro</span>.
               </p>
             </div>
           ) : (
@@ -455,9 +448,11 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
         {/* Footer Hint */}
         <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#070B14]/80 flex items-center justify-between text-[11px] font-mono text-slate-700 dark:text-slate-300">
           <span>
-            {query.trim() ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'Quick Picks · Instant Local Search'}
+            {query.trim()
+              ? `${results.length} ${results.length === 1 ? t.search.resultSingular : t.search.resultPlural}`
+              : t.search.quickPicks}
           </span>
-          <span className="hidden sm:inline">↑↓ navigate · Enter open · Esc close</span>
+          <span className="hidden sm:inline">{t.search.navHint}</span>
         </div>
       </div>
     </div>

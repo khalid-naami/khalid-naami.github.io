@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Layout from '@theme/Layout';
 import blogPosts from '../generated/blog-data.json';
+import { useI18n } from '../i18n/I18nContext';
 
 interface BlogPost {
   id: string;
@@ -22,10 +23,18 @@ const posts = blogPosts as BlogPost[];
 const CATEGORIES = ['All', 'Science & Technology', 'Global Economy'];
 
 export default function BlogListPage() {
+  const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTag = searchParams.get('tag') || 'All';
   const [selectedCategory, setSelectedCategory] = useState(initialTag);
   const [query, setQuery] = useState('');
+
+  const categoryLabel = (cat: string) => {
+    if (cat === 'All') return t.blog.categories.all;
+    if (cat === 'Science & Technology') return t.blog.categories.scienceTech;
+    if (cat === 'Global Economy') return t.blog.categories.globalEconomy;
+    return cat;
+  };
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -59,9 +68,9 @@ export default function BlogListPage() {
     >
       <main className="max-w-[960px] mx-auto px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold mb-2">Blog &amp; Research Archive</h1>
+          <h1 className="text-2xl font-bold mb-2">{t.blog.archiveTitle}</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Articles on Quantitative Finance, Python &amp; C++ engineering, Financial AI, and Global Macro — {posts.length} articles.
+            {t.blog.archiveSubtitle} — {posts.length} {t.blog.articlesCount}.
           </p>
         </div>
 
@@ -79,7 +88,7 @@ export default function BlogListPage() {
                     : 'bg-transparent text-[var(--text-primary)] border-[var(--border-primary)] hover:border-[var(--ifm-color-primary)]'
                 }`}
               >
-                {cat}
+                {categoryLabel(cat)}
               </button>
             ))}
           </div>
@@ -88,8 +97,8 @@ export default function BlogListPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search articles..."
-            aria-label="Search blog articles"
+            placeholder={t.blog.searchPlaceholder}
+            aria-label={t.blog.searchPlaceholder}
             className="w-full sm:w-64 px-3 py-1.5 text-sm rounded border border-[var(--border-primary)] bg-[var(--background-secondary)] text-[var(--text-primary)]"
           />
         </div>
@@ -116,7 +125,7 @@ export default function BlogListPage() {
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)] mb-2">
                   <time dateTime={post.date}>{post.date}</time>
                   <span>·</span>
-                  <span>{post.reading_time} min read</span>
+                  <span>{post.reading_time} {t.blog.minRead}</span>
                 </div>
                 <h2 className="text-base font-semibold mb-2 normal-case tracking-normal">
                   <Link
@@ -149,7 +158,7 @@ export default function BlogListPage() {
 
         {filteredPosts.length === 0 && (
           <p className="text-center py-12 text-[var(--text-secondary)]">
-            No articles match your filter.
+            {t.blog.noMatch}
           </p>
         )}
       </main>

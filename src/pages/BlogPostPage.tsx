@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import Layout from '@theme/Layout';
 import blogPosts from '../generated/blog-data.json';
+import { useI18n } from '../i18n/I18nContext';
 
 interface BlogPost {
   id: string;
@@ -22,6 +23,7 @@ const posts = blogPosts as BlogPost[];
 
 export default function BlogPostPage() {
   const location = useLocation();
+  const { t } = useI18n();
   const cleanPath = location.pathname.replace(/\/+$/, '');
   const slugSegment = cleanPath.split('/').pop() || '';
 
@@ -49,7 +51,7 @@ export default function BlogPostPage() {
       <main className="max-w-[820px] mx-auto px-4 py-10">
         <div className="mb-6">
           <Link to="/blog" className="text-xs uppercase tracking-wider text-[var(--ifm-color-primary)] no-underline hover:underline">
-            ← All Articles
+            ← {t.blog.allArticles}
           </Link>
         </div>
 
@@ -71,7 +73,7 @@ export default function BlogPostPage() {
                 <div>
                   <div className="font-semibold text-[var(--text-primary)]">Khalid Naami</div>
                   <div>
-                    Founder of{' '}
+                    {t.blog.founderOf}{' '}
                     <a
                       href="https://kronvex.org"
                       target="_blank"
@@ -86,7 +88,7 @@ export default function BlogPostPage() {
               <span>·</span>
               <time dateTime={post.date}>{post.date}</time>
               <span>·</span>
-              <span>{post.reading_time} min read</span>
+              <span>{post.reading_time} {t.blog.minRead}</span>
             </div>
 
             {post.tags.length > 0 && (
@@ -125,7 +127,7 @@ export default function BlogPostPage() {
               to={prevPost.url}
               className="p-4 rounded-lg border border-[var(--border-primary)] hover:border-[var(--ifm-color-primary)] no-underline"
             >
-              <div className="text-xs text-[var(--text-secondary)] mb-1">← Older Post</div>
+              <div className="text-xs text-[var(--text-secondary)] mb-1">← {t.blog.olderPost}</div>
               <div className="text-sm font-semibold text-[var(--text-primary)]">{prevPost.title}</div>
             </Link>
           ) : (
@@ -134,9 +136,9 @@ export default function BlogPostPage() {
           {nextPost && (
             <Link
               to={nextPost.url}
-              className="p-4 rounded-lg border border-[var(--border-primary)] hover:border-[var(--ifm-color-primary)] no-underline text-right"
+              className="p-4 rounded-lg border border-[var(--border-primary)] hover:border-[var(--ifm-color-primary)] no-underline text-end"
             >
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Newer Post →</div>
+              <div className="text-xs text-[var(--text-secondary)] mb-1">{t.blog.newerPost} →</div>
               <div className="text-sm font-semibold text-[var(--text-primary)]">{nextPost.title}</div>
             </Link>
           )}

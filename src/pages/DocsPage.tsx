@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Layout from '@theme/Layout';
+import { useI18n } from '../i18n/I18nContext';
+import type { TranslationSchema } from '../i18n/types';
 
 import BooksToRead from '../components/Books/BooksToRead';
 import BooksAlreadyRead from '../components/Books/BooksAlreadyRead';
@@ -15,93 +17,93 @@ import ResumeArticles from '../components/Resume/ResumeArticles';
 
 interface DocItem {
   path: string;
-  label: string;
-  title: string;
+  labelKey: keyof TranslationSchema['docs'];
+  titleKey: keyof TranslationSchema['docs'];
   description: string;
   component: React.ReactNode;
 }
 
-const SECTIONS: Record<string, { heading: string; items: DocItem[] }> = {
+const SECTIONS: Record<string, { headingKey: keyof TranslationSchema['docs']; items: DocItem[] }> = {
   books: {
-    heading: 'Books',
+    headingKey: 'booksHeading',
     items: [
       {
         path: '/books/to-read',
-        label: 'To Read',
-        title: 'Books To Read',
+        labelKey: 'booksToRead',
+        titleKey: 'booksToReadTitle',
         description: 'Books on Khalid Naami reading list covering quantitative finance, macroeconomics, and technology.',
         component: <BooksToRead />,
       },
       {
         path: '/books/already-read',
-        label: 'Already Read',
-        title: 'Books Already Read',
+        labelKey: 'booksAlreadyRead',
+        titleKey: 'booksAlreadyReadTitle',
         description: 'Books read by Khalid Naami across quantitative finance, AI, engineering, and strategy.',
         component: <BooksAlreadyRead />,
       },
     ],
   },
   media: {
-    heading: 'Media',
+    headingKey: 'mediaHeading',
     items: [
       {
         path: '/media/interviews',
-        label: 'Interviews',
-        title: 'Interviews',
+        labelKey: 'interviews',
+        titleKey: 'interviews',
         description: 'Interviews featuring Khalid Naami, Founder of KRONVEX.',
         component: <MediaInterviews />,
       },
       {
         path: '/media/news-mentions',
-        label: 'News Mentions',
-        title: 'News Mentions',
+        labelKey: 'newsMentions',
+        titleKey: 'newsMentions',
         description: 'News mentions and press coverage for Khalid Naami and KRONVEX.',
         component: <MediaNewsCoverage />,
       },
       {
         path: '/media/podcasts',
-        label: 'Podcasts',
-        title: 'Podcasts',
+        labelKey: 'podcasts',
+        titleKey: 'podcasts',
         description: 'Podcast appearances and discussions.',
         component: <MediaPodcasts />,
       },
       {
         path: '/media/product-videos',
-        label: 'Product Videos',
-        title: 'Product Videos',
+        labelKey: 'productVideos',
+        titleKey: 'productVideos',
         description: 'Product demos and engineering walkthroughs.',
         component: <MediaProductVideos />,
       },
       {
         path: '/media/webinars',
-        label: 'Webinars',
-        title: 'Webinars',
+        labelKey: 'webinars',
+        titleKey: 'webinars',
         description: 'Technical webinars and workshops.',
         component: <MediaWebinars />,
       },
     ],
   },
   resume: {
-    heading: 'Resume',
+    headingKey: 'resumeHeading',
     items: [
       {
         path: '/resume/experience',
-        label: 'Experience',
-        title: 'Experience - Resume',
+        labelKey: 'experience',
+        titleKey: 'experienceTitle',
         description: 'Khalid Naami career: Founder of KRONVEX, quantitative analyst, and systems architect.',
         component: <ResumeExperience />,
       },
       {
         path: '/resume/education',
-        label: 'Education',
-        title: 'Education - Resume',
+        labelKey: 'education',
+        titleKey: 'educationTitle',
         description: 'Academic formation in Business Administration, Global Macroeconomics, and Big Data Science.',
         component: <ResumeEducation />,
       },
       {
         path: '/resume/articles',
-        label: 'Articles',
-        title: 'Published Articles - Resume',
+        labelKey: 'articles',
+        titleKey: 'articlesTitle',
         description: 'Selected technical and quantitative publications by Khalid Naami.',
         component: <ResumeArticles />,
       },
@@ -111,19 +113,21 @@ const SECTIONS: Record<string, { heading: string; items: DocItem[] }> = {
 
 export default function DocsPage({ section }: { section: 'books' | 'media' | 'resume' }) {
   const location = useLocation();
+  const { t } = useI18n();
   const group = SECTIONS[section];
   const current =
     group.items.find((item) => item.path === location.pathname.replace(/\/+$/, '')) ||
     group.items[0];
+  const currentTitle = t.docs[current.titleKey];
 
   return (
-    <Layout title={current.title} description={current.description}>
+    <Layout title={currentTitle} description={current.description}>
       <div className="max-w-[1180px] mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
         {/* Sidebar */}
         <aside className="md:w-56 shrink-0">
           <div className="md:sticky md:top-20">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] mb-3">
-              {group.heading}
+              {t.docs[group.headingKey]}
             </h2>
             <nav className="flex md:flex-col flex-wrap gap-1">
               {group.items.map((item) => {
@@ -138,7 +142,7 @@ export default function DocsPage({ section }: { section: 'books' | 'media' | 're
                         : 'text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)]'
                     }`}
                   >
-                    {item.label}
+                    {t.docs[item.labelKey]}
                   </Link>
                 );
               })}
@@ -148,7 +152,7 @@ export default function DocsPage({ section }: { section: 'books' | 'media' | 're
 
         {/* Main Content */}
         <main className="flex-1 min-w-0">
-          <h1 className="text-2xl font-bold mb-6">{current.title}</h1>
+          <h1 className="text-2xl font-bold mb-6">{currentTitle}</h1>
           {current.component}
         </main>
       </div>

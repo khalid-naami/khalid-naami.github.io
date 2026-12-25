@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Layout from '@theme/Layout';
 import blogPosts from '../generated/blog-data.json';
+import { useI18n } from '../i18n/I18nContext';
 
 interface BlogPost {
   id: string;
@@ -20,6 +21,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
 
 export default function BlogTagsPage() {
   const { tag } = useParams();
+  const { t } = useI18n();
   const decodedTag = tag ? decodeURIComponent(tag) : null;
 
   const tagCounts = new Map<string, number>();
@@ -39,16 +41,16 @@ export default function BlogTagsPage() {
       <Layout title={`Tag: ${label}`} description={`Articles tagged ${label} by Khalid Naami.`}>
         <main className="max-w-[860px] mx-auto px-4 py-10">
           <Link to="/blog/tags" className="text-xs uppercase text-[var(--ifm-color-primary)] no-underline hover:underline">
-            ← All Tags
+            ← {t.blog.allTags}
           </Link>
           <h1 className="text-2xl font-bold mt-3 mb-6">
-            {matching.length} articles tagged &ldquo;{label}&rdquo;
+            {matching.length} {t.blog.articlesTagged} &ldquo;{label}&rdquo;
           </h1>
           <div className="space-y-4">
             {matching.map((post) => (
               <div key={post.id} className="p-4 rounded-lg border border-[var(--border-primary)] bg-[var(--background-secondary)]">
                 <div className="text-xs text-[var(--text-secondary)] mb-1">
-                  {post.date} · {post.reading_time} min read
+                  {post.date} · {post.reading_time} {t.blog.minRead}
                 </div>
                 <Link to={post.url} className="text-base font-semibold text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)] no-underline">
                   {post.title}
@@ -65,7 +67,7 @@ export default function BlogTagsPage() {
   return (
     <Layout title="Blog Tags" description="Browse all blog topics and tags on khalidnaami.com.">
       <main className="max-w-[860px] mx-auto px-4 py-10">
-        <h1 className="text-2xl font-bold mb-6">Blog Tags</h1>
+        <h1 className="text-2xl font-bold mb-6">{t.blog.tagsTitle}</h1>
         <div className="flex flex-wrap gap-3">
           {allTags.map(([name, count]) => (
             <Link

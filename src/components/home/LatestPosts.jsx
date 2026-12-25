@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Section from '../common/Section';
 import BlogHistory from '../BlogHistory';
+import { useI18n } from '../../i18n/I18nContext';
 
 // Construct hero image URL from post date and slug
 // Pattern: /blog/YYYY-MM-DD-slug.webp
@@ -23,6 +24,7 @@ const getHeroImage = (post) => {
 };
 
 function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
+  const { t } = useI18n();
   const [showHistory, setShowHistory] = useState(false);
   const historyRef = useRef(null);
 
@@ -52,7 +54,7 @@ function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
     .slice(0, 3);
 
   return (
-    <Section title="Latest posts." subtitle="I write so I can think and communicate better.">
+    <Section title={t.home.latestPosts.title} subtitle={t.home.latestPosts.subtitle}>
       <div ref={historyRef} style={{ minHeight: '300px' }}>
         {showHistory && allPosts && allPosts.length > 0 && (
           <BlogHistory posts={allPosts} isDesktop={isDesktop} />

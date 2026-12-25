@@ -1,15 +1,17 @@
 import React from 'react';
 import Section from '../common/Section';
+import { useI18n } from '../../i18n/I18nContext';
 
 function WhoAmI({ level = 2 }) {
+  const { t } = useI18n();
   return (
-    <Section title="Who am I?" level={level}>
+    <Section title={t.home.whoAmI.title} level={level}>
       <div className="text-xl text-center max-w-3xl mx-auto">
         <p>
-          <strong>Khalid Naami, Founder of <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer">KRONVEX</a>.</strong>
+          <strong>{t.home.whoAmI.headlinePrefix} <a href="https://kronvex.org" target="_blank" rel="noopener noreferrer">KRONVEX</a>.</strong>
         </p>
         <p className="text-base mt-2 text-black dark:text-white">
-          Building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
+          {t.home.whoAmI.tagline}
         </p>
       </div>
       
@@ -90,11 +92,11 @@ function WhoAmI({ level = 2 }) {
       </div>
 
       <p className="text-center mt-4">
-        You can reach me on{' '}
+        {t.home.whoAmI.reachMePrefix}{' '}
         <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer">
           X (@khalidnaami0)
         </a>
-        , where I post frequently.
+        {t.home.whoAmI.reachMeSuffix}
       </p>
     </Section>
   );
