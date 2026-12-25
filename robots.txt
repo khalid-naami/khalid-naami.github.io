@@ -4,5 +4,6 @@ Disallow: /404.html
 Disallow: /CNAME
 Disallow: /blog/tags
 Disallow: /blog/authors
+Disallow: /search
 
 Sitemap: https://khalidnaami.com/sitemap.xml
