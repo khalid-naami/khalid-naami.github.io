@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import Layout from '@theme/Layout';
 import blogPosts from '../generated/blog-data.json';
@@ -29,12 +29,18 @@ export default function BlogPostPage() {
     (p) => p.url === cleanPath || p.slug === slugSegment || p.url.endsWith(`/${slugSegment}`)
   );
 
-  if (postIndex === -1) {
+  const post = postIndex !== -1 ? posts[postIndex] : null;
+
+  useEffect(() => {
+    if (post?.html?.includes('katex')) {
+      import('katex/dist/katex.min.css');
+    }
+  }, [post]);
+
+  if (!post) {
     return <Navigate to="/blog" replace />;
   }
 
-
-  const post = posts[postIndex];
   const prevPost = postIndex < posts.length - 1 ? posts[postIndex + 1] : null;
   const nextPost = postIndex > 0 ? posts[postIndex - 1] : null;
 

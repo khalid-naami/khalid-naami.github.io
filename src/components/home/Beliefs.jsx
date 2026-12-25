@@ -39,6 +39,8 @@ function Beliefs({ isDesktop, isTablet, githubSrc, githubChartSrc }) {
                 src="https://github-stats-alpha.vercel.app/api?username=khalid-naami&cc=fff&tc=000&ic=000&bc=000"
                 width={700}
                 height={380}
+                loading="lazy"
+                decoding="async"
                 style={{ width: '100%', maxWidth: '700px', height: 'auto' }}
               />
             </picture>

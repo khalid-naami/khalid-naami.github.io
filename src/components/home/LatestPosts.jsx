@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Section from '../common/Section';
 import BlogHistory from '../BlogHistory';
 
@@ -23,6 +23,28 @@ const getHeroImage = (post) => {
 };
 
 function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
+  const [showHistory, setShowHistory] = useState(false);
+  const historyRef = useRef(null);
+
+  useEffect(() => {
+    if (!historyRef.current) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShowHistory(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShowHistory(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '250px' },
+    );
+    io.observe(historyRef.current);
+    return () => io.disconnect();
+  }, []);
+
   // Ensure we never display more than 3 highlight posts with hero images
   const highlights = (postsHighlight || [])
     .map(post => ({ ...post, image: getHeroImage(post) }))
@@ -31,9 +53,11 @@ function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
 
   return (
     <Section title="Latest posts." subtitle="I write so I can think and communicate better.">
-      {allPosts && allPosts.length > 0 && (
-        <BlogHistory posts={allPosts} isDesktop={isDesktop} />
-      )}
+      <div ref={historyRef} style={{ minHeight: '300px' }}>
+        {showHistory && allPosts && allPosts.length > 0 && (
+          <BlogHistory posts={allPosts} isDesktop={isDesktop} />
+        )}
+      </div>
       {isDesktop ? (
         <div className="relative overflow-hidden max-w-[814px] mx-auto">
           <div className="flex animate-scroll gap-8">
