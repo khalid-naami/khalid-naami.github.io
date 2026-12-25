@@ -10,6 +10,7 @@
     "build:content": "node scripts/build-content.mjs",
     "build:mcp": "node scripts/generate-mcp-data.mjs",
     "test:mcp": "node --test tests/mcp.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
     "build": "node scripts/build-content.mjs && node scripts/generate-mcp-data.mjs && vite build && node scripts/postbuild-gh-pages.mjs",
     "preview": "vite preview"
   },

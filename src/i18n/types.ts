@@ -86,7 +86,7 @@ export interface TranslationSchema {
       zoroAiChat: string;
       interactiveGame: string;
       mcpServer: string;
-      rustCli: string;
+      terminalCli: string;
       rssFeed: string;
       agentDiscovery: string;
       agentGuide: string;

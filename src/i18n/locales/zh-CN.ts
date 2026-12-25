@@ -70,7 +70,7 @@ export const zhCN: TranslationSchema = {
       zoroAiChat: 'Zoro AI 对话',
       interactiveGame: '互动游戏',
       mcpServer: 'MCP 服务器 (Code Mode)',
-      rustCli: '官方 Rust CLI (khalidnaami)',
+      terminalCli: '官方终端 CLI (khalidnaami)',
       rssFeed: 'RSS 订阅 (/blog/rss.xml)',
       agentDiscovery: '智能体发现 (llms.txt)',
       agentGuide: '智能体指南 (AGENTS.md)',

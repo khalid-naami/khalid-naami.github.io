@@ -108,7 +108,7 @@ const STATIC_ROUTES = [
   { path: 'chat', title: 'Zoro AI Chat | Khalid Naami', description: 'Zoro AI Chat: a local RAG research assistant that answers questions from the articles on this site.' },
   { path: 'game', title: 'Game | Khalid Naami', description: 'An interactive browser game built by Khalid Naami, playable directly on khalidnaami.com.' },
   { path: 'mcp', title: 'MCP Server (Code Mode) | Khalid Naami', description: 'Connect any AI agent to khalidnaami.com in ~433 tokens via Streamable HTTP or zero-dependency local stdio.' },
-  { path: 'cli', title: 'Official Rust CLI (khalidnaami) | Khalid Naami', description: 'Standalone pure-Rust CLI for khalidnaami.com with live Code-Mode MCP, blog, books, resume, and Black-Scholes Options Greeks.' },
+  { path: 'cli', title: 'Official Terminal CLI (khalidnaami) | Khalid Naami', description: 'Zero-dependency Node.js CLI for khalidnaami.com with TrueColor ReplSkin, 30 tools, live Code-Mode MCP, offline Quant Greeks/Kelly/Sharpe, and terminal arcade.' },
 ];
 
 const postLinks = (list) => '<ul>' + list.map((p) => `<li><a href="${p.url}">${escapeHtml(p.title)}</a></li>`).join('') + '</ul>';
@@ -134,7 +134,7 @@ const EXPLORE = [
   ['/media/product-videos', 'Product videos'], ['/media/webinars', 'Webinars'],
   ['/resume/experience', 'Experience'], ['/resume/education', 'Education'], ['/resume/articles', 'Articles'],
   ['/about', 'About'], ['/contact', 'Contact'], ['/intelligence', 'Intelligence graph'], ['/chat', 'Zoro AI chat'],
-  ['/game', 'Game'], ['/mcp', 'MCP Server (Code Mode)'], ['/cli', 'Official Rust CLI'], ['/blog/tags', 'Blog tags'], ['/blog/authors', 'Blog authors'],
+  ['/game', 'Game'], ['/mcp', 'MCP Server (Code Mode)'], ['/cli', 'Official Terminal CLI'], ['/blog/tags', 'Blog tags'], ['/blog/authors', 'Blog authors'],
   ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/disclaimer', 'Disclaimer'],
 ];
 const exploreHtml =

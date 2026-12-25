@@ -167,10 +167,10 @@ const STATIC_ENTRIES: SearchEntry[] = [
     id: 'lab-cli',
     category: 'lab',
     badge: 'CLI',
-    title: 'Official Rust CLI (khalidnaami)',
-    subtitle: 'Standalone native Rust binary with REPL, --json mode, live MCP search, and Black-Scholes Greeks',
+    title: 'Official Terminal CLI (khalidnaami)',
+    subtitle: 'Zero-dependency Node.js CLI with TrueColor ReplSkin, 30 tools, live MCP, Quant Greeks/Kelly/Sharpe & arcade',
     to: '/cli',
-    keywords: 'cli rust terminal binary khalidnaami greeks black scholes command line repl cargo',
+    keywords: 'cli terminal khalidnaami kn greeks black scholes kelly sharpe command line repl nodejs mcp',
   },
   // Core Pages
   {

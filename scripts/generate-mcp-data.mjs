@@ -326,9 +326,23 @@ const mcpManifest = {
 
 fs.writeFileSync(path.join(wellKnownDir, 'mcp.json'), JSON.stringify(mcpManifest, null, 2), 'utf8');
 
-// 6. Lightweight build-time metadata for src/pages/mcp.tsx (< 1 KB)
+// 5b. Compute SHA-256 of static/cli/khalidnaami.mjs
+const cliPath = path.join(staticDir, 'cli', 'khalidnaami.mjs');
+let cliSha256 = null;
+let cliBytes = 0;
+if (fs.existsSync(cliPath)) {
+  const buf = fs.readFileSync(cliPath);
+  cliSha256 = crypto.createHash('sha256').update(buf).digest('hex');
+  cliBytes = buf.length;
+}
+
+// 6. Lightweight build-time metadata for src/pages/mcp.tsx & src/pages/cli.tsx (< 1 KB)
 const mcpMetaPayload = {
   version: '1.0.0',
+  cliVersion: '2.0.0',
+  cliCapabilities: 30,
+  cliSha256,
+  cliBytes,
   generatedAt,
   remoteUrl: 'https://mcp.khalidnaami.com/mcp',
   stdioSha256,
