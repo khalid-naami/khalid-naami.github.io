@@ -1,9 +1,9 @@
 # Khalid Naami
 
-**Founder of [KRONVEX](https://kronvex.org)** — Personal website and independent research archive covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.
+**Founder & CEO of [KRONVEX](https://kronvex.org)** — Personal website and independent research archive covering Quantitative Finance, Options Greeks, Financial AI, Data Engineering, and Global Macroeconomics.
 
 ## Who am I?
-I am Khalid Naami, Founder of KRONVEX, a company building cross-platform apps, market intelligence, and mission-critical AI. I publish research and engineering notes on options market microstructure (Delta, Gamma, Vanna, Charm), data engineering, artificial intelligence, and macroeconomic cycles.
+I am Khalid Naami, Founder & CEO of KRONVEX, a company building cross-platform apps, market intelligence, and mission-critical AI. I publish research and engineering notes on options market microstructure (Delta, Gamma, Vanna, Charm), data engineering, artificial intelligence, and macroeconomic cycles.
 
 ## Core Research Domains
 - **Quantitative Finance & Options Greeks:** Gamma Exposure (GEX), Vanna, Charm, IV surfaces, and dealer hedging mechanics.

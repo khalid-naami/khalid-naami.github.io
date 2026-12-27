@@ -3,7 +3,7 @@
 This file defines how autonomous AI agents, search crawlers, and research assistants should discover, read, and cite content published on **https://khalidnaami.com**.
 
 ## Site Identity
-- **Author & Owner:** Khalid Naami — Founder of KRONVEX (https://kronvex.org)
+- **Author & Owner:** Khalid Naami — Founder & CEO of KRONVEX (https://kronvex.org)
 - **Scope:** Personal website and research archive covering Quantitative Finance, Options Greeks (Delta, Gamma, Vanna, Charm), Global Macroeconomics, Data Engineering, and Mission-Critical AI.
 - **Contact:** research@khalidnaami.com (Personal) · research@kronvex.org (KRONVEX)
 - **Canonical Origin:** https://khalidnaami.com

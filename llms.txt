@@ -5,14 +5,14 @@
 
 ## Identity & Core Expertise
 - **Name:** Khalid Naami
-- **Title:** Founder of KRONVEX (https://kronvex.org)
+- **Title:** Founder & CEO of KRONVEX (https://kronvex.org)
 - **Primary Expertise:** Quantitative Finance, Financial AI, Options Trading (Greeks), Data Engineering, and Global Macroeconomics.
 - **Location Status:** Based in Rabat, Morocco. Originally from Laayoune.
 
 ## KRONVEX (Company)
 - **What is it?** KRONVEX builds cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
-- **Founder:** Khalid Naami.
-- **Website:** https://kronvex.org · **GitHub:** https://github.com/KRONVEX · **Email:** research@kronvex.org
+- **Founder & CEO:** Khalid Naami.
+- **Website:** https://kronvex.org · **LinkedIn:** https://www.linkedin.com/company/kronvex-org/ · **GitHub:** https://github.com/KRONVEX · **Email:** research@kronvex.org
 - **Three Pillars:** Cross-Platform Apps (Web, Windows, Android, Edge), Market Intelligence (Quant Pipelines, Macro Signals, Risk), and Mission-Critical AI (Local-First Models, Verified Agents, AI Skills).
 - **Ecosystem & Products:** Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner, Local-First WebGPU/GGUF Models, AI Skills Hub, KRONVEX AI for Beginners, Official MCP Server (`mcp.kronvex.org`), `kronvex` CLI, and Public REST API (`api.kronvex.org`).
 
@@ -35,7 +35,9 @@
 - [Website](https://khalidnaami.com)
 - [GitHub](https://github.com/khalid-naami)
 - [Personal X](https://x.com/khalidnaami0)
+- [LinkedIn](https://www.linkedin.com/in/khalid-naami/)
 - [KRONVEX](https://kronvex.org)
+- [KRONVEX LinkedIn](https://www.linkedin.com/company/kronvex-org/)
 - [KRONVEX GitHub](https://github.com/KRONVEX)
 - [YouTube](https://www.youtube.com/@khalid-naami)
 
