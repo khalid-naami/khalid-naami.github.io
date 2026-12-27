@@ -317,7 +317,7 @@ export const ReplSkin = {
       '',
       renderHeroHeader(ACTIVE_THEME),
       '',
-      `  ${paint(goldRgb, '◈')} ${paint(C.bold + C.white, 'KHALID NAAMI')} ${paint(C.gray, '·')} ${paint(C.slate, 'Founder of KRONVEX · Quantitative Finance · AI & Systems')}`,
+      `  ${paint(goldRgb, '◈')} ${paint(C.bold + C.white, 'KHALID NAAMI')} ${paint(C.gray, '·')} ${paint(C.slate, 'Founder & CEO of KRONVEX · Quantitative Finance · AI & Systems')}`,
       `  ${paint(C.gray, '  "He who owns the data, owns the market."')}`,
       '',
       `${paint(C.slate, '  Explore khalidnaami.com from your terminal:')}`,
@@ -875,7 +875,7 @@ async function cmdProfile(opts) {
     const kvx = data.kronvex || {};
     return [
       '',
-      ReplSkin.toolCard('Verified Profile', `${id.name || 'Khalid Naami'} — ${id.role || 'Founder of KRONVEX'}`, cached ? 'cache' : `${latencyMs}ms MCP`),
+      ReplSkin.toolCard('Verified Profile', `${id.name || 'Khalid Naami'} — ${id.role || 'Founder & CEO of KRONVEX'}`, cached ? 'cache' : `${latencyMs}ms MCP`),
       '',
       ReplSkin.kv('Name', id.name),
       ReplSkin.kv('Role', id.role),
@@ -912,6 +912,8 @@ async function cmdContact(opts) {
     ReplSkin.kv('KRONVEX', paint(C.cyan, contact.links.kronvex || 'https://kronvex.org')),
     ReplSkin.kv('GitHub', paint(C.cyan, contact.links.github || 'https://github.com/khalid-naami')),
     ReplSkin.kv('X / Twitter', paint(C.cyan, contact.links.x || 'https://x.com/khalidnaami0')),
+    ReplSkin.kv('LinkedIn', paint(C.cyan, contact.links.linkedin || 'https://www.linkedin.com/in/khalid-naami/')),
+    ReplSkin.kv('KRONVEX LinkedIn', paint(C.cyan, 'https://www.linkedin.com/company/kronvex-org/')),
     ReplSkin.kv('YouTube', paint(C.cyan, contact.links.youtube || 'https://www.youtube.com/@khalid-naami')),
     '',
   ].join('\n'));
@@ -1683,7 +1685,10 @@ async function cmdOpen(args, opts) {
     mcp: `${SITE_ORIGIN}/mcp/`,
     cli: `${SITE_ORIGIN}/cli/`,
     github: 'https://github.com/khalid-naami',
+    linkedin: 'https://www.linkedin.com/in/khalid-naami/',
+    x: 'https://x.com/khalidnaami0',
     kronvex: 'https://kronvex.org',
+    'kronvex-linkedin': 'https://www.linkedin.com/company/kronvex-org/',
   };
   const key = (args[0] || 'home').toLowerCase();
   const url = routes[key] || (key.startsWith('http') ? key : `${SITE_ORIGIN}/${key}/`);
@@ -1830,7 +1835,7 @@ export async function dispatch(argv) {
       case 'completion': return await cmdCompletion(rest, opts);
       case 'crest': case 'logo': {
         outputResult(opts, { emblem: 'Khalid Naami KN Quant Lattice', theme: ACTIVE_THEME, version: CLI_VERSION }, () =>
-          `\n${renderQuantCrest()}\n\n${renderHeroHeader(ACTIVE_THEME)}\n\n  ${paint(C.gold, '◈')} ${paint(C.slate, 'Khalid Naami — Founder of KRONVEX · khalidnaami.com')}\n`
+          `\n${renderQuantCrest()}\n\n${renderHeroHeader(ACTIVE_THEME)}\n\n  ${paint(C.gold, '◈')} ${paint(C.slate, 'Khalid Naami — Founder & CEO of KRONVEX · khalidnaami.com')}\n`
         );
         return 0;
       }

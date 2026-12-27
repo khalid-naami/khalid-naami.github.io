@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-25T15:48:29.162Z",
+  "generatedAt": "2026-12-27T14:29:05.026Z",
   "identity": {
     "name": "Khalid Naami",
-    "role": "Founder of KRONVEX",
+    "role": "Founder & CEO of KRONVEX",
     "location": "Rabat, Morocco (originally from Laayoune)",
     "expertise": [
       "Quantitative Finance",
@@ -23,6 +23,7 @@
       "github": "https://github.com/khalid-naami",
       "kronvexGithub": "https://github.com/KRONVEX",
       "x": "https://x.com/khalidnaami0",
+      "linkedin": "https://www.linkedin.com/in/khalid-naami/",
       "youtube": "https://www.youtube.com/@khalid-naami"
     }
   },
@@ -30,6 +31,7 @@
     "name": "KRONVEX",
     "founder": "Khalid Naami",
     "url": "https://kronvex.org",
+    "linkedin": "https://www.linkedin.com/company/kronvex-org/",
     "github": "https://github.com/KRONVEX",
     "email": "research@kronvex.org",
     "mcpEndpoint": "https://mcp.kronvex.org/mcp",
@@ -110,9 +112,9 @@
     "about": {
       "id": "about",
       "title": "About Khalid Naami",
-      "description": "Learn about Khalid Naami, Founder of KRONVEX, quantitative finance builder, and AI & data engineer.",
+      "description": "Learn about Khalid Naami, Founder & CEO of KRONVEX, quantitative finance builder, and AI & data engineer.",
       "url": "https://khalidnaami.com/about/",
-      "excerpt": "About Khalid Naami Welcome to the digital library and research hub of Khalid Naami . I am a quantitative analyst and software builder. As the Founder of KRONVEX , my work bridges complex market microstructure, options theory, AI, and modern data engineering. My Mission My goal is to build institutional-grade quantitative tools and make them accessible. Modern markets do not move on news stories or basic charts; they are driven by the mechanical hedging flows of market makers and by macroeconomic cycles. This website serves as a repository for my research, tools, and publications. What We Build"
+      "excerpt": "About Khalid Naami Welcome to the digital library and research hub of Khalid Naami . I am a quantitative analyst and software builder. As the Founder &amp; CEO of KRONVEX , my work bridges complex market microstructure, options theory, AI, and modern data engineering. My Mission My goal is to build institutional-grade quantitative tools and make them accessible. Modern markets do not move on news stories or basic charts; they are driven by the mechanical hedging flows of market makers and by macroeconomic cycles. This website serves as a repository for my research, tools, and publications. Wha"
     },
     "contact": {
       "id": "contact",
@@ -126,7 +128,7 @@
       "title": "Terms of Service",
       "description": "Read the Terms of Service for Khalid Naami's Personal Website and publications.",
       "url": "https://khalidnaami.com/terms/",
-      "excerpt": "Terms of Service Last Updated: July 24, 2026 Welcome to the personal website of Khalid Naami (Founder of KRONVEX). By accessing or using this website (referred to as the &quot;Site&quot;), you agree to be bound by these Terms of Service (referred to as the &quot;Terms&quot;). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately. 1. Description of Services The Site serves as a personal research archive, academic library, and publication platform. The content provided includes quantitative options analytics, global macroeconomic analysis, softwa"
+      "excerpt": "Terms of Service Last Updated: July 24, 2026 Welcome to the personal website of Khalid Naami (Founder &amp; CEO of KRONVEX). By accessing or using this website (referred to as the &quot;Site&quot;), you agree to be bound by these Terms of Service (referred to as the &quot;Terms&quot;). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately. 1. Description of Services The Site serves as a personal research archive, academic library, and publication platform. The content provided includes quantitative options analytics, global macroeconomic analys"
     },
     "disclaimer": {
       "id": "disclaimer",

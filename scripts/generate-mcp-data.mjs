@@ -170,7 +170,7 @@ const profilePayload = {
   generatedAt,
   identity: {
     name: 'Khalid Naami',
-    role: 'Founder of KRONVEX',
+    role: 'Founder & CEO of KRONVEX',
     location: 'Rabat, Morocco (originally from Laayoune)',
     expertise: [
       'Quantitative Finance',
@@ -190,6 +190,7 @@ const profilePayload = {
       github: 'https://github.com/khalid-naami',
       kronvexGithub: 'https://github.com/KRONVEX',
       x: 'https://x.com/khalidnaami0',
+      linkedin: 'https://www.linkedin.com/in/khalid-naami/',
       youtube: 'https://www.youtube.com/@khalid-naami',
     },
   },
@@ -197,6 +198,7 @@ const profilePayload = {
     name: 'KRONVEX',
     founder: 'Khalid Naami',
     url: 'https://kronvex.org',
+    linkedin: 'https://www.linkedin.com/company/kronvex-org/',
     github: 'https://github.com/KRONVEX',
     email: 'research@kronvex.org',
     mcpEndpoint: 'https://mcp.kronvex.org/mcp',
@@ -268,7 +270,7 @@ const mcpManifest = {
     'Official read-only Model Context Protocol server for khalidnaami.com — query quantitative finance & AI blog articles, 200+ curated books, resume, projects, and KRONVEX profile with minimal token usage.',
   provider: {
     person: 'Khalid Naami',
-    role: 'Founder of KRONVEX',
+    role: 'Founder & CEO of KRONVEX',
     url: SITE_URL,
     documentationUrl: `${SITE_URL}/mcp/`,
     organizationUrl: 'https://kronvex.org',

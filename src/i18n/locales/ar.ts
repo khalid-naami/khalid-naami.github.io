@@ -48,7 +48,7 @@ export const ar: TranslationSchema = {
   },
   footer: {
     stayInTouch: 'لنبقَ على تواصل.',
-    copyright: 'خالد ناعمي. مؤسس KRONVEX.',
+    copyright: 'خالد ناعمي. المؤسس والرئيس التنفيذي لـ KRONVEX.',
     groups: {
       writing: 'الكتابات',
       reading: 'القراءة',
@@ -96,7 +96,7 @@ export const ar: TranslationSchema = {
     banner2: 'تابعني على X لاستكشاف تحليلات التكنولوجيا المالية والمشتقات والأسواق.',
     whoAmI: {
       title: 'من أنا؟',
-      headlinePrefix: 'خالد ناعمي، مؤسس',
+      headlinePrefix: 'خالد ناعمي، المؤسس والرئيس التنفيذي لـ',
       tagline:
         'أبني تطبيقات متعددة المنصات، وأنظمة استخبارات السوق، وذكاءً اصطناعياً عالي الاعتمادية لحل مشكلات واقعية معقدة.',
       reachMePrefix: 'يمكنك التواصل معي عبر',
@@ -162,7 +162,7 @@ export const ar: TranslationSchema = {
     minRead: 'دقائق قراءة',
     noMatch: 'لا توجد مقالات تطابق بحثك.',
     allArticles: 'جميع المقالات',
-    founderOf: 'مؤسس',
+    founderOf: 'المؤسس والرئيس التنفيذي لـ',
     olderPost: 'المقال الأقدم',
     newerPost: 'المقال الأحدث',
     tagsTitle: 'وسوم المدونة',

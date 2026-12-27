@@ -1,13 +1,13 @@
 ---
 title: About Khalid Naami
-description: Learn about Khalid Naami, Founder of KRONVEX, quantitative finance builder, and AI & data engineer.
+description: Learn about Khalid Naami, Founder & CEO of KRONVEX, quantitative finance builder, and AI & data engineer.
 ---
 
 # About Khalid Naami
 
 Welcome to the digital library and research hub of **Khalid Naami**. 
 
-I am a quantitative analyst and software builder. As the **Founder of [KRONVEX](https://kronvex.org)**, my work bridges complex market microstructure, options theory, AI, and modern data engineering.
+I am a quantitative analyst and software builder. As the **Founder & CEO of [KRONVEX](https://kronvex.org)**, my work bridges complex market microstructure, options theory, AI, and modern data engineering.
 
 ---
 
@@ -44,7 +44,8 @@ If you are interested in collaboration, academic research, or options intelligen
 
 *   **Email**: [research@khalidnaami.com](mailto:research@khalidnaami.com)
 *   **Personal X**: [@khalidnaami0](https://x.com/khalidnaami0)
-*   **KRONVEX**: [kronvex.org](https://kronvex.org) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
+*   **LinkedIn**: [linkedin.com/in/khalid-naami](https://www.linkedin.com/in/khalid-naami/)
+*   **KRONVEX**: [kronvex.org](https://kronvex.org) · [LinkedIn](https://www.linkedin.com/company/kronvex-org/) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
 *   **YouTube**: [Khalid Naami Channel](https://www.youtube.com/@khalid-naami)
 
 For administrative or general inquiries, feel free to contact me via email or my social media profiles.

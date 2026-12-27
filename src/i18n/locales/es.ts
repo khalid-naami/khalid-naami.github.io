@@ -48,7 +48,7 @@ export const es: TranslationSchema = {
   },
   footer: {
     stayInTouch: 'Sigamos en contacto.',
-    copyright: 'Khalid Naami. Fundador de KRONVEX.',
+    copyright: 'Khalid Naami. Fundador y CEO de KRONVEX.',
     groups: {
       writing: 'ESCRITOS',
       reading: 'LECTURAS',
@@ -96,7 +96,7 @@ export const es: TranslationSchema = {
     banner2: 'Sígueme en X para explorar análisis de fintech, derivados y mercados.',
     whoAmI: {
       title: '¿Quién soy?',
-      headlinePrefix: 'Khalid Naami, Fundador de',
+      headlinePrefix: 'Khalid Naami, Fundador y CEO de',
       tagline:
         'Construyendo aplicaciones multiplataforma, inteligencia de mercado e IA de misión crítica para resolver problemas reales complejos.',
       reachMePrefix: 'Puedes contactarme en',
@@ -162,7 +162,7 @@ export const es: TranslationSchema = {
     minRead: 'min de lectura',
     noMatch: 'Ningún artículo coincide con tu filtro.',
     allArticles: 'Todos los artículos',
-    founderOf: 'Fundador de',
+    founderOf: 'Fundador y CEO de',
     olderPost: 'Artículo anterior',
     newerPost: 'Artículo siguiente',
     tagsTitle: 'Etiquetas del blog',

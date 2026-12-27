@@ -9,7 +9,7 @@ export default function BlogAuthorsPage() {
   return (
     <Layout
       title={t.blog.authorTitle}
-      description="Khalid Naami, Founder of KRONVEX — author of quantitative finance, Financial AI, and data engineering articles."
+      description="Khalid Naami, Founder & CEO of KRONVEX — author of quantitative finance, Financial AI, and data engineering articles."
     >
       <main className="max-w-[860px] mx-auto px-4 py-10">
         <h1 className="text-2xl font-bold mb-6">{t.blog.authorTitle}</h1>
@@ -37,6 +37,7 @@ export default function BlogAuthorsPage() {
               <a href="https://github.com/KRONVEX" target="_blank" rel="noopener noreferrer">{t.blog.kronvexGithub}</a>
               <a href="https://github.com/khalid-naami" target="_blank" rel="noopener noreferrer">{t.blog.personalGithub}</a>
               <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer">X (@khalidnaami0)</a>
+              <a href="https://www.linkedin.com/in/khalid-naami/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <Link to="/blog">{t.blog.allCountArticles.replace('{count}', String(blogPosts.length))}</Link>
             </div>
           </div>

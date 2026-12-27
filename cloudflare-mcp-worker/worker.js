@@ -88,7 +88,7 @@ const RESOURCES = [
 const PROMPTS = [
   {
     name: 'khalidnaami_bio_brief',
-    description: 'Generate a concise, verified biography of Khalid Naami, Founder of KRONVEX.',
+    description: 'Generate a concise, verified biography of Khalid Naami, Founder & CEO of KRONVEX.',
     arguments: [{ name: 'focus', description: 'Optional focus (kronvex, quant, education, projects)', required: false }],
   },
   {

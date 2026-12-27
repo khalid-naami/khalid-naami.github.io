@@ -210,7 +210,7 @@ export default function McpPage() {
               dataset: 'profile',
               data: {
                 name: 'Khalid Naami',
-                role: 'Founder of KRONVEX',
+                role: 'Founder & CEO of KRONVEX',
                 location: 'Rabat, Morocco (originally from Laayoune)',
                 counts: {
                   posts: mcpMeta.counts.posts,

@@ -1,6 +1,6 @@
 ---
 title: Experience
-description: "Khalid Naami's career: Founder of KRONVEX, academic researcher, and quantitative analyst."
+description: "Khalid Naami's career: Founder & CEO of KRONVEX, academic researcher, and quantitative analyst."
 sidebar_position: 1
 ---
 

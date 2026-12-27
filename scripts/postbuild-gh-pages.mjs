@@ -14,7 +14,7 @@ const spa404Html = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="content-language" content="en" />
-    <meta name="description" content="Khalid Naami, Founder of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
+    <meta name="description" content="Khalid Naami, Founder & CEO of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
     <meta name="robots" content="noindex" />
     <title>Khalid Naami — Redirecting...</title>
     <script>
@@ -88,18 +88,18 @@ function writeRouteHtml(routePath, { title, description, canonicalUrl, ogType = 
 const STATIC_ROUTES = [
   { path: 'blog', title: 'Blog | Khalid Naami', description: 'Articles on Quantitative Finance, Financial AI, Data Engineering, and Global Macro.' },
   { path: 'blog/tags', title: 'Blog Tags | Khalid Naami', description: 'Browse blog tags on khalidnaami.com.' },
-  { path: 'blog/authors', title: 'Authors | Khalid Naami', description: 'Khalid Naami, Founder of KRONVEX.' },
+  { path: 'blog/authors', title: 'Authors | Khalid Naami', description: 'Khalid Naami, Founder & CEO of KRONVEX.' },
   { path: 'books/to-read', title: 'Books To Read | Khalid Naami', description: 'Reading list across quantitative finance, macroeconomics, and engineering.' },
-  { path: 'books/already-read', title: 'Books Already Read | Khalid Naami', description: 'Books read by Khalid Naami, Founder of KRONVEX: business, technology, investing, and strategy titles.' },
-  { path: 'media/interviews', title: 'Interviews | Khalid Naami', description: 'Interviews with Khalid Naami, Founder of KRONVEX, on quantitative finance, financial AI, and building products.' },
+  { path: 'books/already-read', title: 'Books Already Read | Khalid Naami', description: 'Books read by Khalid Naami, Founder & CEO of KRONVEX: business, technology, investing, and strategy titles.' },
+  { path: 'media/interviews', title: 'Interviews | Khalid Naami', description: 'Interviews with Khalid Naami, Founder & CEO of KRONVEX, on quantitative finance, financial AI, and building products.' },
   { path: 'media/news-mentions', title: 'News Mentions | Khalid Naami', description: 'News coverage and press mentions of Khalid Naami and KRONVEX, collected in one place.' },
-  { path: 'media/podcasts', title: 'Podcasts | Khalid Naami', description: 'Podcast appearances by Khalid Naami, Founder of KRONVEX, on finance, AI, and engineering.' },
+  { path: 'media/podcasts', title: 'Podcasts | Khalid Naami', description: 'Podcast appearances by Khalid Naami, Founder & CEO of KRONVEX, on finance, AI, and engineering.' },
   { path: 'media/product-videos', title: 'Product Videos | Khalid Naami', description: 'Product walkthroughs and demo videos from KRONVEX, covering apps, market intelligence, and AI tooling.' },
   { path: 'media/webinars', title: 'Webinars | Khalid Naami', description: 'Technical webinars and live sessions by Khalid Naami on quantitative finance and data engineering.' },
   { path: 'resume/experience', title: 'Experience | Khalid Naami', description: 'Career and founding journey of Khalid Naami at KRONVEX, from analyst to systems architect and founder.' },
   { path: 'resume/education', title: 'Education | Khalid Naami', description: 'Academic background in Business Administration, Macroeconomics, and Data Science.' },
   { path: 'resume/articles', title: 'Articles | Khalid Naami', description: 'Selected publications and research articles by Khalid Naami on finance, macroeconomics, and AI.' },
-  { path: 'about', title: 'About Khalid Naami | Founder of KRONVEX', description: 'Learn about Khalid Naami, Founder of KRONVEX: background, mission, and the work behind the research.' },
+  { path: 'about', title: 'About Khalid Naami | Founder & CEO of KRONVEX', description: 'Learn about Khalid Naami, Founder & CEO of KRONVEX: background, mission, and the work behind the research.' },
   { path: 'contact', title: 'Contact | Khalid Naami', description: 'Get in touch with Khalid Naami and KRONVEX for research, collaboration, and press inquiries.' },
   { path: 'privacy', title: 'Privacy Policy | Khalid Naami', description: 'Zero-tracking privacy policy for khalidnaami.com: no ads, no analytics, and no third-party trackers.' },
   { path: 'terms', title: 'Terms of Service | Khalid Naami', description: 'Terms of service for khalidnaami.com, covering content use, intellectual property, and liability.' },
@@ -139,7 +139,7 @@ const EXPLORE = [
 ];
 const exploreHtml =
   '<nav aria-label="Explore khalidnaami.com"><h2>Explore khalidnaami.com</h2>' +
-  '<p>Khalid Naami is the Founder of KRONVEX. This personal site collects research and analysis on quantitative finance, global macroeconomics, and AI and data engineering, together with a reading list, media appearances, a resume, and a local AI research assistant.</p><ul>' +
+  '<p>Khalid Naami is the Founder & CEO of KRONVEX. This personal site collects research and analysis on quantitative finance, global macroeconomics, and AI and data engineering, together with a reading list, media appearances, a resume, and a local AI research assistant.</p><ul>' +
   EXPLORE.map(([h, t]) => '<li><a href="' + h + '">' + t + '</a></li>').join('') + '</ul></nav>';
 const tagSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const tagMap = new Map();
@@ -206,7 +206,7 @@ for (const [s, v] of tagMap) {
 const redirectStub = (target) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" />
     <meta http-equiv="content-language" content="en" />
-    <meta name="description" content="Khalid Naami, Founder of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
+    <meta name="description" content="Khalid Naami, Founder & CEO of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
     <meta name="robots" content="noindex" />
 <title>Redirecting | Khalid Naami</title>
 <meta name="robots" content="noindex, follow" />
@@ -249,7 +249,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
     <title><![CDATA[Khalid Naami]]></title>
     <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <link>${SITE_URL}</link>
-    <description><![CDATA[Founder of KRONVEX. Quantitative Finance, Financial AI & Data Engineering.]]></description>
+    <description><![CDATA[Founder & CEO of KRONVEX. Quantitative Finance, Financial AI & Data Engineering.]]></description>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <language>en</language>
 ${rssItems}
@@ -289,7 +289,7 @@ const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 fs.writeFileSync(path.join(distDir, 'sitemap-index.xml'), sitemapIndexXml, 'utf-8');
 
 // 7. Generate dist/blog/llms.txt
-const blogLlms = `# KRONVEX & Khalid Naami\nFounder of KRONVEX (https://kronvex.org): Khalid Naami\n\n# Blog Posts\n\n${blogPosts
+const blogLlms = `# KRONVEX & Khalid Naami\nFounder & CEO of KRONVEX (https://kronvex.org): Khalid Naami\n\n# Blog Posts\n\n${blogPosts
   .map((p) => `- [${p.title}](${SITE_URL}${p.url})`)
   .join('\n')}\n`;
 fs.writeFileSync(path.join(buildBlogDir, 'llms.txt'), blogLlms, 'utf-8');

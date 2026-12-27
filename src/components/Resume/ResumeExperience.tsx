@@ -4,7 +4,7 @@ import ExperienceList from "../General/ExperienceList";
 const data = [
 	{
 		company: "KRONVEX",
-		title: "Founder",
+		title: "Founder & CEO",
 		link: "https://kronvex.org",
 		daterange: "2026 - Present",
 		summary: `

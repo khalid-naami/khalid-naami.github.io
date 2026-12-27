@@ -71,7 +71,7 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
  ◥██▄  ◥◆◤   ▄██◤   ██║  ██╗ ██║  ██║ ██║  ██║ ███████╗ ██║ ██████╔╝    ██║ ╚████║ ██║  ██║ ██║  ██║ ██║ ╚═╝ ██║ ██║
    ◥██████████◤     ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚══════╝ ╚═╝ ╚═════╝     ╚═╝  ╚═══╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝     ╚═╝ ╚═╝
 
-  ◈ KHALID NAAMI · Founder of KRONVEX · Quantitative Finance · AI & Systems
+  ◈ KHALID NAAMI · Founder & CEO of KRONVEX · Quantitative Finance · AI & Systems
     "He who owns the data, owns the market."
 
   Explore khalidnaami.com from your terminal:

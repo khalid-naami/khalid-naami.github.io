@@ -3,7 +3,7 @@
   "private": true,
   "version": "8.0.0",
   "type": "module",
-  "description": "Personal website and research archive of Khalid Naami, Founder of KRONVEX — built with Vite 8, React 19 & Tailwind CSS v4",
+  "description": "Personal website and research archive of Khalid Naami, Founder & CEO of KRONVEX — built with Vite 8, React 19 & Tailwind CSS v4",
   "scripts": {
     "dev": "node scripts/build-content.mjs && node scripts/generate-mcp-data.mjs && vite",
     "start": "node scripts/build-content.mjs && node scripts/generate-mcp-data.mjs && vite",

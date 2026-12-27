@@ -28,7 +28,7 @@ function WhoAmI({ level = 2 }) {
             <img
               className="rounded-xl w-[220px] h-[300px] object-cover"
               src="/img/khalid_profile.webp"
-              alt="Khalid Naami - Founder of KRONVEX"
+              alt="Khalid Naami - Founder & CEO of KRONVEX"
               width={220}
               height={300}
               style={{ aspectRatio: '220/300' }}
@@ -65,7 +65,7 @@ function WhoAmI({ level = 2 }) {
         <img
           className="rounded-xl max-h-[300px] w-[220px] object-cover shadow-lg"
           src="/img/khalid_profile.webp"
-          alt="Khalid Naami - Founder of KRONVEX"
+          alt="Khalid Naami - Founder & CEO of KRONVEX"
           width={220}
           height={300}
           style={{ aspectRatio: '220/300' }}

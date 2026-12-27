@@ -31,6 +31,7 @@
   <img src="https://img.shields.io/badge/Search-Algolia%20DocSearch%20%2B%20Multi--RSS-3b82f6?style=flat-square" alt="Algolia & Multi-RSS" />
   <img src="https://img.shields.io/badge/Styling-Tailwind%20CSS%20%2B%20KaTeX%20LaTeX-14b8a6?style=flat-square" alt="Tailwind CSS + KaTeX" />
   <a href="https://x.com/khalidnaami0"><img src="https://img.shields.io/badge/X%20(Twitter)-%40khalidnaami0-000000?style=flat-square&logo=x&logoColor=white" alt="@khalidnaami0" /></a>
+  <a href="https://www.linkedin.com/in/khalid-naami/"><img src="https://img.shields.io/badge/LinkedIn-Khalid%20Naami-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://kronvex.org"><img src="https://img.shields.io/badge/KRONVEX-kronvex.org-1d4ed8?style=flat-square" alt="KRONVEX" /></a>
 </p>
 
@@ -38,7 +39,7 @@
 
 ## ✍️ About This Website & Analytical Focus
 
-**[khalidnaami.com](https://khalidnaami.com)** is the personal website of **Khalid Naami** — Founder of **[KRONVEX](https://kronvex.org)**.
+**[khalidnaami.com](https://khalidnaami.com)** is the personal website of **Khalid Naami** — Founder & CEO of **[KRONVEX](https://kronvex.org)**.
 
 I use this website primarily to write and share my independent analyses, research essays, and notes across the subjects I study and work on, alongside a few interactive tools I built to help readers explore and query my articles.
 
@@ -266,7 +267,8 @@ Then open [`/chat`](https://khalidnaami.com/chat), click **"Index my blog"**, an
 
 - **Personal Website**: [https://khalidnaami.com](https://khalidnaami.com)
 - **Personal X (Twitter)**: [@khalidnaami0](https://x.com/khalidnaami0)
-- **KRONVEX**: [kronvex.org](https://kronvex.org) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
+- **LinkedIn**: [linkedin.com/in/khalid-naami](https://www.linkedin.com/in/khalid-naami/)
+- **KRONVEX**: [kronvex.org](https://kronvex.org) · [LinkedIn](https://www.linkedin.com/company/kronvex-org/) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
 - **GitHub**: [github.com/khalid-naami](https://github.com/khalid-naami)
 - **Schedule a Call**: [cal.com/khnaami](https://cal.com/khnaami)
 - **Email**: [research@khalidnaami.com](mailto:research@khalidnaami.com)

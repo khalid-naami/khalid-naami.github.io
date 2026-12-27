@@ -7,7 +7,7 @@
   "description": "Official read-only Model Context Protocol server for khalidnaami.com — query quantitative finance & AI blog articles, 200+ curated books, resume, projects, and KRONVEX profile with minimal token usage.",
   "provider": {
     "person": "Khalid Naami",
-    "role": "Founder of KRONVEX",
+    "role": "Founder & CEO of KRONVEX",
     "url": "https://khalidnaami.com",
     "documentationUrl": "https://khalidnaami.com/mcp/",
     "organizationUrl": "https://kronvex.org",
@@ -27,8 +27,8 @@
     "stdio": {
       "downloadUrl": "https://khalidnaami.com/mcp/khalidnaami-mcp.mjs",
       "runtime": "node >= 18 (0 dependencies)",
-      "sha256": "96d312a9d9d5ef29f3e3016e8df55529210ffeed11be41ee0c5f3fc40a63adc4",
-      "bytes": 26191,
+      "sha256": "7ba93f06ebcc4783cd1b7c5a60f7fa6d13b6a22f1d7aa3d9f659cd155e5b06c5",
+      "bytes": 26197,
       "command": "node",
       "args": [
         "khalidnaami-mcp.mjs"

@@ -50,7 +50,7 @@ const SECTIONS: Record<string, { headingKey: keyof TranslationSchema['docs']; it
         path: '/media/interviews',
         labelKey: 'interviews',
         titleKey: 'interviews',
-        description: 'Interviews featuring Khalid Naami, Founder of KRONVEX.',
+        description: 'Interviews featuring Khalid Naami, Founder & CEO of KRONVEX.',
         component: <MediaInterviews />,
       },
       {
@@ -90,7 +90,7 @@ const SECTIONS: Record<string, { headingKey: keyof TranslationSchema['docs']; it
         path: '/resume/experience',
         labelKey: 'experience',
         titleKey: 'experienceTitle',
-        description: 'Khalid Naami career: Founder of KRONVEX, quantitative analyst, and systems architect.',
+        description: 'Khalid Naami career: Founder & CEO of KRONVEX, quantitative analyst, and systems architect.',
         component: <ResumeExperience />,
       },
       {

@@ -48,7 +48,7 @@ export const zhCN: TranslationSchema = {
   },
   footer: {
     stayInTouch: '保持联系。',
-    copyright: 'Khalid Naami. KRONVEX 创始人。',
+    copyright: 'Khalid Naami. KRONVEX 创始人兼首席执行官。',
     groups: {
       writing: '写作',
       reading: '阅读',
@@ -96,7 +96,7 @@ export const zhCN: TranslationSchema = {
     banner2: '在 X 上关注我，探索金融科技、衍生品与市场分析洞察。',
     whoAmI: {
       title: '关于我',
-      headlinePrefix: 'Khalid Naami，创始人 —',
+      headlinePrefix: 'Khalid Naami，创始人兼 CEO —',
       tagline:
         '构建跨平台应用、市场情报系统与关键任务型人工智能，以解决复杂的现实世界难题。',
       reachMePrefix: '你可以在',
@@ -162,7 +162,7 @@ export const zhCN: TranslationSchema = {
     minRead: '分钟阅读',
     noMatch: '没有符合筛选条件的文章。',
     allArticles: '全部文章',
-    founderOf: '创始人 —',
+    founderOf: '创始人兼 CEO —',
     olderPost: '上一篇',
     newerPost: '下一篇',
     tagsTitle: '博客标签',

@@ -64,7 +64,7 @@ export default function BlogListPage() {
   return (
     <Layout
       title="Blog"
-      description="Articles on Quantitative Finance, Python & C++ engineering, Financial AI, and Global Macro by Khalid Naami, Founder of KRONVEX."
+      description="Articles on Quantitative Finance, Python & C++ engineering, Financial AI, and Global Macro by Khalid Naami, Founder & CEO of KRONVEX."
     >
       <main className="max-w-[960px] mx-auto px-4 py-10">
         <div className="mb-8">

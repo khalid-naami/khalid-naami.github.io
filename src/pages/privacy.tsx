@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
             <section className="margin-bottom--lg">
               <h2>1. Introduction</h2>
               <p>
-                Welcome to the personal website of <strong>Khalid Naami</strong> (Founder of KRONVEX). 
+                Welcome to the personal website of <strong>Khalid Naami</strong> (Founder & CEO of KRONVEX). 
                 Your privacy is of paramount importance to us. This Privacy Policy outlines the types of personal information 
                 that is received, collected, and processed, and how we protect your data in compliance with global standards, 
                 including the General Data Protection Regulation (GDPR), the Brazilian General Data Protection Law (LGPD), and the Children's Online Privacy Protection Act (COPPA).
@@ -122,6 +122,7 @@ export default function PrivacyPolicy() {
               <ul>
                 <li>Email: <a href="mailto:research@khalidnaami.com">research@khalidnaami.com</a></li>
                 <li>X (Twitter): <a href="https://x.com/khalidnaami0" target="_blank" rel="noopener noreferrer">x.com/khalidnaami0</a></li>
+                <li>LinkedIn: <a href="https://www.linkedin.com/in/khalid-naami/" target="_blank" rel="noopener noreferrer">linkedin.com/in/khalid-naami</a></li>
               </ul>
             </section>
           </div>

@@ -7,7 +7,7 @@ description: Read the Terms of Service for Khalid Naami's Personal Website and p
 
 *Last Updated: July 24, 2026*
 
-Welcome to the personal website of **Khalid Naami** (Founder of KRONVEX). By accessing or using this website (referred to as the "Site"), you agree to be bound by these Terms of Service (referred to as the "Terms"). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately.
+Welcome to the personal website of **Khalid Naami** (Founder & CEO of KRONVEX). By accessing or using this website (referred to as the "Site"), you agree to be bound by these Terms of Service (referred to as the "Terms"). If you do not agree with any part of these Terms, you must discontinue your use of the Site immediately.
 
 ---
 
@@ -57,3 +57,4 @@ These Terms shall be governed by and construed in accordance with the laws of th
 If you have any questions regarding these Terms, please contact us via our official email or social media channels:
 *   Email: [research@khalidnaami.com](mailto:research@khalidnaami.com)
 *   X (Twitter): [x.com/khalidnaami0](https://x.com/khalidnaami0)
+*   LinkedIn: [linkedin.com/in/khalid-naami](https://www.linkedin.com/in/khalid-naami/)
