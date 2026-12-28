@@ -10,15 +10,16 @@
 - **Location Status:** Based in Rabat, Morocco. Originally from Laayoune.
 
 ## KRONVEX (Company)
-- **What is it?** KRONVEX builds cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
+- **What is it?** KRONVEX is the parent deep-tech company building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
 - **Founder & CEO:** Khalid Naami.
-- **Website:** https://kronvex.org · **LinkedIn:** https://www.linkedin.com/company/kronvex-org/ · **GitHub:** https://github.com/KRONVEX · **Email:** research@kronvex.org
-- **Three Pillars:** Cross-Platform Apps (Web, Windows, Android, Edge), Market Intelligence (Quant Pipelines, Macro Signals, Risk), and Mission-Critical AI (Local-First Models, Verified Agents, AI Skills).
-- **Ecosystem & Products:** Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner, Local-First WebGPU/GGUF Models, AI Skills Hub, KRONVEX AI for Beginners, Official MCP Server (`mcp.kronvex.org`), `kronvex` CLI, and Public REST API (`api.kronvex.org`).
+- **Website:** https://kronvex.org · **Flagship Product:** Dashboard Options v3 (`dashboardoptions.com` — domain reserved, pending cloud deployment) · **LinkedIn:** https://www.linkedin.com/company/kronvex-org/ · **GitHub:** https://github.com/KRONVEX · **Email:** research@kronvex.org
+- **Three Pillars:** Cross-Platform Apps (Web, Windows, Android, Edge), Market Intelligence (Dashboard Options v3, Rust & Go Quant Pipelines, Macro Signals, Risk), and Mission-Critical AI (Mr. Shark Deterministic AI, Local-First Models, Verified Agents, 12 Published AI Skills).
+- **Ecosystem & Products:** Dashboard Options v3 (Flagship 32-module Rust/Go Options Terminal), Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner, Local-First WebGPU/GGUF Models, AI Skills Hub, KRONVEX AI for Beginners, Official MCP Server (`mcp.kronvex.org`), `kronvex` CLI, and Public REST API (`api.kronvex.org`).
 
 ## Key Projects & Contributions
 | Project Name | Description | Technologies |
 |--------------|-------------|--------------|
+| **Dashboard Options v3** | KRONVEX's flagship 32-module institutional options & quant SaaS terminal (US & Crypto Dealer GEX, 3D GEX/IV surfaces, Middle East geopolitics, zero-LLM-cost Mr. Shark AI, Code-Mode MCP `-98.6%` tokens, 6 languages with Arabic RTL). Built 32/32 complete locally; preparing for cloud launch. | Rust 1.90, Go 1.26, React 19, TypeScript, TimescaleDB |
 | **Seasonality-data** | Analyzes market seasonality and historical price data for predictive insights. | Python, Streamlit, Pandas |
 | **Black-Scholes-Option**| Educational and practical implementation explaining the options Greeks. | Python, Quant Finance |
 | **Financial-Dashboard** | A consolidated ecosystem of web applications for investment management. | JavaScript, Python, React |
@@ -27,9 +28,9 @@
 ## Professional Journey & Timeline
 - **2022:** Recognized the revolutionary potential of AI in fintech.
 - **2023:** Completed advanced studies in **Business Administration** and **Global Macroeconomics**. Specialized in Python and JavaScript development.
-- **2024:** Finalized remote certifications in **Data Science** and **Programming** from American and Canadian institutes. Began building quantitative options-analytics software.
-- **2025:** Concluded major testing phases for his financial platform.
-- **2026:** Founded **KRONVEX** (https://kronvex.org).
+- **2024 – Present:** Pursuing remote specializations in **Advanced Software Technology** (USA) and **Big Data Science** (Canada), while independently building quantitative options-analytics software.
+- **2025:** Concluded major testing phases for his financial analytics workspace (`Financial-Dashboard`).
+- **2026:** Founded **KRONVEX** (https://kronvex.org) as parent company and completed local engineering of its flagship commercial SaaS platform **Dashboard Options v3** (`dashboardoptions.com` — domain reserved, pending cloud launch).
 
 ## Official Links
 - [Website](https://khalidnaami.com)

@@ -147,7 +147,7 @@ export const en: TranslationSchema = {
         y2025After: ', unifying multiple investment analytics apps into one open-source workspace.',
         y2026aBefore: 'Founded',
         y2026aAfter:
-          '— building cross-platform apps, market intelligence, local-first WebGPU/GGUF AI models, AI Skills, MCP server, CLI, and Open API.',
+          'as the parent company — shipping flagship Dashboard Options v3 (32-module Rust & Go options intelligence terminal with Mr. Shark AI & Code-Mode MCP), cross-platform apps, local-first WebGPU/GGUF AI models, 12 AI Skills, MCP server, CLI, and Open API.',
         y2026b:
           'Continuously studying, building, and shipping open-source AI and quantitative systems with zero bloat.',
       },

@@ -8,8 +8,9 @@ const data = [
 		link: "https://kronvex.org",
 		daterange: "2026 - Present",
 		summary: `
-- Founded **KRONVEX** ([kronvex.org](https://kronvex.org)), building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
-- Architecting the three core KRONVEX pillars: **Cross-Platform Apps** (Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner), **Market Intelligence** (quantitative pipelines, volatility surfaces, macro signals), and **Mission-Critical AI** (local-first WebGPU/ONNX & GGUF models, verified agents, AI Skills Hub).
+- Founded **KRONVEX** ([kronvex.org](https://kronvex.org)), the parent deep-tech company building cross-platform apps, market intelligence, and mission-critical AI to solve complex real-world problems.
+- Architected KRONVEX's flagship commercial product, **Dashboard Options v3** (\`dashboardoptions.com\` — domain reserved; 32/32 modules built complete locally, pending cloud launch) — a 32-module institutional options & quantitative SaaS terminal built in **Rust 1.90, Go 1.26, and React 19** featuring US & Crypto Dealer GEX, 3D GEX/IV surfaces, Middle East geopolitical contagion mapping, zero-LLM-cost deterministic **Mr. Shark AI**, Code-Mode MCP (\`-98.6%\` tokens), and 6-language RTL support.
+- Leading KRONVEX's three core pillars: **Cross-Platform Apps** (Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner), **Market Intelligence** (Dashboard Options v3, quantitative pipelines, volatility surfaces, macro signals), and **Mission-Critical AI** (local-first WebGPU/ONNX & GGUF models, verified agents, 12 published AI Skills).
 - Shipping open-source developer infrastructure: the official Code-Mode **KRONVEX MCP Server** (\`mcp.kronvex.org\`), zero-dependency **KRONVEX OS CLI**, public **OpenAPI 3.1 REST API** (\`api.kronvex.org\`), **KRONVEX AI for Beginners**, and 7 production Golden Templates.
 		`,
 	},

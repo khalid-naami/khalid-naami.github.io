@@ -25,7 +25,7 @@ At **[KRONVEX](https://kronvex.org)**, we engineer software across three core pi
 High-throughput native and web applications engineered on shared type-safe cores (TypeScript, React, Flutter, Rust) with zero-bloat performance across Web, Windows, Android, and Edge — including **Kronvex Pulse Desktop**, **Kronvex Sentinel Mobile**, and **Kronvex AI Runner**.
 
 ### 2. Market Intelligence & Quantitative Finance
-Real-time quantitative analytics, options flow telemetry (**Gamma Exposure, Vanna, Charm, IV Surfaces**), and macroeconomic data pipelines engineered to distill noise into actionable signal using Python, Polars, NumPy, Numba, FastAPI, and C++.
+Led by our flagship commercial product, **Dashboard Options v3** (`dashboardoptions.com` — domain reserved; 32/32 modules built complete locally, pending cloud production launch) — a 32-module institutional options & quantitative intelligence SaaS terminal engineered in **Rust 1.90, Go 1.26, and React 19 / TypeScript**, unifying real-time US & Crypto Options Dealer GEX/Greeks (**Delta, Gamma, Vanna, Charm**), interactive 3D GEX & IV surfaces, Middle East & Strait of Hormuz geopolitical risk contagion, zero-LLM-cost deterministic AI (**Mr. Shark**), and Code-Mode MCP (`-98.6%` tokens) in 6 languages including Arabic RTL — alongside quantitative research pipelines in Python, Polars, NumPy, and Numba.
 
 ### 3. Mission-Critical & Local-First AI
 Specialized local-first neural models (**WebGPU/ONNX & GGUF**), deterministic agent workflows, reusable **AI Agent Skills (`SKILL.md`)**, and open-source developer infrastructure including the **KRONVEX MCP Server** (`mcp.kronvex.org`), **KRONVEX OS CLI**, **KRONVEX Open API** (`api.kronvex.org`), and **KRONVEX AI for Beginners**.
