@@ -63,13 +63,13 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   repl: {
     label: 'Interactive REPL',
     command: 'khalidnaami',
-    output: `   ◢██████████◣
- ◢██▀  ◢◈◣   ▀██◣   ██╗  ██╗ ██╗  ██╗  █████╗  ██╗      ██╗ ██████╗     ███╗   ██╗  █████╗   █████╗  ███╗   ███╗ ██╗
-██  ██◢◤ ██◣  ██    ██║ ██╔╝ ██║  ██║ ██╔══██╗ ██║      ██║ ██╔══██╗    ████╗  ██║ ██╔══██╗ ██╔══██╗ ████╗ ████║ ██║
-██  ███  ██◥◣ ██    █████╔╝  ███████║ ███████║ ██║      ██║ ██║  ██║    ██╔██╗ ██║ ███████║ ███████║ ██╔████╔██║ ██║
-██  ██◥◣ ██ ████    ██╔═██╗  ██╔══██║ ██╔══██║ ██║      ██║ ██║  ██║    ██║╚██╗██║ ██╔══██║ ██╔══██║ ██║╚██╔╝██║ ██║
- ◥██▄  ◥◆◤   ▄██◤   ██║  ██╗ ██║  ██║ ██║  ██║ ███████╗ ██║ ██████╔╝    ██║ ╚████║ ██║  ██║ ██║  ██║ ██║ ╚═╝ ██║ ██║
-   ◥██████████◤     ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚══════╝ ╚═╝ ╚═════╝     ╚═╝  ╚═══╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝     ╚═╝ ╚═╝
+    output: `     ◢██████████◣
+   ◢██▀  ◢◈◣   ▀██◣     ██╗  ██╗ ██╗  ██╗  █████╗  ██╗      ██╗ ██████╗     ███╗   ██╗  █████╗   █████╗  ███╗   ███╗ ██╗
+  ██  ██◢◤ ██◣  ██      ██║ ██╔╝ ██║  ██║ ██╔══██╗ ██║      ██║ ██╔══██╗    ████╗  ██║ ██╔══██╗ ██╔══██╗ ████╗ ████║ ██║
+  ██  ███  ██◥◣ ██      █████╔╝  ███████║ ███████║ ██║      ██║ ██║  ██║    ██╔██╗ ██║ ███████║ ███████║ ██╔████╔██║ ██║
+  ██  ██◥◣ ██ ████      ██╔═██╗  ██╔══██║ ██╔══██║ ██║      ██║ ██║  ██║    ██║╚██╗██║ ██╔══██║ ██╔══██║ ██║╚██╔╝██║ ██║
+   ◥██▄  ◥◆◤   ▄██◤     ██║  ██╗ ██║  ██║ ██║  ██║ ███████╗ ██║ ██████╔╝    ██║ ╚████║ ██║  ██║ ██║  ██║ ██║ ╚═╝ ██║ ██║
+     ◥██████████◤       ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚══════╝ ╚═╝ ╚═════╝     ╚═╝  ╚═══╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═╝     ╚═╝ ╚═╝
 
   ◈ KHALID NAAMI · Founder & CEO of KRONVEX · Quantitative Finance · AI & Systems
     "He who owns the data, owns the market."
@@ -82,7 +82,11 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   ╭────────────────────────────────────────────────────────────────────────────╮
   │ ● khalidnaami.com · 26 Articles · 200 Books · Zoro AI · Mewtwo Game · MCP  │
   ╰────────────────────────────────────────────────────────────────────────────╯
-  ~/projects (khalidnaami v2.1.0)  ·  mcp.khalidnaami.com/mcp (read-only)  ·  theme:quant
+
+  Workspace: ~/projects   │   v2.1.0   │   mcp.khalidnaami.com/mcp   │   theme:quant
+
+  ────────────────────────────────────────────────────────────────────────────
+  ~/projects (khalidnaami v2.1.0)   ·   mcp.khalidnaami.com/mcp (read-only)   ·   theme:quant
   ❯ `,
   },
   zoro: {
@@ -100,7 +104,9 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
     [1] Polars in Fintech: Next-Gen High-Performance DataFrames (blog)
         https://khalidnaami.com/blog/polars-fintech-high-performance-data-frames/
     [2] Quant & Full-Stack Systems Architect (experience)
-        https://khalidnaami.com/resume/experience/`,
+        https://khalidnaami.com/resume/experience/
+
+  ◈ Full interactive RAG chat: https://khalidnaami.com/chat/`,
   },
   graph: {
     label: 'graph (/intelligence)',
@@ -110,14 +116,18 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   ╰────────────────────────────────────────────────────────────────────────────╯
 
   ◈ Top Research Clusters
-    quantitative-finance       ████████████████████████ 11 articles
-    python                     ██████████████████       8 articles
-    macroeconomics             ██████████████           6 articles
-    ai                         ██████████               5 articles
+    Science & Technology       ████████████████████████ 15 articles
+    Global Economy             ██████████████████       11 articles
+    Global Macro               ██████████████████       11 articles
+    Credit Markets             █████████████            8 articles
+    Shadow Banking             █████████████            8 articles
+    Python                     ███████████              7 articles
 
   ◈ Strongest Topic Co-Occurrences
-    ◈ python ↔ quantitative-finance (6 shared articles)
-    ◈ bond-yields ↔ macroeconomics (4 shared articles)`,
+    ◈ Global Economy ↔ Global Macro (11 shared articles)
+    ◈ Credit Markets ↔ Global Economy (8 shared articles)
+
+  ◈ Inspect a cluster: khalidnaami graph python  ·  Web D3 Graph: https://khalidnaami.com/intelligence/`,
   },
   blog: {
     label: 'blog (26)',
@@ -126,13 +136,13 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   │ ◈ Research Blog  26 published articles  (118ms MCP)                        │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
-  ┌────┬────────────┬───────────────────────┬──────────────────────────────────────────────────┐
-  │ #  │ DATE       │ TAGS                  │ TITLE                                            │
-  ├────┼────────────┼───────────────────────┼──────────────────────────────────────────────────┤
-  │ 1  │ 2026-04-06 │ quant, data           │ Polars in Fintech: Next-Gen High-Performance…    │
-  │ 2  │ 2026-03-22 │ python, numba         │ Numba & Python for High-Speed Data Analysis      │
-  │ 3  │ 2026-03-08 │ macro, bonds          │ Repo Fails, Collateral Chains & Bond Yields      │
-  └────┴────────────┴───────────────────────┴──────────────────────────────────────────────────┘
+  ┌────┬────────────┬────────────────────────────────┬──────────────────────────────────────────────────┐
+  │ #  │ DATE       │ TAGS                           │ TITLE                                            │
+  ├────┼────────────┼────────────────────────────────┼──────────────────────────────────────────────────┤
+  │ 1  │ 2026-07-06 │ Global Economy, Credit Markets │ Bond Yields Rise: Why the Fed Is Making a Mista… │
+  │ 2  │ 2026-07-06 │ Global Economy, Credit Markets │ The Credit Cycle: Where Are We in the Downswing? │
+  │ 3  │ 2026-07-06 │ Global Economy, Credit Markets │ ECB Policy Mistake: Why European Banks Buy Safe… │
+  └────┴────────────┴────────────────────────────────┴──────────────────────────────────────────────────┘
 
   ◈ Read: khalidnaami blog read 1  ·  Tags: blog tags  ·  Stats: blog stats`,
   },
@@ -140,39 +150,35 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
     label: 'books (200)',
     command: 'khalidnaami books search taleb',
     output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Curated Books Library  Search "taleb" (4 matches)                        │
+  │ ◈ Curated Books Library  Search "taleb" (3)  (112ms MCP)                   │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
-  ┌────┬─────────┬───────────────────────────────────────────┬──────────────────────┐
-  │ #  │ STATUS  │ TITLE                                     │ AUTHOR               │
-  ├────┼─────────┼───────────────────────────────────────────┼──────────────────────┤
-  │ 1  │ READ    │ Antifragile                               │ Nassim Nicholas Taleb│
-  │ 2  │ READ    │ The Black Swan                            │ Nassim Nicholas Taleb│
-  │ 3  │ READ    │ Fooled by Randomness                      │ Nassim Nicholas Taleb│
-  │ 4  │ TO-READ │ Dynamic Hedging                           │ Nassim Nicholas Taleb│
-  └────┴─────────┴───────────────────────────────────────────┴──────────────────────┘`,
+  ┌────┬─────────┬────────────────────────────────────────────┬───────────────────────┐
+  │ #  │ STATUS  │ TITLE                                      │ AUTHOR                │
+  ├────┼─────────┼────────────────────────────────────────────┼───────────────────────┤
+  │ 1  │ READ    │ Skin in the Game: Hidden Asymmetries in D… │ Nassim Nicholas Taleb │
+  │ 2  │ READ    │ The Black Swan: The Impact of the Highly … │ Nassim Nicholas Taleb │
+  │ 3  │ TO-READ │ Fooled by Randomness: The Hidden Role of … │ Nassim Nicholas Taleb │
+  └────┴─────────┴────────────────────────────────────────────┴───────────────────────┘`,
   },
   game: {
     label: 'game (Mewtwo)',
     command: 'khalidnaami game',
-    output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Mewtwo Pokéball Collector  Score: 180 · Best: 320 · Wave 2 (♥♥♥ · x3)    │
-  ╰────────────────────────────────────────────────────────────────────────────╯
-  ┌────────────────────────────────────────────┐
-  │           ◉                    ★           │
-  │                         ✖                  │
-  │     ◉                                      │
-  │                                  ◉         │
-  │                  ◢M◣                       │
-  └────────────────────────────────────────────┘
-  ◉ Pokéball (+10)  ★ Master Ball (+50)  ✖ Shadow Orb (-1 ♥)
-  Controls: ← / → or A / D to guide Mewtwo · Q to quit · khalidnaami.com/game`,
+    output: `  ◈ MEWTWO POKÉBALL COLLECTOR   SCORE:180   WAVE:2   x3   ♥♥♥   [←/→ · A/D · Q]
+  ╔════════════════════════════════════════════════╗
+  ║   ·       ◉                    ★       ·       ║
+  ║                     ·   ✖                      ║
+  ║     ◉                           ·              ║
+  ║           ·                      ◉             ║
+  ║                     ◢M◣                        ║
+  ╚════════════════════════════════════════════════╝
+  ◉ Pokéball (+10)   ★ Master Ball (+50)   ✖ Shadow Orb (-1 ♥)   BEST: 320`,
   },
   greeks: {
     label: 'greeks (BSM)',
     command: 'khalidnaami greeks 100 105 30 25 4.5',
     output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Black-Scholes Options Greeks  S=100 · K=105 · T=30d · IV=25% (offline)   │
+  │ ◈ Black-Scholes Options Greeks  S=100 · K=105 · T=30d · I…  (100% offline) │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
   ┌───────────────────┬─────────┬─────────┐
@@ -186,13 +192,15 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   │ Rho (ρ / 1% r)    │ 0.0218  │ -0.0642 │
   │ Vanna (∂Δ/∂σ)     │ 0.8899  │ 0.8899  │
   │ Charm (∂Δ/∂t day) │ -0.0043 │ -0.0043 │
-  └───────────────────┴─────────┴─────────┘`,
+  └───────────────────┴─────────┴─────────┘
+
+  d1 = -0.5933  ·  d2 = -0.665  ·  Project: github.com/khalid-naami/black-scholes-option`,
   },
   kelly: {
     label: 'kelly (Sizing)',
     command: 'khalidnaami kelly 55 1.8 --bankroll 10000',
     output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ Kelly Criterion Sizing  Win=55% · Payoff=1.8:1 · $10,000 (POSITIVE EDGE) │
+  │ ◈ Kelly Criterion Sizing  Win=55% · Payoff=1.8:1 · $10,0…  (POSITIVE EDGE) │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
   ┌───────────────────────┬──────────┬────────────┬─────────────────────────────────────────┐
@@ -201,13 +209,16 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
   │ Full Kelly (1.0x)     │ 30%      │ $3,000     │ Max log-growth · high volatility        │
   │ Half Kelly (0.5x)     │ 15%      │ $1,500     │ 75% growth · 50% variance (recommended) │
   │ Quarter Kelly (0.25x) │ 7.5%     │ $750       │ Institutional drawdown protection       │
-  └───────────────────────┴──────────┴────────────┴─────────────────────────────────────────┘`,
+  └───────────────────────┴──────────┴────────────┴─────────────────────────────────────────┘
+
+      Expected Value / Unit    +0.54
+      Log Growth / Trade       7.698%`,
   },
   mcp: {
     label: 'mcp config',
     command: 'khalidnaami mcp config antigravity',
     output: `  ╭────────────────────────────────────────────────────────────────────────────╮
-  │ ◈ MCP Config Generator  Client: antigravity (http) (mcp.khalidnaami.com)   │
+  │ ◈ MCP Config Generator  Client: antigr…  (https://mcp.khalidnaami.com/mcp) │
   ╰────────────────────────────────────────────────────────────────────────────╯
 
   {
@@ -217,27 +228,29 @@ const TERMINAL_DEMOS: Record<DemoTab, { label: string; command: string; output: 
         "url": "https://mcp.khalidnaami.com/mcp"
       }
     }
-  }`,
+  }
+
+  ◈ Supported clients: antigravity · claude-desktop · claude-code · cursor · vscode · windsurf · zed · codex`,
   },
 };
 
 const COMMAND_GROUPS = [
   { cmd: 'khalidnaami / kn', mode: 'REPL', desc: 'Launch TrueColor KN Quant-Lattice interactive ReplSkin with Tab autocomplete, history & /json toggle' },
-  { cmd: 'khalidnaami profile | about | contact', mode: 'Identity', desc: 'Display verified bio, philosophy ("He who owns the data, owns the market."), KRONVEX pillars & contact emails' },
+  { cmd: 'khalidnaami profile | about | contact', mode: 'Identity', desc: 'Display verified bio, philosophy ("He who owns the data, owns the market."), KRONVEX pillars, LinkedIn & contact emails' },
   { cmd: 'khalidnaami blog [list|read|tags|stats]', mode: 'Blog', desc: 'Browse all 26 quantitative finance, Python & macro articles, read full Markdown in ANSI, or view archive stats' },
-  { cmd: 'khalidnaami books [read|toread|search|random]', mode: 'Books', desc: 'Explore the 200-book library (94 already read + 106 to-read) or draw a random curated recommendation' },
-  { cmd: 'khalidnaami resume | experience | education', mode: 'Resume', desc: 'Inspect structured career history, academic background & featured publications via live MCP' },
-  { cmd: 'khalidnaami projects | timeline', mode: 'Portfolio', desc: 'Explore Seasonality-data, Black-Scholes-Option, Financial-Dashboard, Zoro AI & 2022–2026 milestones' },
+  { cmd: 'khalidnaami books [all|read|toread|search|random]', mode: 'Books', desc: 'Explore the 200-book library (94 already read + 106 to-read) or draw a random curated recommendation' },
+  { cmd: 'khalidnaami resume | experience | education | articles', mode: 'Resume', desc: 'Inspect structured career history, academic background & featured publications via live MCP' },
+  { cmd: 'khalidnaami projects | timeline', mode: 'Portfolio', desc: 'Explore Dashboard Options v3, Seasonality-data, Black-Scholes-Option, Financial-Dashboard, Zoro AI & 2022–2026 milestones' },
   { cmd: 'khalidnaami search "<query>"', mode: 'MCP', desc: 'Live Code-Mode MCP fuzzy search across all 26 blog articles, 200 books, resume & flagship projects' },
-  { cmd: 'khalidnaami zoro "<question>"', mode: 'Zoro AI', desc: 'Zoro AI Research Assistant (/chat) — retrieves grounded excerpts & citations from khalidnaami.com articles' },
-  { cmd: 'khalidnaami graph [tag]', mode: 'Graph', desc: 'Intelligence Knowledge Graph (/intelligence) — visualizes topic clusters & co-occurring article links' },
-  { cmd: 'khalidnaami game | mewtwo', mode: 'Game', desc: 'Play the Mewtwo Pokéball Collector arcade (/game) in real-time TrueColor ANSI with saved high scores' },
+  { cmd: 'khalidnaami zoro "<question>"', mode: 'Zoro AI', desc: 'Zoro AI Research Assistant (/chat/) — retrieves grounded excerpts & citations from khalidnaami.com articles' },
+  { cmd: 'khalidnaami graph [tag]', mode: 'Graph', desc: 'Intelligence Knowledge Graph (/intelligence/) — visualizes topic clusters & co-occurring article links' },
+  { cmd: 'khalidnaami game | mewtwo', mode: 'Game', desc: 'Play the locked alternate-screen Mewtwo Pokéball Collector arcade (/game/) in TrueColor ANSI with saved high scores' },
   { cmd: 'khalidnaami greeks <S> <K> <d> <iv%> [r%]', mode: 'Quant', desc: 'Offline Black-Scholes-Merton pricing + 1st & 2nd-order Greeks (Delta, Gamma, Vega, Theta, Rho, Vanna, Charm)' },
-  { cmd: 'khalidnaami kelly <win%> <ratio>', mode: 'Quant', desc: 'Full, Half & Quarter Kelly Criterion optimal sizing + expected geometric growth rate' },
+  { cmd: 'khalidnaami kelly <win%> <ratio> [--bankroll]', mode: 'Quant', desc: 'Full, Half & Quarter Kelly Criterion optimal sizing + expected geometric growth rate' },
   { cmd: 'khalidnaami sharpe <r1,r2,...> [--rf]', mode: 'Quant', desc: 'Annualized Sharpe Ratio, Sortino Ratio, Volatility, Max Drawdown & CAGR calculator' },
   { cmd: 'khalidnaami doctor', mode: 'Edge', desc: 'Live latency check of khalidnaami.com, mcp.khalidnaami.com/health, /.well-known/mcp.json & RSS feed' },
   { cmd: 'khalidnaami mcp [discover|tools|call|config]', mode: 'MCP', desc: 'Inspect live mcp.khalidnaami.com/mcp, invoke Code-Mode tools, and generate configs for 8 coding agents' },
-  { cmd: 'khalidnaami open [page] | completion', mode: 'System', desc: 'Open any khalidnaami.com route in your browser or generate PowerShell / Bash / Zsh Tab completions' },
+  { cmd: 'khalidnaami open [page] | completion', mode: 'System', desc: 'Open any khalidnaami.com route, GitHub, LinkedIn, KRONVEX or X in your browser, or generate PowerShell / Bash / Zsh completions' },
   { cmd: 'khalidnaami crest | theme [name]', mode: 'Brand', desc: 'Render the full KN Quant-Lattice emblem or switch 4 TrueColor themes (quant, obsidian, crimson, matrix)' },
   { cmd: 'khalidnaami skill-md | cache | update', mode: 'Agent', desc: 'Export AI Agent SKILL.md, manage local ~/.khalidnaami/cache, or self-update with SHA-256 verification' },
 ];
@@ -495,8 +508,8 @@ export default function CliPage(): React.ReactElement {
               </h2>
             </div>
             <span className="font-mono text-xs text-neutral-700 dark:text-neutral-300">
-              Global flags: <code>--json</code> · <code>--output-format stream-json</code> ·{' '}
-              <code>--no-cache</code>
+              Global flags: <code>--json</code> · <code>-j</code> · <code>--output-format stream-json</code> ·{' '}
+              <code>--no-cache</code> · <code>--version</code>
             </span>
           </div>
 

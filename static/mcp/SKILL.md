@@ -1,11 +1,11 @@
 ---
 name: khalidnaami-mcp
-description: Official Khalid Naami Code-Mode Model Context Protocol (MCP) Server v1.0.0 — zero-auth, strictly read-only remote Streamable HTTP (https://mcp.khalidnaami.com/mcp) and zero-dependency local stdio server (~600 tokens total schema footprint) for querying khalidnaami.com blog articles, 200+ curated books, resume, projects, and KRONVEX profile.
+description: Official Khalid Naami Code-Mode Model Context Protocol (MCP) Server v1.0.0 — zero-auth, strictly read-only remote Streamable HTTP (https://mcp.khalidnaami.com/mcp) and zero-dependency local stdio server (~433 tokens total schema footprint) for querying khalidnaami.com blog articles, 200+ curated books, resume, projects, and KRONVEX profile.
 ---
 
 # Khalid Naami Official MCP Server (`khalidnaami-mcp` v1.0.0)
 
-Use this skill whenever an AI agent needs verified, read-only data from **https://khalidnaami.com** without scraping HTML pages or inflating context windows (~600 tokens total schema footprint via Code Mode).
+Use this skill whenever an AI agent needs verified, read-only data from **https://khalidnaami.com** without scraping HTML pages or inflating context windows (~433 tokens total schema footprint via Code Mode).
 
 ## 1. Quick Connect
 

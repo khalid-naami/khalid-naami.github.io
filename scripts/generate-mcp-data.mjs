@@ -198,17 +198,25 @@ const profilePayload = {
     name: 'KRONVEX',
     founder: 'Khalid Naami',
     url: 'https://kronvex.org',
+    flagshipProduct: 'Dashboard Options v3 (dashboardoptions.com — domain reserved; 32/32 modules built locally, pending cloud launch)',
     linkedin: 'https://www.linkedin.com/company/kronvex-org/',
     github: 'https://github.com/KRONVEX',
     email: 'research@kronvex.org',
     mcpEndpoint: 'https://mcp.kronvex.org/mcp',
     pillars: [
       'Cross-Platform Apps (Kronvex Pulse Desktop, Kronvex Sentinel Mobile, Kronvex AI Runner)',
-      'Market Intelligence (Quantitative Pipelines, Macro Signals, Risk)',
-      'Mission-Critical & Local-First AI (WebGPU/ONNX & GGUF Models, Verified Agents, AI Skills Hub)',
+      'Market Intelligence (Dashboard Options v3, Quantitative Pipelines, Volatility Surfaces, Macro Signals, Geopolitical Risk)',
+      'Mission-Critical & Local-First AI (Mr. Shark Deterministic AI, WebGPU/ONNX & GGUF Models, Verified Agents, 12 Published AI Skills)',
     ],
   },
   projects: [
+    {
+      id: 'dashboard-options-v3',
+      name: 'Dashboard Options v3',
+      description: 'KRONVEX flagship 32-module institutional options & quant SaaS terminal (US & Crypto Dealer GEX, 3D GEX/IV surfaces, MENA geopolitical contagion, zero-LLM-cost Mr. Shark AI, Code-Mode MCP -98.6% tokens, 6 languages with Arabic RTL). Built 32/32 complete locally; pending cloud launch.',
+      technologies: ['Rust 1.90', 'Go 1.26', 'React 19', 'TypeScript', 'TimescaleDB'],
+      url: 'https://kronvex.org/work',
+    },
     {
       id: 'seasonality-data',
       name: 'Seasonality-data',
@@ -241,9 +249,9 @@ const profilePayload = {
   timeline: [
     { year: 2022, milestone: 'Recognized the transformative potential of AI in fintech and quantitative markets.' },
     { year: 2023, milestone: 'Completed studies in Business Administration and Global Macroeconomics; built Seasonality-data.' },
-    { year: 2024, milestone: 'Pursued remote specializations in Big Data Science & Programming (USA/Canada); released black-scholes-option.' },
+    { year: 2024, milestone: 'Pursuing remote specializations in Advanced Software Technology (USA) & Big Data Science (Canada); released black-scholes-option.' },
     { year: 2025, milestone: 'Shipped Financial-Dashboard and quantitative data engineering platforms.' },
-    { year: 2026, milestone: 'Founded KRONVEX (https://kronvex.org).' },
+    { year: 2026, milestone: 'Founded KRONVEX (https://kronvex.org) as parent company and built flagship Dashboard Options v3 (32/32 Rust & Go modules locally, pending cloud launch).' },
   ],
   pages: pagesIndex,
 };
@@ -265,7 +273,7 @@ const mcpManifest = {
   name: 'khalidnaami-mcp',
   displayName: 'Khalid Naami Official MCP Server',
   version: '1.0.0',
-  architecture: 'Code Mode (2-tool ~600-token surface + Classic escape hatch)',
+  architecture: 'Code Mode (2-tool ~433-token surface + Classic escape hatch)',
   description:
     'Official read-only Model Context Protocol server for khalidnaami.com — query quantitative finance & AI blog articles, 200+ curated books, resume, projects, and KRONVEX profile with minimal token usage.',
   provider: {

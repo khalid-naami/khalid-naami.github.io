@@ -36,7 +36,7 @@ if ($UserPath.Split(";") -notcontains $InstallDir) {
 
 $Hash = (Get-FileHash -Path $CliScript -Algorithm SHA256).Hash.ToLower()
 Write-Host ""
-Write-Host "[OK] khalidnaami CLI v2.0.0 installed successfully!" -ForegroundColor Green
+Write-Host "[OK] khalidnaami CLI v2.1.0 installed successfully!" -ForegroundColor Green
 Write-Host "     SHA-256 : $Hash" -ForegroundColor DarkGray
 Write-Host "     Commands: khalidnaami | kn" -ForegroundColor White
 Write-Host "     Try now : khalidnaami doctor" -ForegroundColor Cyan

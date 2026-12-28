@@ -20,7 +20,7 @@ ln -sf "${CLI_PATH}" "${INSTALL_DIR}/khalidnaami"
 ln -sf "${CLI_PATH}" "${INSTALL_DIR}/kn"
 
 echo ""
-echo "[OK] khalidnaami CLI v2.0.0 installed to ${INSTALL_DIR}"
+echo "[OK] khalidnaami CLI v2.1.0 installed to ${INSTALL_DIR}"
 echo "     Commands: khalidnaami | kn"
 echo "     Add to PATH (if not present): export PATH=\"\$HOME/.khalidnaami/bin:\$PATH\""
 echo "     Try now: khalidnaami doctor"

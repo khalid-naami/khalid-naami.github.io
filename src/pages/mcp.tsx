@@ -29,6 +29,7 @@ type ClientId =
   | 'cursor'
   | 'vscode'
   | 'windsurf'
+  | 'zed'
   | 'cline'
   | 'codex';
 type TransportMode = 'http' | 'stdio';
@@ -54,6 +55,7 @@ const CLIENTS: { id: ClientId; label: string; configPath: string }[] = [
   { id: 'cursor', label: 'Cursor', configPath: '.cursor/mcp.json' },
   { id: 'vscode', label: 'VS Code', configPath: '.vscode/mcp.json' },
   { id: 'windsurf', label: 'Windsurf', configPath: '~/.codeium/windsurf/mcp_config.json' },
+  { id: 'zed', label: 'Zed', configPath: '~/.config/zed/settings.json' },
   { id: 'cline', label: 'Cline', configPath: 'cline_mcp_settings.json' },
   { id: 'codex', label: 'Codex CLI', configPath: '~/.codex/config.toml' },
 ];
@@ -62,7 +64,7 @@ const SECURITY_LAYERS = [
   {
     code: 'L1',
     title: 'Isolated Sandbox & 0-Secret Surface',
-    desc: 'khalidnaami_execute runs inside an isolated node:vm context with Object.create(null) prototype isolation—zero access to process, require, Buffer, fetch, or environment secrets.',
+    desc: 'Remote HTTP exposes strictly declarative khalidnaami_search + khalidnaami_query (zero eval on Cloudflare Workers), while local stdio khalidnaami_execute runs inside an isolated node:vm context with Object.create(null) prototype isolation—zero access to process, require, Buffer, fetch, or environment secrets.',
   },
   {
     code: 'L2',
@@ -99,6 +101,17 @@ function buildClientConfig(client: ClientId, transport: TransportMode): string {
     }
     return JSON.stringify(
       { servers: { khalidnaami: { type: 'stdio', command: 'node', args: ['khalidnaami-mcp.mjs'] } } },
+      null,
+      2,
+    );
+  }
+
+  if (client === 'zed') {
+    if (transport === 'http') {
+      return JSON.stringify({ context_servers: { khalidnaami: { url: REMOTE_URL } } }, null, 2);
+    }
+    return JSON.stringify(
+      { context_servers: { khalidnaami: { command: { path: 'node', args: ['khalidnaami-mcp.mjs'] } } } },
       null,
       2,
     );
@@ -212,6 +225,8 @@ export default function McpPage() {
                 name: 'Khalid Naami',
                 role: 'Founder & CEO of KRONVEX',
                 location: 'Rabat, Morocco (originally from Laayoune)',
+                philosophy: 'He who owns the data, owns the market.',
+                flagshipProduct: 'Dashboard Options v3 (dashboardoptions.com)',
                 counts: {
                   posts: mcpMeta.counts.posts,
                   booksAlreadyRead: mcpMeta.counts.booksAlreadyRead,
@@ -220,6 +235,7 @@ export default function McpPage() {
                 links: {
                   website: 'https://khalidnaami.com',
                   kronvex: 'https://kronvex.org',
+                  linkedin: 'https://www.linkedin.com/in/khalid-naami/',
                   github: 'https://github.com/khalid-naami',
                 },
               },
@@ -417,6 +433,14 @@ export default function McpPage() {
                 className="px-4 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-black dark:text-white inline-flex items-center gap-1.5 !no-underline transition"
               >
                 /.well-known/mcp.json <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://github.com/khalid-naami/khalidnaami-mcp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-black dark:text-white inline-flex items-center gap-1.5 !no-underline transition"
+              >
+                GitHub Repo <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
@@ -777,6 +801,12 @@ export default function McpPage() {
             >
               Visit KRONVEX MCP <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </a>
+            <Link
+              to="/cli/"
+              className="px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 text-black dark:text-white font-bold text-sm inline-flex items-center gap-2 !no-underline hover:border-sky-500 transition"
+            >
+              <Terminal className="w-4 h-4" /> Official Terminal CLI
+            </Link>
             <Link
               to="/blog/"
               className="px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 text-black dark:text-white font-bold text-sm inline-flex items-center gap-2 !no-underline hover:border-sky-500 transition"
