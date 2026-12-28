@@ -3,7 +3,7 @@
   "name": "khalidnaami-mcp",
   "displayName": "Khalid Naami Official MCP Server",
   "version": "1.0.0",
-  "architecture": "Code Mode (2-tool ~600-token surface + Classic escape hatch)",
+  "architecture": "Code Mode (2-tool ~433-token surface + Classic escape hatch)",
   "description": "Official read-only Model Context Protocol server for khalidnaami.com — query quantitative finance & AI blog articles, 200+ curated books, resume, projects, and KRONVEX profile with minimal token usage.",
   "provider": {
     "person": "Khalid Naami",
