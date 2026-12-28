@@ -49,7 +49,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Books',
     title: 'Books to Read',
     subtitle: 'Curated reading wishlist on quantitative finance, AI, systems, and strategy',
-    to: '/books/to-read',
+    to: '/books/to-read/',
     keywords: 'books to read wishlist reading list finance engineering economics',
   },
   {
@@ -58,7 +58,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Books',
     title: 'Books Already Read',
     subtitle: 'Completed books and notes on markets, startups, and technical mastery',
-    to: '/books/already-read',
+    to: '/books/already-read/',
     keywords: 'books already read completed library reviews finance startups',
   },
   // Media
@@ -68,7 +68,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Media',
     title: 'Interviews',
     subtitle: 'Interviews and recorded conversations with Khalid Naami',
-    to: '/media/interviews',
+    to: '/media/interviews/',
     keywords: 'media interviews talks conversations video',
   },
   {
@@ -77,7 +77,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Media',
     title: 'News Mentions',
     subtitle: 'Press coverage and media inquiries for Khalid Naami & KRONVEX',
-    to: '/media/news-mentions',
+    to: '/media/news-mentions/',
     keywords: 'media news mentions press coverage kronvex',
   },
   {
@@ -86,7 +86,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Media',
     title: 'Podcasts',
     subtitle: 'Podcast appearances and audio discussions',
-    to: '/media/podcasts',
+    to: '/media/podcasts/',
     keywords: 'media podcasts audio episodes',
   },
   {
@@ -95,7 +95,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Media',
     title: 'Webinars',
     subtitle: 'Technical workshops and live sessions',
-    to: '/media/webinars',
+    to: '/media/webinars/',
     keywords: 'media webinars workshops presentations',
   },
   // Resume
@@ -105,7 +105,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Resume',
     title: 'Experience',
     subtitle: 'Founder & CEO of KRONVEX — quantitative engineering, AI systems, and cross-platform apps',
-    to: '/resume/experience',
+    to: '/resume/experience/',
     keywords: 'resume experience cv career kronvex founder quant engineering',
   },
   {
@@ -114,7 +114,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Resume',
     title: 'Education',
     subtitle: 'Academic background in business administration, macroeconomics, and data analysis',
-    to: '/resume/education',
+    to: '/resume/education/',
     keywords: 'resume education university degrees certifications macroeconomics',
   },
   {
@@ -123,7 +123,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Resume',
     title: 'Published Articles',
     subtitle: 'Selected technical essays and quantitative research publications',
-    to: '/resume/articles',
+    to: '/resume/articles/',
     keywords: 'resume published articles essays writing publications',
   },
   // Interactive Lab
@@ -133,7 +133,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Lab',
     title: 'Intelligence Graph',
     subtitle: 'Interactive D3.js knowledge graph connecting research domains and articles',
-    to: '/intelligence',
+    to: '/intelligence/',
     keywords: 'intelligence knowledge graph d3 visualization network nodes research',
   },
   {
@@ -142,7 +142,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Lab',
     title: 'Zoro AI Chat',
     subtitle: 'Local Ollama RAG research assistant answering questions from site articles',
-    to: '/chat',
+    to: '/chat/',
     keywords: 'chat zoro ai ollama rag assistant local llm',
   },
   {
@@ -151,7 +151,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Lab',
     title: 'Interactive Game',
     subtitle: 'Playable browser game built directly into khalidnaami.com',
-    to: '/game',
+    to: '/game/',
     keywords: 'game arcade interactive pokemon play',
   },
   {
@@ -160,7 +160,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'MCP',
     title: 'MCP Server (Code Mode)',
     subtitle: 'Connect any AI agent to khalidnaami.com in ~433 tokens via Streamable HTTP or local stdio',
-    to: '/mcp',
+    to: '/mcp/',
     keywords: 'mcp model context protocol code mode server agent claude cursor antigravity api json-rpc',
   },
   {
@@ -169,7 +169,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'CLI',
     title: 'Official Terminal CLI (khalidnaami)',
     subtitle: 'Zero-dependency Node.js CLI for khalidnaami.com: Zoro AI, Intelligence Graph, Mewtwo game, live MCP & Quant Greeks',
-    to: '/cli',
+    to: '/cli/',
     keywords: 'cli terminal khalidnaami kn zoro graph mewtwo game greeks black scholes kelly sharpe repl nodejs mcp',
   },
   // Core Pages
@@ -179,7 +179,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Page',
     title: 'Blog Articles',
     subtitle: 'All research articles on quantitative finance, Python, AI, and global macro',
-    to: '/blog',
+    to: '/blog/',
     keywords: 'blog articles posts writing archive macro python finance',
   },
   {
@@ -188,7 +188,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Page',
     title: 'About Me',
     subtitle: 'About Khalid Naami, Founder & CEO of KRONVEX',
-    to: '/about',
+    to: '/about/',
     keywords: 'about bio khalid naami kronvex founder profile',
   },
   {
@@ -197,7 +197,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Page',
     title: 'Contact',
     subtitle: 'Reach out for research inquiries, partnerships, or collaborations',
-    to: '/contact',
+    to: '/contact/',
     keywords: 'contact email reach out inquiries kronvex',
   },
   {
@@ -206,7 +206,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Legal',
     title: 'Privacy Policy',
     subtitle: 'Privacy, cookies, and data handling policy for khalidnaami.com',
-    to: '/privacy',
+    to: '/privacy/',
     keywords: 'privacy policy cookies gdpr data legal',
   },
   {
@@ -215,7 +215,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Legal',
     title: 'Terms of Service',
     subtitle: 'Terms and conditions for using khalidnaami.com',
-    to: '/terms',
+    to: '/terms/',
     keywords: 'terms service conditions legal',
   },
   {
@@ -224,7 +224,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     badge: 'Legal',
     title: 'Disclaimer',
     subtitle: 'Educational and financial research disclaimer',
-    to: '/disclaimer',
+    to: '/disclaimer/',
     keywords: 'disclaimer financial advice educational risk legal',
   },
 ];
@@ -265,7 +265,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
       badge: p.tags?.[0] || 'Blog',
       title: p.title,
       subtitle: p.summary || p.date,
-      to: p.url,
+      to: `${p.url.replace(/\/+$/, '')}/`,
       keywords: [p.title, p.summary, p.date, ...(p.tags || [])].join(' ').toLowerCase(),
     }));
     return [...blogEntries, ...STATIC_ENTRIES];

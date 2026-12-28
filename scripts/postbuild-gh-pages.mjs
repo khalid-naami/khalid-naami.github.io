@@ -111,7 +111,8 @@ const STATIC_ROUTES = [
   { path: 'cli', title: 'Official Terminal CLI (khalidnaami) | Khalid Naami', description: 'Zero-dependency Node.js CLI native to khalidnaami.com: Zoro AI, Intelligence Graph, Mewtwo arcade, 26 articles, 200 books, live MCP & Quant Greeks.' },
 ];
 
-const postLinks = (list) => '<ul>' + list.map((p) => `<li><a href="${p.url}">${escapeHtml(p.title)}</a></li>`).join('') + '</ul>';
+const withSlash = (u) => (u === '/' ? '/' : `${String(u).replace(/\/+$/, '')}/`);
+const postLinks = (list) => '<ul>' + list.map((p) => `<li><a href="${withSlash(p.url)}">${escapeHtml(p.title)}</a></li>`).join('') + '</ul>';
 const pagesData = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'generated', 'pages-data.json'), 'utf-8'));
 const cleanPostHtml = (html) => {
   let imgIndex = 0;
@@ -129,13 +130,13 @@ const cleanPostHtml = (html) => {
 };
 const stripH1 = (html) => String(html || '').replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '');
 const EXPLORE = [
-  ['/blog', 'Blog'], ['/books/to-read', 'Books to read'], ['/books/already-read', 'Books already read'],
-  ['/media/interviews', 'Interviews'], ['/media/news-mentions', 'News mentions'], ['/media/podcasts', 'Podcasts'],
-  ['/media/product-videos', 'Product videos'], ['/media/webinars', 'Webinars'],
-  ['/resume/experience', 'Experience'], ['/resume/education', 'Education'], ['/resume/articles', 'Articles'],
-  ['/about', 'About'], ['/contact', 'Contact'], ['/intelligence', 'Intelligence graph'], ['/chat', 'Zoro AI chat'],
-  ['/game', 'Game'], ['/mcp', 'MCP Server (Code Mode)'], ['/cli', 'Official Terminal CLI'], ['/blog/tags', 'Blog tags'], ['/blog/authors', 'Blog authors'],
-  ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/disclaimer', 'Disclaimer'],
+  ['/blog/', 'Blog'], ['/books/to-read/', 'Books to read'], ['/books/already-read/', 'Books already read'],
+  ['/media/interviews/', 'Interviews'], ['/media/news-mentions/', 'News mentions'], ['/media/podcasts/', 'Podcasts'],
+  ['/media/product-videos/', 'Product videos'], ['/media/webinars/', 'Webinars'],
+  ['/resume/experience/', 'Experience'], ['/resume/education/', 'Education'], ['/resume/articles/', 'Articles'],
+  ['/about/', 'About'], ['/contact/', 'Contact'], ['/intelligence/', 'Intelligence graph'], ['/chat/', 'Zoro AI chat'],
+  ['/game/', 'Game'], ['/mcp/', 'MCP Server (Code Mode)'], ['/cli/', 'Official Terminal CLI'], ['/blog/tags/', 'Blog tags'], ['/blog/authors/', 'Blog authors'],
+  ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/disclaimer/', 'Disclaimer'],
 ];
 const exploreHtml =
   '<nav aria-label="Explore khalidnaami.com"><h2>Explore khalidnaami.com</h2>' +
@@ -145,7 +146,7 @@ const tagSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
 const tagMap = new Map();
 for (const p of blogPosts) for (const t of p.tags || []) { const s = tagSlug(t); if (!tagMap.has(s)) tagMap.set(s, { name: t, posts: [] }); tagMap.get(s).posts.push(p); }
 const STATIC_BODY = {
-  'blog/tags': () => '<p>Browse articles by topic.</p><ul>' + [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length).map(([s, v]) => `<li><a href="/blog/tags/${s}">${escapeHtml(v.name)}</a> (${v.posts.length})</li>`).join('') + '</ul>',
+  'blog/tags': () => '<p>Browse articles by topic.</p><ul>' + [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length).map(([s, v]) => `<li><a href="/blog/tags/${s}/">${escapeHtml(v.name)}</a> (${v.posts.length})</li>`).join('') + '</ul>',
   blog: () => `<p>Articles on quantitative finance, financial AI, data engineering, and global macro.</p>${postLinks(blogPosts)}`,
 };
 for (const r of STATIC_ROUTES) {
@@ -197,23 +198,25 @@ for (const [s, v] of tagMap) {
     description: `${v.posts.length} article${v.posts.length === 1 ? '' : 's'} tagged ${v.name} on Khalid Naami's blog covering finance, macro, data and AI research.`,
     canonicalUrl: `${SITE_URL}/blog/tags/${s}/`,
     h1: `${v.posts.length} article${v.posts.length === 1 ? '' : 's'} tagged “${v.name}”`,
-    body: `<p><a href="/blog/tags">All tags</a></p>${postLinks(v.posts)}${exploreHtml}`,
+    body: `<p><a href="/blog/tags/">All tags</a></p>${postLinks(v.posts)}${exploreHtml}`,
   });
 }
 
 // 4b. Redirect stubs (HTTP 200 + meta refresh + canonical + noindex) so removed posts and
 // bare section URLs never end in a 404.
-const redirectStub = (target) => `<!doctype html>
+const redirectStub = (target) => {
+  const dest = withSlash(target);
+  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" />
     <meta http-equiv="content-language" content="en" />
     <meta name="description" content="Khalid Naami, Founder & CEO of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex, follow" />
 <title>Redirecting | Khalid Naami</title>
-<meta name="robots" content="noindex, follow" />
-<link rel="canonical" href="${SITE_URL}${target}/" />
-<meta http-equiv="refresh" content="0; url=${target}" />
-<script>window.location.replace(${JSON.stringify(target)} + window.location.search + window.location.hash);</script>
-</head><body><p>Redirecting to <a href="${target}">${SITE_URL}${target}</a>…</p></body></html>`;
+<link rel="canonical" href="${SITE_URL}${dest}" />
+<meta http-equiv="refresh" content="0; url=${dest}" />
+<script>window.location.replace(${JSON.stringify(dest)} + window.location.search + window.location.hash);</script>
+</head><body><p>Redirecting to <a href="${dest}">${SITE_URL}${dest}</a>…</p></body></html>`;
+};
 const writeRedirect = (from, target) => {
   const dir = path.join(distDir, from.replace(/^\/+/, ''));
   if (fs.existsSync(path.join(dir, 'index.html'))) return;
@@ -227,7 +230,7 @@ fs.mkdirSync(buildBlogDir, { recursive: true });
 const lastBuildDate = new Date().toUTCString();
 const rssItems = blogPosts
   .map((post) => {
-    const postUrl = escapeXml(`${SITE_URL}${post.url}`);
+    const postUrl = escapeXml(`${SITE_URL}${withSlash(post.url)}`);
     const pubDate = new Date(post.date_modified).toUTCString();
     const cats = (post.tags || []).map((t) => `<category><![CDATA[${escapeCdata(t)}]]></category>`).join('');
     return `
@@ -290,7 +293,7 @@ fs.writeFileSync(path.join(distDir, 'sitemap-index.xml'), sitemapIndexXml, 'utf-
 
 // 7. Generate dist/blog/llms.txt
 const blogLlms = `# KRONVEX & Khalid Naami\nFounder & CEO of KRONVEX (https://kronvex.org): Khalid Naami\n\n# Blog Posts\n\n${blogPosts
-  .map((p) => `- [${p.title}](${SITE_URL}${p.url})`)
+  .map((p) => `- [${p.title}](${SITE_URL}${withSlash(p.url)})`)
   .join('\n')}\n`;
 fs.writeFileSync(path.join(buildBlogDir, 'llms.txt'), blogLlms, 'utf-8');
 

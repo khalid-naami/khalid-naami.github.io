@@ -29,7 +29,7 @@ export default function NotFound() {
               </Link>
               <Link
                 className="button button--secondary button--lg"
-                to="/blog">
+                to="/blog/">
                 {t.notFound.exploreBlog}
               </Link>
             </div>

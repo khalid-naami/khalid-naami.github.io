@@ -111,7 +111,7 @@ export default function BlogListPage() {
               className="flex flex-col rounded-lg border border-[var(--border-primary)] bg-[var(--background-secondary)] overflow-hidden hover:border-[var(--ifm-color-primary)] transition-colors"
             >
               {post.image && (
-                <Link to={post.url} className="block overflow-hidden h-48 bg-black/10 no-underline">
+                <Link to={`${post.url}/`} className="block overflow-hidden h-48 bg-black/10 no-underline">
                   <img
                     src={post.image}
                     alt={post.title}
@@ -129,7 +129,7 @@ export default function BlogListPage() {
                 </div>
                 <h2 className="text-base font-semibold mb-2 normal-case tracking-normal">
                   <Link
-                    to={post.url}
+                    to={`${post.url}/`}
                     className="text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)] no-underline"
                   >
                     {post.title}
@@ -144,7 +144,7 @@ export default function BlogListPage() {
                   {post.tags.map((tag) => (
                     <Link
                       key={tag}
-                      to={`/blog/tags/${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`}
+                      to={`/blog/tags/${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}/`}
                       className="text-[11px] px-2 py-0.5 rounded border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--ifm-color-primary)] no-underline"
                     >
                       {tag}

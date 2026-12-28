@@ -29,17 +29,17 @@ const FOOTER_COLUMNS = [
     {
       headingKey: 'writing',
       links: [
-        { labelKey: 'blogArticles', to: '/blog' },
-        { labelKey: 'blogTags', to: '/blog/tags' },
-        { labelKey: 'authors', to: '/blog/authors' },
+        { labelKey: 'blogArticles', to: '/blog/' },
+        { labelKey: 'blogTags', to: '/blog/tags/' },
+        { labelKey: 'authors', to: '/blog/authors/' },
         { labelKey: 'newsletter', href: 'https://x.com/khalidnaami0', external: true },
       ],
     },
     {
       headingKey: 'reading',
       links: [
-        { labelKey: 'booksToRead', to: '/books/to-read' },
-        { labelKey: 'booksAlreadyRead', to: '/books/already-read' },
+        { labelKey: 'booksToRead', to: '/books/to-read/' },
+        { labelKey: 'booksAlreadyRead', to: '/books/already-read/' },
       ],
     },
   ],
@@ -47,16 +47,16 @@ const FOOTER_COLUMNS = [
     {
       headingKey: 'interactiveLab',
       links: [
-        { labelKey: 'intelligenceGraph', to: '/intelligence' },
-        { labelKey: 'zoroAiChat', to: '/chat' },
-        { labelKey: 'interactiveGame', to: '/game' },
+        { labelKey: 'intelligenceGraph', to: '/intelligence/' },
+        { labelKey: 'zoroAiChat', to: '/chat/' },
+        { labelKey: 'interactiveGame', to: '/game/' },
       ],
     },
     {
       headingKey: 'feedsAgents',
       links: [
-        { labelKey: 'mcpServer', to: '/mcp' },
-        { labelKey: 'terminalCli', to: '/cli' },
+        { labelKey: 'mcpServer', to: '/mcp/' },
+        { labelKey: 'terminalCli', to: '/cli/' },
         { labelKey: 'rssFeed', href: '/blog/rss.xml', external: true },
         { labelKey: 'agentDiscovery', href: '/llms.txt', external: true },
         { labelKey: 'agentGuide', href: '/AGENTS.md', external: true },
@@ -67,18 +67,18 @@ const FOOTER_COLUMNS = [
     {
       headingKey: 'resume',
       links: [
-        { labelKey: 'experience', to: '/resume/experience' },
-        { labelKey: 'education', to: '/resume/education' },
-        { labelKey: 'publishedArticles', to: '/resume/articles' },
+        { labelKey: 'experience', to: '/resume/experience/' },
+        { labelKey: 'education', to: '/resume/education/' },
+        { labelKey: 'publishedArticles', to: '/resume/articles/' },
       ],
     },
     {
       headingKey: 'media',
       links: [
-        { labelKey: 'interviews', to: '/media/interviews' },
-        { labelKey: 'newsMentions', to: '/media/news-mentions' },
-        { labelKey: 'podcasts', to: '/media/podcasts' },
-        { labelKey: 'webinars', to: '/media/webinars' },
+        { labelKey: 'interviews', to: '/media/interviews/' },
+        { labelKey: 'newsMentions', to: '/media/news-mentions/' },
+        { labelKey: 'podcasts', to: '/media/podcasts/' },
+        { labelKey: 'webinars', to: '/media/webinars/' },
       ],
     },
   ],
@@ -86,8 +86,8 @@ const FOOTER_COLUMNS = [
     {
       headingKey: 'khalidNaami',
       links: [
-        { labelKey: 'aboutMe', to: '/about' },
-        { labelKey: 'contact', to: '/contact' },
+        { labelKey: 'aboutMe', to: '/about/' },
+        { labelKey: 'contact', to: '/contact/' },
         { labelKey: 'bookCall', href: 'https://cal.com/khnaami', external: true },
         { labelKey: 'kronvex', href: 'https://kronvex.org', external: true },
         { labelKey: 'githubProfile', href: 'https://github.com/khalid-naami', external: true },
@@ -96,9 +96,9 @@ const FOOTER_COLUMNS = [
     {
       headingKey: 'legalTrust',
       links: [
-        { labelKey: 'privacyPolicy', to: '/privacy' },
-        { labelKey: 'termsOfService', to: '/terms' },
-        { labelKey: 'disclaimer', to: '/disclaimer' },
+        { labelKey: 'privacyPolicy', to: '/privacy/' },
+        { labelKey: 'termsOfService', to: '/terms/' },
+        { labelKey: 'disclaimer', to: '/disclaimer/' },
       ],
     },
   ],

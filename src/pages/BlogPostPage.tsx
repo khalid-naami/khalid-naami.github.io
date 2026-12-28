@@ -40,7 +40,7 @@ export default function BlogPostPage() {
   }, [post]);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <Navigate to="/blog/" replace />;
   }
 
   const prevPost = postIndex < posts.length - 1 ? posts[postIndex + 1] : null;
@@ -50,7 +50,7 @@ export default function BlogPostPage() {
     <Layout title={post.title} description={post.summary}>
       <main className="max-w-[820px] mx-auto px-4 py-10">
         <div className="mb-6">
-          <Link to="/blog" className="text-xs uppercase tracking-wider text-[var(--ifm-color-primary)] no-underline hover:underline">
+          <Link to="/blog/" className="text-xs uppercase tracking-wider text-[var(--ifm-color-primary)] no-underline hover:underline">
             ← {t.blog.allArticles}
           </Link>
         </div>
@@ -96,7 +96,7 @@ export default function BlogPostPage() {
                 {post.tags.map((tag) => (
                   <Link
                     key={tag}
-                    to={`/blog/tags/${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`}
+                    to={`/blog/tags/${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}/`}
                     className="text-xs px-2.5 py-0.5 rounded border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--ifm-color-primary)] no-underline"
                   >
                     {tag}
@@ -124,7 +124,7 @@ export default function BlogPostPage() {
         <nav className="mt-12 pt-8 border-t border-[var(--border-primary)] grid grid-cols-1 sm:grid-cols-2 gap-4">
           {prevPost ? (
             <Link
-              to={prevPost.url}
+              to={`${prevPost.url}/`}
               className="p-4 rounded-lg border border-[var(--border-primary)] hover:border-[var(--ifm-color-primary)] no-underline"
             >
               <div className="text-xs text-[var(--text-secondary)] mb-1">← {t.blog.olderPost}</div>
@@ -135,7 +135,7 @@ export default function BlogPostPage() {
           )}
           {nextPost && (
             <Link
-              to={nextPost.url}
+              to={`${nextPost.url}/`}
               className="p-4 rounded-lg border border-[var(--border-primary)] hover:border-[var(--ifm-color-primary)] no-underline text-end"
             >
               <div className="text-xs text-[var(--text-secondary)] mb-1">{t.blog.newerPost} →</div>

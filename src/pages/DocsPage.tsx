@@ -135,7 +135,7 @@ export default function DocsPage({ section }: { section: 'books' | 'media' | 're
                 return (
                   <Link
                     key={item.path}
-                    to={item.path}
+                    to={`${item.path}/`}
                     className={`menu__link px-3 py-2 text-sm no-underline rounded transition-colors ${
                       active
                         ? 'menu__link--active font-semibold text-[var(--ifm-color-primary)] bg-black/5 dark:bg-white/5'

@@ -535,13 +535,13 @@ export default function CliPage(): React.ReactElement {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              to="/mcp"
+              to="/mcp/"
               className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm inline-flex items-center gap-2 !no-underline transition"
             >
               Open MCP Hub <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </Link>
             <Link
-              to="/game"
+              to="/game/"
               className="px-5 py-3 rounded-full border border-neutral-300 dark:border-neutral-700 text-black dark:text-white font-bold text-sm inline-flex items-center gap-2 hover:border-sky-500 !no-underline transition"
             >
               <Layers className="w-4 h-4" /> Play Mewtwo Web Game

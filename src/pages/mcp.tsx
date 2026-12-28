@@ -778,7 +778,7 @@ export default function McpPage() {
               Visit KRONVEX MCP <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </a>
             <Link
-              to="/blog"
+              to="/blog/"
               className="px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 text-black dark:text-white font-bold text-sm inline-flex items-center gap-2 !no-underline hover:border-sky-500 transition"
             >
               Explore Blog Articles

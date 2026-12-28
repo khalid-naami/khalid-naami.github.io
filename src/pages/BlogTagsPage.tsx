@@ -35,12 +35,12 @@ export default function BlogTagsPage() {
   if (decodedTag) {
     const wanted = slugify(decodedTag);
     const matching = posts.filter((p) => p.tags.some((t) => slugify(t) === wanted));
-    if (matching.length === 0) return <Navigate to="/blog/tags" replace />;
+    if (matching.length === 0) return <Navigate to="/blog/tags/" replace />;
     const label = allTags.find(([n]) => slugify(n) === wanted)?.[0] || decodedTag;
     return (
       <Layout title={`Tag: ${label}`} description={`Articles tagged ${label} by Khalid Naami.`}>
         <main className="max-w-[860px] mx-auto px-4 py-10">
-          <Link to="/blog/tags" className="text-xs uppercase text-[var(--ifm-color-primary)] no-underline hover:underline">
+          <Link to="/blog/tags/" className="text-xs uppercase text-[var(--ifm-color-primary)] no-underline hover:underline">
             ← {t.blog.allTags}
           </Link>
           <h1 className="text-2xl font-bold mt-3 mb-6">
@@ -52,7 +52,7 @@ export default function BlogTagsPage() {
                 <div className="text-xs text-[var(--text-secondary)] mb-1">
                   {post.date} · {post.reading_time} {t.blog.minRead}
                 </div>
-                <Link to={post.url} className="text-base font-semibold text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)] no-underline">
+                <Link to={`${post.url}/`} className="text-base font-semibold text-[var(--text-primary)] hover:text-[var(--ifm-color-primary)] no-underline">
                   {post.title}
                 </Link>
                 {post.summary && <p className="text-xs text-[var(--text-secondary)] mt-1">{post.summary}</p>}
@@ -72,7 +72,7 @@ export default function BlogTagsPage() {
           {allTags.map(([name, count]) => (
             <Link
               key={name}
-              to={`/blog/tags/${slugify(name)}`}
+              to={`/blog/tags/${slugify(name)}/`}
               className="px-4 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--background-secondary)] text-sm text-[var(--text-primary)] hover:border-[var(--ifm-color-primary)] no-underline"
             >
               {name} <span className="text-xs text-[var(--text-secondary)]">({count})</span>

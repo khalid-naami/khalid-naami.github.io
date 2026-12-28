@@ -68,7 +68,7 @@ function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
                 key={`${post.id}-${index}`}
                 className="flex-shrink-0 w-[250px]"
               >
-                <a href={`${post.id}`} className="block h-full">
+                <a href={`${post.id.replace(/\/+$/, '')}/`} className="block h-full">
                   <span className="block overflow-hidden rounded-xl mb-3">
                     <img
                       className="w-full h-[180px] object-cover transition-transform duration-300 hover:scale-110"
@@ -91,7 +91,7 @@ function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
           {highlights.slice(0, 2).map((post) => (
             <div key={post.id} className="w-[250px]">
               <a
-                href={`${post.id}`}
+                href={`${post.id.replace(/\/+$/, '')}/`}
                 className="group block h-full transition-transform duration-300 hover:scale-105"
               >
                 <span className="block overflow-hidden rounded-xl mb-3">
@@ -122,7 +122,7 @@ function LatestPosts({ allPosts, postsHighlight, isDesktop, isTablet }) {
         >
           {highlights.map((post) => (
             <div key={post.id} className="snap-center shrink-0 w-[260px] mx-auto text-center">
-              <a href={`${post.id}`} className="group block pt-4">
+              <a href={`${post.id.replace(/\/+$/, '')}/`} className="group block pt-4">
                 <img
                   className="rounded-xl h-[120px] w-full object-cover"
                   src={post.image}

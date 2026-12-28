@@ -30,17 +30,17 @@ interface LayoutProps {
 }
 
 const LEFT_NAV = [
-  { key: 'books' as const, to: '/books/to-read', match: '/books', Icon: BookOpen },
-  { key: 'media' as const, to: '/media/interviews', match: '/media', Icon: PlayCircle },
-  { key: 'resume' as const, to: '/resume/experience', match: '/resume', Icon: FileText },
-  { key: 'game' as const, to: '/game', match: '/game', Icon: Gamepad2 },
+  { key: 'books' as const, to: '/books/to-read/', match: '/books', Icon: BookOpen },
+  { key: 'media' as const, to: '/media/interviews/', match: '/media', Icon: PlayCircle },
+  { key: 'resume' as const, to: '/resume/experience/', match: '/resume', Icon: FileText },
+  { key: 'game' as const, to: '/game/', match: '/game', Icon: Gamepad2 },
 ];
 
-const CENTER_NAV = { key: 'blog' as const, to: '/blog', match: '/blog', Icon: PenLine };
+const CENTER_NAV = { key: 'blog' as const, to: '/blog/', match: '/blog', Icon: PenLine };
 
 const RIGHT_NAV = [
-  { key: 'intelligence' as const, to: '/intelligence', match: '/intelligence', Icon: Network },
-  { key: 'chat' as const, to: '/chat', match: '/chat', Icon: MessageSquare },
+  { key: 'intelligence' as const, to: '/intelligence/', match: '/intelligence', Icon: Network },
+  { key: 'chat' as const, to: '/chat/', match: '/chat', Icon: MessageSquare },
 ];
 
 export default function Layout({ title, description, noFooter = false, children }: LayoutProps) {
@@ -69,6 +69,15 @@ export default function Layout({ title, description, noFooter = false, children 
     setMobileOpen(false);
     setSearchOpen(false);
     window.scrollTo(0, 0);
+    const normPath = location.pathname === '/' ? '/' : `${location.pathname.replace(/\/+$/, '')}/`;
+    const canonicalHref = `https://khalidnaami.com${normPath}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalHref);
   }, [location.pathname]);
 
   useEffect(() => {

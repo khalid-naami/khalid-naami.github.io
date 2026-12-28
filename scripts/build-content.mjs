@@ -79,6 +79,15 @@ function renderMathAndMarkdown(md) {
     '<a href="$1" target="_blank" rel="noopener noreferrer"'
   );
 
+  // Normalize internal page links to trailing slash (matches GitHub Pages 200 OK & canonical)
+  html = html.replace(
+    /<a\s+([^>]*?)href="(\/(?!\/)[^"#?]*?)([?#][^"]*)?"/gi,
+    (full, pre, pathname, suffix = '') => {
+      if (pathname === '/' || pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(pathname)) return full;
+      return `<a ${pre}href="${pathname}/${suffix}"`;
+    }
+  );
+
   return html;
 }
 
