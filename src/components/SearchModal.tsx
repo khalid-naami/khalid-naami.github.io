@@ -161,7 +161,7 @@ const STATIC_ENTRIES: SearchEntry[] = [
     title: 'MCP Server (Code Mode)',
     subtitle: 'Connect any AI agent to khalidnaami.com in ~433 tokens via Streamable HTTP or local stdio',
     to: '/mcp/',
-    keywords: 'mcp model context protocol code mode server agent claude cursor antigravity api json-rpc',
+    keywords: 'mcp model context protocol code mode server agent claude cursor antigravity lobehub api json-rpc',
   },
   {
     id: 'lab-cli',

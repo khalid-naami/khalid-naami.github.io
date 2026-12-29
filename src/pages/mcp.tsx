@@ -442,6 +442,21 @@ export default function McpPage() {
               >
                 GitHub Repo <ExternalLink className="w-3.5 h-3.5" />
               </a>
+              <a
+                href="https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center !no-underline hover:opacity-90 transition"
+                aria-label="Khalid Naami MCP on LobeHub Marketplace"
+              >
+                <img
+                  src="https://lobehub.com/badge/mcp/khalid-naami-khalidnaami-mcp"
+                  alt="MCP Badge — Khalid Naami MCP on LobeHub"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-9 w-auto rounded-lg"
+                />
+              </a>
             </div>
           </div>
 
@@ -732,6 +747,11 @@ export default function McpPage() {
                   label: 'Remote Streamable HTTP MCP',
                   href: REMOTE_URL,
                   note: 'POST /mcp · Cloudflare Workers · Read-only',
+                },
+                {
+                  label: 'LobeHub MCP Marketplace',
+                  href: 'https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp',
+                  note: 'Verified listing · 1-click LobeHub install',
                 },
                 {
                   label: 'MCP Discovery Manifest',
