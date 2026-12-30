@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Layout from '@theme/Layout';
+import NotFoundPage from './404';
 import blogPosts from '../generated/blog-data.json';
 import { useI18n } from '../i18n/I18nContext';
 
@@ -40,7 +41,7 @@ export default function BlogPostPage() {
   }, [post]);
 
   if (!post) {
-    return <Navigate to="/blog/" replace />;
+    return <NotFoundPage />;
   }
 
   const prevPost = postIndex < posts.length - 1 ? posts[postIndex + 1] : null;

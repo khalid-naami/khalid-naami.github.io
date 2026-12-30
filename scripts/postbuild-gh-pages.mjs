@@ -8,36 +8,57 @@ const SITE_URL = 'https://khalidnaami.com';
 // 1. Create .nojekyll for GitHub Pages
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf-8');
 
-// 2. Create SPA 404.html fallback (exact KRONVEX GitHub Pages pattern)
-const spa404Html = `<!doctype html>
-<html lang="en">
+// 2. Create clean, zero-redirect static 404.html so removed/non-existent URLs return a true HTTP 404
+// (never JS-redirecting crawlers to `/` or `/blog/`, preventing false redirect/duplicate alerts in GSC).
+const static404Html = `<!doctype html>
+<html lang="en" data-theme="dark" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="content-language" content="en" />
-    <meta name="description" content="Khalid Naami, Founder & CEO of KRONVEX: research and analysis on quantitative finance, global macro, and AI and data engineering." />
-    <meta name="robots" content="noindex" />
-    <title>Khalid Naami — Redirecting...</title>
-    <script>
-      (function () {
-        var l = window.location;
-        l.replace(
-          l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-          '/?/' +
-          l.pathname.slice(1).replace(/&/g, '~and~') +
-          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-          l.hash
-        );
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="404 — Page not found on khalidnaami.com." />
+    <title>404 — Page Not Found | Khalid Naami</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      body{margin:0;min-height:100vh;display:grid;place-items:center;background:#09090b;color:#f8fafc;font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;padding:24px;text-align:center}
+      main{max-width:560px}
+      h1{font-size:3rem;margin:0 0 12px;letter-spacing:-0.03em}
+      p{color:#cbd5e1;line-height:1.6;margin:0 0 28px}
+      .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+      a{display:inline-block;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+      .primary{background:#10b981;color:#020617}
+      .secondary{border:1px solid #334155;color:#f8fafc}
+    </style>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <h1>404</h1>
+      <p>This page has been removed or does not exist on khalidnaami.com.</p>
+      <div class="actions">
+        <a class="primary" href="/">Return Home</a>
+        <a class="secondary" href="/blog/">Explore Blog</a>
+      </div>
+    </main>
+  </body>
 </html>`;
-fs.writeFileSync(path.join(distDir, '404.html'), spa404Html, 'utf-8');
+fs.writeFileSync(path.join(distDir, '404.html'), static404Html, 'utf-8');
 
 const baseHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 const blogPosts = JSON.parse(
   fs.readFileSync(path.join(rootDir, 'src', 'generated', 'blog-data.json'), 'utf-8')
 );
+const readJsonSafe = (relPath, fallback) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(rootDir, relPath), 'utf-8'));
+  } catch {
+    return fallback;
+  }
+};
+const booksData = readJsonSafe('static/mcp/data/books.json', { alreadyRead: [], toRead: [], counts: { alreadyRead: 0, toRead: 0, total: 0 } });
+const resumeData = readJsonSafe('static/mcp/data/resume.json', { experience: [], education: [], articles: [] });
+const profileData = readJsonSafe('static/mcp/data/profile.json', { identity: {}, kronvex: {}, projects: [], timeline: [] });
+const mcpManifestData = readJsonSafe('static/.well-known/mcp.json', { tools: {}, resources: [], prompts: [] });
 
 const escapeHtml = (str) =>
   String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -101,7 +122,7 @@ const STATIC_ROUTES = [
   { path: 'resume/articles', title: 'Articles | Khalid Naami', description: 'Selected publications and research articles by Khalid Naami on finance, macroeconomics, and AI.' },
   { path: 'about', title: 'About Khalid Naami | Founder & CEO of KRONVEX', description: 'Learn about Khalid Naami, Founder & CEO of KRONVEX: background, mission, and the work behind the research.' },
   { path: 'contact', title: 'Contact | Khalid Naami', description: 'Get in touch with Khalid Naami and KRONVEX for research, collaboration, and press inquiries.' },
-  { path: 'privacy', title: 'Privacy Policy | Khalid Naami', description: 'Zero-tracking privacy policy for khalidnaami.com: no ads, no analytics, and no third-party trackers.' },
+  { path: 'privacy', title: 'Privacy Policy — GDPR & Data Safety | Khalid Naami', description: 'Privacy Policy for khalidnaami.com covering GDPR, LGPD, COPPA compliance, local-first Zoro AI privacy, and cookie preferences.' },
   { path: 'terms', title: 'Terms of Service | Khalid Naami', description: 'Terms of service for khalidnaami.com, covering content use, intellectual property, and liability.' },
   { path: 'disclaimer', title: 'Disclaimer | Khalid Naami', description: 'Research and educational disclaimer for khalidnaami.com.' },
   { path: 'intelligence', title: 'Intelligence Graph | Khalid Naami', description: 'Interactive D3.js knowledge graph connecting the research articles published on khalidnaami.com.' },
@@ -145,9 +166,99 @@ const exploreHtml =
 const tagSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const tagMap = new Map();
 for (const p of blogPosts) for (const t of p.tags || []) { const s = tagSlug(t); if (!tagMap.has(s)) tagMap.set(s, { name: t, posts: [] }); tagMap.get(s).posts.push(p); }
+const renderBooksList = (list, intro) =>
+  `<p>${escapeHtml(intro)}</p><ul>` +
+  list.map((b) => `<li><strong>${escapeHtml(b.title)}</strong> — ${escapeHtml(b.author)}</li>`).join('') +
+  '</ul>';
+
 const STATIC_BODY = {
-  'blog/tags': () => '<p>Browse articles by topic.</p><ul>' + [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length).map(([s, v]) => `<li><a href="/blog/tags/${s}/">${escapeHtml(v.name)}</a> (${v.posts.length})</li>`).join('') + '</ul>',
-  blog: () => `<p>Articles on quantitative finance, financial AI, data engineering, and global macro.</p>${postLinks(blogPosts)}`,
+  'blog/tags': () =>
+    '<p>Browse articles by topic across quantitative finance, global macroeconomics, credit markets, Python, and AI engineering.</p><ul>' +
+    [...tagMap.entries()]
+      .sort((a, b) => b[1].posts.length - a[1].posts.length)
+      .map(([s, v]) => `<li><a href="/blog/tags/${s}/">${escapeHtml(v.name)}</a> (${v.posts.length})</li>`)
+      .join('') +
+    '</ul>',
+  'blog/authors': () =>
+    `<p><strong>${escapeHtml(profileData.identity?.name || 'Khalid Naami')}</strong> — ${escapeHtml(profileData.identity?.role || 'Founder & CEO of KRONVEX')}. Based in ${escapeHtml(profileData.identity?.location || 'Rabat, Morocco')}.</p>` +
+    `<p>Author of ${blogPosts.length} technical research articles covering ${(profileData.identity?.expertise || ['Quantitative Finance', 'Options Greeks', 'Financial AI', 'Data Engineering', 'Global Macroeconomics']).map(escapeHtml).join(', ')}.</p>` +
+    `<h2>Recent Articles by Khalid Naami</h2>${postLinks(blogPosts.slice(0, 10))}`,
+  blog: () =>
+    `<p>Published research archive (${blogPosts.length} articles) on quantitative finance, options Greeks, Python/Rust/Go engineering, credit markets, and global macroeconomics.</p>${postLinks(blogPosts)}`,
+  'books/already-read': () =>
+    renderBooksList(
+      booksData.alreadyRead || [],
+      `Complete reading archive of ${(booksData.alreadyRead || []).length} books already read by Khalid Naami across quantitative finance, risk management, economics, systems engineering, and strategy.`
+    ),
+  'books/to-read': () =>
+    renderBooksList(
+      booksData.toRead || [],
+      `Curated reading wishlist of ${(booksData.toRead || []).length} books to read across derivatives, macroeconomics, artificial intelligence, distributed systems, and business strategy.`
+    ),
+  'resume/experience': () =>
+    '<p>Engineering, quantitative research, and founding leadership history of Khalid Naami.</p>' +
+    (resumeData.experience || [])
+      .map(
+        (e) =>
+          `<section><h2>${escapeHtml(e.title)} — ${escapeHtml(e.company)} (${escapeHtml(e.daterange)})</h2><p>${escapeHtml(e.summary)}</p></section>`
+      )
+      .join(''),
+  'resume/education': () =>
+    '<p>Academic formation in Business Administration, Global Macroeconomics, Advanced Software Technology, and Big Data Science.</p>' +
+    (resumeData.education || [])
+      .map(
+        (ed) =>
+          `<section><h2>${escapeHtml(ed.degree)} — ${escapeHtml(ed.school)} (${escapeHtml(ed.date)})</h2><ul>${(ed.summary || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul></section>`
+      )
+      .join(''),
+  'resume/articles': () =>
+    '<p>Selected technical research publications and engineering guides by Khalid Naami.</p><ul>' +
+    (resumeData.articles || [])
+      .map(
+        (a) =>
+          `<li><a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a> (${escapeHtml(a.conference)})</li>`
+      )
+      .join('') +
+    '</ul>',
+  mcp: () =>
+    `<p>Official read-only Code-Mode Model Context Protocol (MCP) server for khalidnaami.com (~433 schema tokens across 2 tools, 4-layer security, 0 dependencies).</p>` +
+    `<h2>Remote Streamable HTTP Endpoint</h2><p><code>https://mcp.khalidnaami.com/mcp</code> — supports JSON-RPC 2.0 (2025-03-26 &amp; 2026-07-28 server/discover) with zero authentication required.</p>` +
+    `<h2>Code-Mode Tools</h2><ul>${(mcpManifestData.tools?.codeModeRemote || ['khalidnaami_search', 'khalidnaami_query']).map((t) => `<li><code>${escapeHtml(t)}</code></li>`).join('')}</ul>` +
+    `<h2>MCP Resources</h2><ul>${(mcpManifestData.resources || []).map((r) => `<li><code>${escapeHtml(r)}</code></li>`).join('')}</ul>` +
+    `<h2>Prompts &amp; Distribution</h2><ul><li>Prompts: ${(mcpManifestData.prompts || []).map((p) => `<code>${escapeHtml(p)}</code>`).join(', ')}</li><li>Discovery Manifest: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a></li><li>LobeHub Marketplace: <a href="https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp">khalid-naami-khalidnaami-mcp</a></li><li>GitHub Repository: <a href="https://github.com/khalid-naami/khalidnaami-mcp">khalid-naami/khalidnaami-mcp</a></li></ul>`,
+  cli: () =>
+    `<p>Official zero-dependency Node.js Terminal CLI (<code>khalidnaami</code> / <code>kn</code> v2.1.0) engineered exclusively for khalidnaami.com with 22 native capabilities, TrueColor ReplSkin, 4 themes, and deterministic <code>--json</code> / <code>--output-format stream-json</code> agent modes.</p>` +
+    `<h2>1-Command Installation (Node.js &gt;= 18)</h2><ul><li>Windows (PowerShell): <code>irm https://khalidnaami.com/cli/install.ps1 | iex</code></li><li>macOS / Linux: <code>curl -fsSL https://khalidnaami.com/cli/install.sh | sh</code></li><li>GitHub Repository: <a href="https://github.com/khalid-naami/khalidnaami-cli">khalid-naami/khalidnaami-cli</a></li></ul>` +
+    `<h2>Core Capabilities</h2><ul><li>Live Code-Mode MCP archive access: <code>profile</code>, <code>blog</code> (${blogPosts.length} articles), <code>books</code> (${booksData.counts?.total || 200} books), <code>resume</code>, <code>projects</code> (including Dashboard Options v3), <code>timeline</code></li><li>AI &amp; Interactive Lab: <code>zoro</code> (AI RAG citations), <code>graph</code> (Intelligence Knowledge Graph), <code>game</code> (Mewtwo Pokéball Collector alternate-screen arcade)</li><li>Offline Quantitative Engine: <code>greeks</code> (Black-Scholes-Merton + Vanna/Charm), <code>kelly</code> (Kelly Criterion sizing), <code>sharpe</code> (Sharpe, Sortino, Max Drawdown, CAGR)</li><li>MCP Config Generator for 8 coding agents (Antigravity, Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Zed, Codex)</li></ul>`,
+  intelligence: () =>
+    `<p>Interactive D3.js Intelligence Knowledge Graph visualizing semantic relationships and topic co-occurrences across all ${blogPosts.length} quantitative finance, global macroeconomics, and AI engineering articles on khalidnaami.com.</p>` +
+    `<h2>Top Research Topic Clusters</h2><ul>` +
+    [...tagMap.entries()]
+      .sort((a, b) => b[1].posts.length - a[1].posts.length)
+      .slice(0, 12)
+      .map(([s, v]) => `<li><a href="/blog/tags/${s}/">${escapeHtml(v.name)}</a> — ${v.posts.length} connected articles</li>`)
+      .join('') +
+    '</ul>',
+  chat: () =>
+    `<p>Zoro AI Chat is a privacy-first local RAG research assistant integrated directly into khalidnaami.com. All queries run locally via Ollama or browser retrieval with verified citations drawn strictly from Khalid Naami's ${blogPosts.length} published research articles.</p>` +
+    `<h2>Indexed Research Topics</h2><ul>${blogPosts.slice(0, 10).map((p) => `<li><a href="${withSlash(p.url)}">${escapeHtml(p.title)}</a></li>`).join('')}</ul>`,
+  game: () =>
+    `<p>Play the Mewtwo Pokéball Collector interactive browser arcade built by Khalid Naami directly on khalidnaami.com — catch Pokéballs (+10) and Master Balls (+50) while dodging Shadow Orbs across escalating waves.</p>` +
+    `<p>Also playable offline in your terminal in TrueColor ANSI via <code>khalidnaami game</code> (<a href="/cli/">Official Terminal CLI</a>).</p>`,
+  privacy: () =>
+    `<p>Privacy Policy for Khalid Naami's personal website (khalidnaami.com), covering GDPR, LGPD, and COPPA compliance.</p>` +
+    `<h2>Local-First Zoro AI Privacy</h2><p>Zoro AI Chat runs on a privacy-first local architecture; conversations and queries are never collected or stored on our servers.</p>` +
+    `<h2>Cookies, Analytics &amp; Rights</h2><p>Details voluntary communications, standard server logs, Google Analytics &amp; AdSense cookie opt-out options, and EU GDPR data access, rectification, erasure, and objection rights.</p>`,
+  'media/interviews': () =>
+    `<p>Recorded interviews and conversations with Khalid Naami, Founder &amp; CEO of KRONVEX, covering quantitative finance, options microstructure, Dashboard Options v3, local-first AI, and systems architecture. Press and interview requests: <a href="/contact/">contact Khalid Naami</a>.</p>`,
+  'media/news-mentions': () =>
+    `<p>Press coverage, independent news mentions, and media kit references for Khalid Naami and KRONVEX (kronvex.org). For media inquiries contact research@kronvex.org or visit the <a href="/contact/">contact page</a>.</p>`,
+  'media/podcasts': () =>
+    `<p>Podcast appearances and long-form audio discussions with Khalid Naami on derivatives analytics, Rust/Go financial systems, local-first AI agents, and global macroeconomics.</p>`,
+  'media/product-videos': () =>
+    `<p>Product walkthroughs, architecture demos, and technical showcases from Khalid Naami and KRONVEX, including Dashboard Options v3, KRONVEX AI tools, Code-Mode MCP servers, and terminal CLIs.</p>`,
+  'media/webinars': () =>
+    `<p>Technical webinars, engineering workshops, and live sessions hosted by Khalid Naami on quantitative modeling, high-performance Python/Rust data pipelines, and financial AI engineering.</p>`,
 };
 for (const r of STATIC_ROUTES) {
   writeRouteHtml(r.path, {
