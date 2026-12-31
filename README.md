@@ -1,37 +1,37 @@
 <p align="center">
-  <img src="./static/img/khalid-banner.svg" alt="Khalid Naami Personal Website & Research Blog Banner" width="100%" />
+  <img src="./static/img/khalid-banner.svg" alt="Khalid Naami Personal Website & Research Archive Banner" width="100%" />
 </p>
 
 <h1 align="center">⚡ Khalid Naami — Personal Website &amp; Research Archive</h1>
 
 <p align="center">
-  <strong>Open-source code and writings for <a href="https://khalidnaami.com">khalidnaami.com</a> — my personal website where I publish analyses and articles on Quantitative Finance (Options Greeks), Artificial Intelligence, Data Engineering, and Global Macroeconomics, complete with a D3.js Knowledge Graph and a local Ollama RAG chat.</strong>
+  <strong>Open-source platform and research archive for <a href="https://khalidnaami.com/">khalidnaami.com</a> — built with Vite 8, React 19, TypeScript 7, and Tailwind CSS v4. Covers Quantitative Finance (Options Greeks), Global Macroeconomics, Financial AI, and Data Engineering, complete with a D3.js Second Brain graph, a local Ollama RAG terminal, a 2-tool Code-Mode MCP server, and a zero-dependency Node.js CLI.</strong>
 </p>
 
 <p align="center">
   <a href="#-about-this-website--analytical-focus"><b>Analytical Focus</b></a> •
-  <a href="#-interactive-features-on-the-site"><b>Site Features</b></a> •
+  <a href="#-interactive-features--pages"><b>Features &amp; Pages</b></a> •
+  <a href="#-mcp-server--terminal-cli"><b>MCP &amp; CLI</b></a> •
   <a href="#-visual-interface-showcase"><b>Visual Showcase</b></a> •
-  <a href="#-site-architecture--publishing-pipeline"><b>Architecture</b></a> •
-  <a href="#-content-distribution-rss--search-indexing"><b>Feeds &amp; Indexing</b></a> •
+  <a href="#-site-architecture--build-pipeline"><b>Architecture</b></a> •
   <a href="#-repository-structure"><b>Structure</b></a> •
   <a href="#-local-development--build-guide"><b>Local Setup</b></a>
 </p>
 
 <p align="center">
-  <a href="https://khalidnaami.com"><img src="https://img.shields.io/badge/Personal%20Website-khalidnaami.com-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Personal Website: khalidnaami.com" /></a>
-  <img src="https://img.shields.io/badge/Built%20With-Docusaurus%203.10%20%7C%20React%2018%20%7C%20TypeScript-6366f1?style=for-the-badge&logo=react&logoColor=white" alt="Docusaurus 3.10 | React 18 | TypeScript" />
-  <img src="https://img.shields.io/badge/Interactive-D3.js%20Second%20Brain%20%2B%20Local%20Ollama%20RAG-8b5cf6?style=for-the-badge" alt="D3.js Second Brain + Local Ollama RAG" />
-  <img src="https://img.shields.io/badge/Publishing-LLMs.txt%20%2B%20Schema.org%20%2B%20IndexNow-10b981?style=for-the-badge" alt="LLMs.txt + Schema.org + IndexNow" />
+  <a href="https://khalidnaami.com/"><img src="https://img.shields.io/badge/Website-khalidnaami.com-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website: khalidnaami.com" /></a>
+  <img src="https://img.shields.io/badge/Stack-Vite%208%20%7C%20React%2019%20%7C%20Tailwind%20v4-6366f1?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8 | React 19 | Tailwind v4" />
+  <a href="https://khalidnaami.com/mcp/"><img src="https://img.shields.io/badge/MCP%20Server-Code%20Mode%20(~433%20tokens)-8b5cf6?style=for-the-badge" alt="Code-Mode MCP Server" /></a>
+  <a href="https://khalidnaami.com/cli/"><img src="https://img.shields.io/badge/CLI-khalidnaami%20v2.1.0%20(Node.js)-10b981?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="khalidnaami CLI v2.1.0" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Quantitative%20Finance-Options%20Greeks%20(Delta%20%7C%20Gamma%20%7C%20Vanna%20%7C%20Charm)-f59e0b?style=flat-square" alt="Options Greeks" />
-  <img src="https://img.shields.io/badge/Macro-Global%20Macroeconomics-06b6d4?style=flat-square" alt="Global Macroeconomics" />
-  <img src="https://img.shields.io/badge/Search-Algolia%20DocSearch%20%2B%20Multi--RSS-3b82f6?style=flat-square" alt="Algolia & Multi-RSS" />
-  <img src="https://img.shields.io/badge/Styling-Tailwind%20CSS%20%2B%20KaTeX%20LaTeX-14b8a6?style=flat-square" alt="Tailwind CSS + KaTeX" />
-  <a href="https://x.com/khalidnaami0"><img src="https://img.shields.io/badge/X%20(Twitter)-%40khalidnaami0-000000?style=flat-square&logo=x&logoColor=white" alt="@khalidnaami0" /></a>
+  <a href="https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp"><img src="https://lobehub.com/badge/mcp/khalid-naami-khalidnaami-mcp" alt="MCP Badge" /></a>
+  <img src="https://img.shields.io/badge/i18n-6%20Languages%20(EN%20%7C%20AR%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20ZH)-14b8a6?style=flat-square" alt="6 Languages" />
+  <img src="https://img.shields.io/badge/SEO-Static%20HTML%20%2B%20Schema.org%20%2B%20LLMs.txt-f59e0b?style=flat-square" alt="Static SEO + Schema.org + LLMs.txt" />
+  <a href="https://x.com/khalidnaami0"><img src="https://img.shields.io/badge/X-%40khalidnaami0-000000?style=flat-square&logo=x&logoColor=white" alt="@khalidnaami0" /></a>
   <a href="https://www.linkedin.com/in/khalid-naami/"><img src="https://img.shields.io/badge/LinkedIn-Khalid%20Naami-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://www.youtube.com/@khalid-naami"><img src="https://img.shields.io/badge/YouTube-%40khalid--naami-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube" /></a>
   <a href="https://kronvex.org"><img src="https://img.shields.io/badge/KRONVEX-kronvex.org-1d4ed8?style=flat-square" alt="KRONVEX" /></a>
 </p>
 
@@ -39,31 +39,58 @@
 
 ## ✍️ About This Website & Analytical Focus
 
-**[khalidnaami.com](https://khalidnaami.com)** is the personal website of **Khalid Naami** — Founder & CEO of **[KRONVEX](https://kronvex.org)**.
+**[khalidnaami.com](https://khalidnaami.com/)** is the personal website and research archive of **Khalid Naami** — Founder & CEO of **[KRONVEX](https://kronvex.org)** (building institutional quantitative tools, including **Dashboard Options v3**).
 
-I use this website primarily to write and share my independent analyses, research essays, and notes across the subjects I study and work on, alongside a few interactive tools I built to help readers explore and query my articles.
+The site publishes independent essays, quantitative frameworks, and technical walkthroughs, paired with interactive browser tools, a Cloudflare Workers MCP endpoint, and a standalone terminal CLI backed by the same static build artifacts.
 
-### Domains Covered in My Analyses
+### Domains Covered
 
-| Domain | What I Write & Analyze | Core Topics & Methods |
+| Domain | Focus Areas | Core Topics & Stack |
 |---|---|---|
-| **📈 1. Quantitative Finance & Options Greeks** | Market microstructure, options dealer positioning, **Gamma Exposure (`GEX`)**, `0DTE` flows, and options Greeks (**`Delta`**, **`Gamma`**, **`Vanna`**, **`Charm`**, **`Vomma`**, **`Vega`**). | Black-Scholes-Merton math, volatility dynamics, and analysis using CBOE, OPRA, Deribit & Binance market data. |
-| **🌍 2. Global Macroeconomics** | Sovereign debt dynamics, central bank liquidity cycles, FX and bond yield dislocations, commodities, and intermarket relationships. | Macroeconomic indicators, purchasing power parity (`PPP`), fiscal/monetary transmission, and cross-asset analysis. |
-| **🧠 3. Artificial Intelligence & Data Science** | Practical AI systems, local LLMs, vector embeddings, client-side Retrieval-Augmented Generation (`RAG`), and quantitative data analysis. | Ollama (`llama3.2`, `nomic-embed-text`), cosine similarity retrieval, Python (`Pandas`, `NumPy`, `SciPy`, `Polars`) & TypeScript. |
-| **🛠️ 4. Software Engineering Projects** | Technical walkthroughs of my coding projects, reading lists, and interactive web experiments. | Docusaurus 3, React 18, D3.js v7, HTML5 Canvas, Recharts, Leaflet, and KaTeX mathematical typesetting. |
+| **📈 1. Quantitative Finance & Options Greeks** | Market microstructure, dealer positioning, **Gamma Exposure (`GEX`)**, `0DTE` flows, and higher-order Greeks (**`Delta`**, **`Gamma`**, **`Vanna`**, **`Charm`**, **`Vomma`**, **`Vega`**). | Black-Scholes-Merton pricing, Kelly sizing, volatility surfaces, and options flow modeling. |
+| **🌍 2. Global Macroeconomics** | Sovereign debt cycles, central bank liquidity, FX interventions, repo/collateral stress, credit downswings, and housing/labor market dynamics. | Cross-asset macro indicators, sovereign bond yields, and monetary transmission. |
+| **🧠 3. Financial AI & Data Engineering** | Practical AI systems, client-side Retrieval-Augmented Generation (`RAG`), local LLMs, and high-throughput quantitative data pipelines. | Python (`Pandas`, `Polars`, `NumPy`, `SciPy`, `Numba`, `Plotly`, `Streamlit`), Ollama (`llama3.2`, `nomic-embed-text`), and MCP Code Mode. |
+| **🛠️ 4. Software & Systems Architecture** | Production frontend engineering, static crawler SEO pipelines, interactive visualizations, and zero-dependency CLI/MCP tooling. | Vite 8 (Rolldown), React 19, TypeScript 7, Tailwind CSS v4, D3.js v7, Recharts v3, Leaflet, KaTeX, and Cloudflare Workers. |
 
 ---
 
-## 🧩 Interactive Features on the Site
+## 🧩 Interactive Features & Pages
 
-| Page / Feature | Route / Location | What It Does |
+| Page / Feature | Route & Source | What It Does |
 |---|---|---|
-| **📰 Research Blog & Volume Chart** | [`/blog`](https://khalidnaami.com/blog) · [`src/components/Blog/CustomBlogList.tsx`](src/components/Blog/CustomBlogList.tsx) | Filterable article archive with tag chips (`tag:name`), reading-time filter, sector quick-cards, and an interactive Recharts word-volume timeline ([`BlogHistory.tsx`](src/components/BlogHistory.tsx)). |
-| **🧠 Second Brain (Intelligence Graph)** | [`/intelligence`](https://khalidnaami.com/intelligence) · [`src/components/Intelligence/`](src/components/Intelligence/) | Interactive **D3.js v7 force-directed graph** linking all of my blog posts by shared tags, sized by word count and shaded by recency, with `d3.quadtree` hover/click inspection. |
-| **💻 Zoro AI Terminal (Local Ollama Chat)** | [`/chat`](https://khalidnaami.com/chat) · [`src/pages/chat.tsx`](src/pages/chat.tsx) | Client-side RAG interface that connects directly to **your own local Ollama instance**, embeds my blog posts in your browser from [`/graph-data.json`](static/graph-data.json), and answers questions using only my articles with source links. |
-| **📊 Market & Prediction Tapes** | [`src/components/PolymarketTape/`](src/components/PolymarketTape/) · [`src/components/TickerTape.js`](src/components/TickerTape.js) | Footer market ticker displaying live **Polymarket** event odds alongside a **TradingView** tape (`S&P 500`, `Nasdaq 100`, `SPY`, `QQQ`, `Gold`, `Silver`, `WTI Oil`, `BTC`, `ETH`, `NVDA`). |
-| **📚 Books, Media, Resume & Travel Map** | [`/books/to-read`](https://khalidnaami.com/books/to-read) · [`/resume/experience`](https://khalidnaami.com/resume/experience) · [`KhalidTravelMap.js`](src/components/home/KhalidTravelMap.js) | Personal reading lists, project showcases, academic/work timeline, and an interactive **React-Leaflet** map of cities I have visited. |
-| **🎮 Mini-Game (Mewtwo / Mew vs. Pokéballs)** | [`/game`](https://khalidnaami.com/game) · [`src/components/PokemonGame/PokemonGame.tsx`](src/components/PokemonGame/PokemonGame.tsx) | A fun HTML5 Canvas + Web Audio API arcade mini-game embedded on the site, accompanied by technical blog posts explaining how it was built. |
+| **📰 Research Blog & Volume Chart** | [`/blog/`](https://khalidnaami.com/blog/) · [`src/pages/BlogListPage.tsx`](src/pages/BlogListPage.tsx) · [`src/components/Blog/CustomBlogList.tsx`](src/components/Blog/CustomBlogList.tsx) | 26 Markdown research articles with KaTeX math, tag filtering (`/blog/tags/`), reading-time filters, authors directory (`/blog/authors/`), and a Recharts word-volume timeline ([`BlogHistory.tsx`](src/components/BlogHistory.tsx)). |
+| **🧠 Second Brain (Intelligence Graph)** | [`/intelligence/`](https://khalidnaami.com/intelligence/) · [`src/components/Intelligence/`](src/components/Intelligence/) | Interactive **D3.js v7 force-directed graph** linking articles by shared tags, sized by word count and shaded by recency, with `d3.quadtree` hover/click inspection. |
+| **💻 Zoro AI Terminal (Local Ollama RAG)** | [`/chat/`](https://khalidnaami.com/chat/) · [`src/pages/chat.tsx`](src/pages/chat.tsx) | Client-side RAG interface connecting to **your own local Ollama instance**, embedding articles from [`/graph-data.json`](static/graph-data.json) in the browser and answering with direct source citations. |
+| **🔌 Official Code-Mode MCP Hub** | [`/mcp/`](https://khalidnaami.com/mcp/) · [`src/pages/mcp.tsx`](src/pages/mcp.tsx) | Live documentation, schema inspection, and ready-to-copy client configs (Claude, Cursor, VS Code, Antigravity, Windsurf, Zed) for the `khalidnaami-mcp` server. |
+| **⌨️ Official Terminal CLI Hub** | [`/cli/`](https://khalidnaami.com/cli/) · [`src/pages/cli.tsx`](src/pages/cli.tsx) | Interactive showcase, real command outputs, and one-line installers (`install.sh` / `install.ps1`) for the zero-dependency `khalidnaami` / `kn` CLI (`v2.1.0`). |
+| **🔎 Instant Search & 6-Language i18n** | [`src/components/SearchModal.tsx`](src/components/SearchModal.tsx) · [`src/i18n/`](src/i18n/) | Client-side `Ctrl+K` / `Cmd+K` search across posts, books, resume, CLI, and MCP pages, plus UI localization across **English, Arabic (RTL), French, Spanish, German, and Chinese (`zh-CN`)**. |
+| **📊 Live Market & Prediction Tapes** | [`src/components/PolymarketTape/`](src/components/PolymarketTape/) · [`src/components/TickerTape.jsx`](src/components/TickerTape.jsx) | Footer market ticker combining live **Polymarket** event odds with a **TradingView** tape (`S&P 500`, `Nasdaq 100`, `SPY`, `QQQ`, `Gold`, `Silver`, `WTI Oil`, `BTC`, `ETH`, `NVDA`). |
+| **📚 Books, Resume, Media & Travel Map** | [`/books/already-read/`](https://khalidnaami.com/books/already-read/) · [`/books/to-read/`](https://khalidnaami.com/books/to-read/) · [`/resume/experience/`](https://khalidnaami.com/resume/experience/) · [`/media/interviews/`](https://khalidnaami.com/media/interviews/) | Curated library (94 books read + 106 to read), work/education/research archive, media appearances, and an interactive **Leaflet** travel map ([`KhalidTravelMap.jsx`](src/components/home/KhalidTravelMap.jsx)). |
+| **🎮 Mini-Game (Mewtwo / Mew vs. Pokéballs)** | [`/game/`](https://khalidnaami.com/game/) · [`src/components/PokemonGame/PokemonGame.tsx`](src/components/PokemonGame/PokemonGame.tsx) | HTML5 Canvas + Web Audio API arcade game with interactive mechanics also ported into the terminal CLI. |
+
+---
+
+## 🔌 MCP Server & Terminal CLI
+
+Both developer interfaces run directly off the structured JSON datasets generated by `scripts/generate-mcp-data.mjs` (`static/mcp/data/*.json`) — keeping the website, remote Worker, local `stdio` server, and CLI permanently in sync with zero REST backend overhead.
+
+### 1. Code-Mode MCP Server (`khalidnaami-mcp`)
+- **Remote Endpoint (Cloudflare Workers)**: `https://mcp.khalidnaami.com/mcp` ([`cloudflare-mcp-worker/worker.js`](cloudflare-mcp-worker/worker.js))
+- **Local `stdio` Runtime**: [`static/mcp/khalidnaami-mcp.mjs`](static/mcp/khalidnaami-mcp.mjs) (zero dependencies, Node.js `>=18`)
+- **Token Footprint**: **~433 tokens** via 2-tool Code Mode (`search` + `execute`), with 5 resources and 4 prompts
+- **Discovery & Marketplace**: [`/.well-known/mcp.json`](static/.well-known/mcp.json) · [`/mcp/SKILL.md`](static/mcp/SKILL.md) · [LobeHub MCP Marketplace](https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp) · [GitHub Repo](https://github.com/khalid-naami/khalidnaami-mcp)
+
+### 2. Official Terminal CLI (`khalidnaami` / `kn` v2.1.0)
+- **Runtime**: Zero-dependency pure Node.js (`>=18`) — [`static/cli/khalidnaami.mjs`](static/cli/khalidnaami.mjs) · [GitHub Repo](https://github.com/khalid-naami/khalidnaami-cli)
+- **22 Built-In Capabilities**: Query blog posts, books, resume, profile, and terminal knowledge graph; run Black-Scholes Greeks (`greeks`) and Kelly criterion sizing (`kelly`); launch the terminal Mewtwo arena (`game`).
+- **Quick Install**:
+  ```bash
+  # macOS / Linux
+  curl -fsSL https://khalidnaami.com/cli/install.sh | bash
+
+  # Windows (PowerShell)
+  irm https://khalidnaami.com/cli/install.ps1 | iex
+  ```
 
 ---
 
@@ -75,7 +102,7 @@ I use this website primarily to write and share my independent analyses, researc
 </p>
 
 <p align="center">
-  <em>Left: <b>Second Brain Graph</b> connecting articles across Quantitative Finance, Engineering &amp; Macro. Right: <b>Zoro Chat Terminal</b> running local client-side RAG over my posts via Ollama.</em>
+  <em>Left: <b>Second Brain Graph</b> connecting articles across Quantitative Finance, Engineering &amp; Macro. Right: <b>Zoro Chat Terminal</b> running local client-side RAG over the archive via Ollama.</em>
 </p>
 
 <p align="center">
@@ -83,74 +110,57 @@ I use this website primarily to write and share my independent analyses, researc
 </p>
 
 <p align="center">
-  <em>Sequence diagram showing how the browser-side embedding and Ollama RAG retrieval flow works on <code>/chat</code>.</em>
+  <em>Sequence diagram showing the browser-side embedding and local Ollama RAG retrieval flow on <code>/chat/</code>.</em>
 </p>
 
 ---
 
-## 🏗️ Site Architecture & Publishing Pipeline
+## 🏗️ Site Architecture & Build Pipeline
 
-Whenever the site builds, custom Docusaurus plugins and Node.js scripts process the Markdown articles in `blog/` and `content/` to generate static pages, graph data, AI context files, RSS feeds, and sitemaps:
+`npm run build` executes a 4-stage Node.js + Vite 8 pipeline that compiles Markdown content, generates MCP/CLI data snapshots, bundles split JS chunks with Rolldown, and pre-renders static crawler-ready HTML routes into `dist/` for GitHub Pages (fronted by Cloudflare):
 
 ```mermaid
 flowchart TD
-    subgraph Content["📝 Personal Writings & Content"]
-        MD["blog/*.md & content/**/*.md\n(KaTeX Math + Frontmatter + Media)"]
-        CSV["views.csv (Optional GA4 Views Export)"]
+    subgraph Source["📝 Content & Application Source"]
+        MD["blog/*.md (26 posts) & src/pages/*.md\n(KaTeX Math + Frontmatter + Normalized Links)"]
+        APP["src/ (React 19 + TypeScript 7 + Tailwind v4\n+ 6-Locale i18n + D3/Recharts/Leaflet)"]
     end
 
-    subgraph BuildEngine["⚙️ Docusaurus 3.10 + Build Scripts"]
-        Plugin["blog-llms-plugin (docusaurus.config.js)\nFrontmatter Extraction & Schema.org Selection"]
-        Popular["scripts/update-popular-posts.js\nSorts graph-data.json by Views"]
-        Turbo["scripts/generate-yandex-turbo.js\nYandex Turbo RSS 2.0 Generator"]
-        XMLFix["scripts/fix-xml.js\nXML Ampersand Sanitizer"]
+    subgraph Pipeline["⚙️ 4-Stage Build Pipeline (npm run build)"]
+        S1["1. scripts/build-content.mjs\nParses Markdown + KaTeX + Trailing-Slash Links"]
+        S2["2. scripts/generate-mcp-data.mjs\nBuilds Profile, Blog, Books & Resume JSONs"]
+        S3["3. vite build (Vite 8 + Rolldown)\nManual Code Splitting → dist/assets/"]
+        S4["4. scripts/postbuild-gh-pages.mjs\nPre-renders Static Route HTML, 404, RSS & Sitemaps"]
     end
 
-    subgraph GeneratedArtifacts["📦 Generated Site Data & Feeds"]
-        GraphJSON["static/graph-data.json\n(Full Article Metadata & Content Feed)"]
-        LLMsTxt["/blog/llms.txt & /blog/llms-full.txt\n(AI Crawler Context Files)"]
-        RSS["/blog/universal-rss.xml & /yandex-news-turbo.xml\n(Full-Text RSS 2.0 + MRSS Media)"]
-        Sitemaps["/sitemap-index.xml + /blog/news-sitemap.xml\n+ /blog/image-sitemap.xml"]
+    subgraph Artifacts["📦 Generated Data & Distribution Artifacts"]
+        GEN["src/generated/{blog-data,pages-data}.json\nstatic/{graph-data,homepage-posts}.json"]
+        MCPDATA["static/mcp/data/*.json\n(profile, blog, blog-content, books, resume)"]
+        DIST["dist/ (Static HTTP-200 HTML per Route + Schema.org\n+ Clean 404 + sitemap.xml + rss.xml + blog/llms.txt)"]
     end
 
-    subgraph BrowserRuntime["🖥️ Interactive Pages in the Browser"]
-        Brain["🧠 D3.js Second Brain (/intelligence)\n(Canvas + SVG + Quadtree Search)"]
-        RAG["🤖 Zoro Local Chat (/chat)\n(Local Ollama Embeddings + Cosine Similarity)"]
-        Tapes["📡 Live Footer Tickers\n(Polymarket Gamma API + TradingView)"]
+    subgraph Clients["🌐 Consumers"]
+        WEB["khalidnaami.com (GitHub Pages + Cloudflare)\n/blog/ • /intelligence/ • /chat/ • /mcp/ • /cli/ • /game/"]
+        MCP["mcp.khalidnaami.com/mcp\n(Cloudflare Worker + Local stdio MCP)"]
+        CLI["khalidnaami / kn CLI v2.1.0\n(Zero-Dep Node.js Terminal Client)"]
     end
 
-    subgraph Indexing["🌐 Search & Feed Notifications"]
-        IndexNow["scripts/indexnow.js\nPings Bing • Yandex • Naver • Seznam • Yep"]
-    end
-
-    MD --> Plugin
-    CSV --> Popular
-    Popular --> GraphJSON
-    Plugin --> GraphJSON
-    Plugin --> LLMsTxt
-    Plugin --> RSS
-    Plugin --> Sitemaps
-    MD --> Turbo --> RSS
-    RSS --> XMLFix
-    GraphJSON --> Brain
-    GraphJSON --> RAG
-    Sitemaps --> IndexNow
+    MD --> S1 --> GEN
+    GEN --> S2 --> MCPDATA
+    GEN --> S3
+    APP --> S3
+    S3 --> S4
+    MCPDATA --> S4 --> DIST
+    DIST --> WEB
+    MCPDATA --> MCP
+    MCPDATA --> CLI
 ```
 
----
-
-## 🌐 Content Distribution, RSS & Search Indexing
-
-The build pipeline automatically packages my analyses so both human readers and search/AI engines can discover and read them accurately:
-
-1. **`llms.txt` & `llms-full.txt` (`blog-llms-plugin`)**:
-   Automatically generates an article index (`/blog/llms.txt`) and a complete Markdown compilation (`/blog/llms-full.txt`) on every build.
-2. **Sector-Aware `Schema.org` JSON-LD**:
-   Tags in each article's frontmatter automatically assign structured schema types (`TechArticle` for Science & Technology and `NewsArticle` for Global Economy).
-3. **Sitemaps & Multi-Format RSS**:
-   Generates `sitemap.xml`, `sitemap-index.xml`, **Google News Sitemap** (`/blog/news-sitemap.xml`), **Image Sitemap** (`/blog/image-sitemap.xml`), **Universal RSS 2.0** (`/blog/universal-rss.xml`), and **Yandex Turbo RSS** (`/yandex-news-turbo.xml`).
-4. **Automated `IndexNow` Pings ([`scripts/indexnow.js`](scripts/indexnow.js))**:
-   During `postbuild`, all `<loc>` URLs from `build/sitemap.xml` are submitted to **Bing (`api.indexnow.org`)**, **Yandex**, **Naver**, **Seznam**, and **Yep**.
+### Technical SEO & Static Pre-Rendering Highlights
+- **Static HTTP-200 Route Entrypoints (`scripts/postbuild-gh-pages.mjs`)**: Every core route, tag page, and blog post gets its own `dist/<route>/index.html` with unique `<title>`, `<meta name="description">`, trailing-slash canonical URL, Open Graph / Twitter tags, `Schema.org` JSON-LD, and rich pre-rendered crawler HTML injected directly from `static/mcp/data/*.json` and `src/generated/blog-data.json`.
+- **Clean Zero-Redirect `404.html`**: Missing or removed URLs receive a true HTTP `404` page with `<meta name="robots" content="noindex, nofollow" />` and zero JS redirects — preventing false redirect or duplicate canonical alerts in Search Console.
+- **Unified Trailing-Slash Links**: `scripts/build-content.mjs` automatically normalizes internal Markdown links to trailing `/` to match GitHub Pages canonical URLs.
+- **Feeds & AI Discovery**: Generates `sitemap.xml`, `sitemap-index.xml`, `/blog/rss.xml`, `/blog/universal-rss.xml`, `/llms.txt`, `/blog/llms.txt`, `/.well-known/mcp.json`, and `/.well-known/agent-card.json` (while disallowing raw `/mcp/data/` JSON files from search engine crawling via `static/robots.txt`).
 
 ---
 
@@ -159,47 +169,54 @@ The build pipeline automatically packages my analyses so both human readers and 
 ```text
 khalid-naami.github.io/
 ├── .github/workflows/
-│   └── github-pages.yml              # GitHub Pages automated build & deploy workflow
-├── blog/                             # Research articles & analyses (.md)
-├── content/                          # Books, Media & Resume pages (.md)
+│   └── github-pages.yml              # Node 24 + npm ci + npm run build → GitHub Pages (dist/)
+├── blog/                             # 26 research articles & analyses (.md) + authors.yml
+├── cloudflare-mcp-worker/            # Cloudflare Worker (mcp.khalidnaami.com/mcp) + wrangler.toml
+├── content/                          # Books, Media & Resume section definitions
 ├── scripts/
-│   ├── update-popular-posts.js       # Optional GA4 views.csv ranking for static/graph-data.json
-│   ├── generate-yandex-turbo.js      # Builds Yandex Turbo RSS 2.0 feed
-│   ├── fix-xml.js                    # Fixes unescaped ampersands in RSS/Atom XML
-│   ├── indexnow.js                   # Submits sitemap URLs to IndexNow endpoints
-│   └── tag_blogs.js                  # Frontmatter tag helper script
+│   ├── build-content.mjs             # Markdown + KaTeX compiler & trailing-slash normalizer
+│   ├── generate-mcp-data.mjs         # Generates static/mcp/data/*.json from site content
+│   ├── postbuild-gh-pages.mjs        # Static HTML pre-renderer, clean 404, RSS, sitemaps & llms.txt
+│   ├── audit-links.mjs               # Internal link & trailing-slash verifier
+│   ├── audit-meta.mjs                # Meta tag & canonical auditor
+│   └── audit-src.mjs                 # Source hygiene auditor
 ├── src/
 │   ├── components/
-│   │   ├── Blog/                     # CustomBlogList search, tag & reading-time filter
-│   │   ├── BlogPokemonGame/          # Interactive visual demos embedded in game blog posts
-│   │   ├── CustomFooter/             # Site footer + Polymarket & TradingView ticker tapes
-│   │   ├── DesignSystem/             # Reusable UI components (Button, Card, Heading, StatBlock, Tag)
-│   │   ├── General/                  # Articles, Books, Courses, Education, Experience, Videos lists
-│   │   ├── Intelligence/             # D3.js Second Brain graph (GraphCanvas, GraphContainer, GraphControls)
-│   │   ├── PokemonGame/              # HTML5 Canvas + Web Audio API mini-game
+│   │   ├── Blog/                     # CustomBlogList (tag chips, search & reading-time filter)
+│   │   ├── BlogPokemonGame/          # Interactive game mechanics demos
+│   │   ├── Books/                    # BooksAlreadyRead (94) & BooksToRead (106)
+│   │   ├── CustomFooter/             # Footer, social links, Polymarket & TradingView tapes
+│   │   ├── DesignSystem/             # Button, Card, Divider, Heading, Indicator, StatBlock, Tag
+│   │   ├── General/                  # Shared list views, modals & utilities
+│   │   ├── Intelligence/             # D3.js v7 Second Brain (GraphCanvas, GraphContainer, GraphControls)
+│   │   ├── Media/                    # Interviews, Podcasts, Webinars, Product Videos, News Coverage
+│   │   ├── PokemonGame/              # HTML5 Canvas + Web Audio API arcade mini-game
 │   │   ├── PolymarketTape/           # Live Polymarket odds gauge tape
-│   │   ├── Terminal/                 # Zoro terminal UI & source citation preview
-│   │   └── home/                     # Homepage sections (WhoAmI, Beliefs, LatestPosts, KhalidTravelMap, Journey)
-│   ├── hooks/
-│   │   └── useBlogFeed.ts            # Hook to load graph-data.json
-│   ├── lib/
-│   │   ├── fetchFeed.ts              # Word-count, color-hue interpolation & image extraction
-│   │   └── analytics.ts              # Google Tag Manager / gtag event helper
-│   ├── pages/
-│   │   ├── index.js                  # Homepage
-│   │   ├── intelligence.js           # D3.js Second Brain page
-│   │   ├── chat.tsx                  # Local Ollama RAG chat page
-│   │   ├── game.tsx                  # Mini-game page
-│   │   └── privacy.tsx               # Privacy Policy (GDPR, LGPD & COPPA)
-│   └── theme/                        # Swizzled Docusaurus theme wrappers
+│   │   ├── Resume/                   # Experience, Education, Articles & Courses views
+│   │   ├── Terminal/                 # Zoro Ollama RAG terminal UI & citations
+│   │   ├── home/                     # WhoAmI, Beliefs, LatestPosts, Journey, OutsideWork, TravelMap
+│   │   ├── LanguageSwitcher.tsx      # 6-language switcher (EN, AR RTL, FR, ES, DE, ZH-CN)
+│   │   └── SearchModal.tsx           # Client-side Ctrl+K / Cmd+K instant search
+│   ├── i18n/                         # I18nContext & locale dictionaries (en, ar, fr, es, de, zh-CN)
+│   ├── pages/                        # App routes (index, Blog*, DocsPage, intelligence, chat, mcp, cli, game, privacy, etc.)
+│   ├── shims/                        # Lightweight Layout, Head, Link & router helpers
+│   ├── App.tsx                       # React Router v7 route definitions
+│   └── main.tsx                      # React 19 application entry point
 ├── static/
+│   ├── .well-known/                  # mcp.json & agent-card.json discovery manifests
+│   ├── cli/                          # khalidnaami.mjs, install.sh, install.ps1 & SKILL.md
+│   ├── mcp/                          # khalidnaami-mcp.mjs, SKILL.md & generated data/*.json
 │   ├── img/                          # Images, diagrams, banners & assets
-│   ├── audio/                        # NotebookLM audio overview & game sound effects
-│   ├── graph-data.json               # Generated blog feed used by /intelligence & /chat
-│   └── robots.txt                    # Crawler directives & sitemap links
-├── docusaurus.config.js              # Docusaurus config, blog-llms-plugin & XML/RSS generators
-├── sidebars.js                       # Docs sidebar configuration
-└── tailwind.config.js                # Tailwind CSS configuration
+│   ├── audio/                        # Audio assets & game sound effects
+│   ├── graph-data.json               # Generated article feed used by /intelligence/ & /chat/
+│   ├── llms.txt                      # Root AI crawler context file
+│   └── robots.txt                    # Crawler directives & sitemap index pointer
+├── tests/
+│   ├── mcp.test.mjs                  # Automated MCP Code-Mode test suite
+│   └── cli.test.mjs                  # Automated CLI command & output test suite
+├── index.html                        # Root HTML shell with Organization/Person JSON-LD
+├── vite.config.ts                    # Vite 8 + Tailwind v4 + Rolldown chunk-splitting config
+└── package.json                      # Scripts & dependencies (v8.0.0)
 ```
 
 ---
@@ -207,9 +224,9 @@ khalid-naami.github.io/
 ## 📖 Local Development & Build Guide
 
 ### Prerequisites
-- **Node.js**: `>= 18.0` (Node `20` used in GitHub Actions)
-- **Package Manager**: `yarn` (or `npm`)
-- **Ollama** *(Optional — only needed if you want to chat with the posts locally on `/chat`)*
+- **Node.js**: `>= 20` (Node `24` used in GitHub Actions)
+- **Package Manager**: `npm`
+- **Ollama** *(Optional — only required for local browser RAG chat on `/chat/`)*
 
 ### 1. Clone & Install
 
@@ -217,58 +234,58 @@ khalid-naami.github.io/
 git clone https://github.com/khalid-naami/khalid-naami.github.io.git
 cd khalid-naami.github.io
 
-yarn install --frozen-lockfile
+npm ci
 ```
 
 ### 2. Run Locally
 
 ```bash
-yarn start
+npm run dev
 ```
-Starts the Docusaurus dev server at `http://localhost:3000` with live reload and KaTeX math rendering.
+Builds Markdown and MCP data, then starts the Vite 8 dev server at `http://localhost:5173` with instant HMR and KaTeX math rendering.
 
-### 3. Production Build & Feed Generation
+### 3. Production Build & Tests
 
 ```bash
-yarn build
-```
-This runs:
-1. `npm run update-posts` (`scripts/update-popular-posts.js`)
-2. `docusaurus build` (generates static HTML/JS, `graph-data.json`, `sitemap.xml`, `sitemap-index.xml`, `news-sitemap.xml`, `image-sitemap.xml`, `universal-rss.xml`, `llms.txt`, and `llms-full.txt`)
-3. `postbuild` (`generate-yandex-turbo.js`, `fix-xml.js`, and `indexnow.js`)
+# Full 4-stage production build → dist/
+npm run build
 
-### 4. Preview Production Build Locally
+# Run MCP and CLI automated tests
+npm run test:mcp
+npm run test:cli
 
-```bash
-yarn serve
+# Preview production dist/ locally
+npm run preview
 ```
 
-### 5. Using the Local Ollama Chat (`/chat`)
+### 4. Using the Local Ollama Chat (`/chat/`)
 
-To ask questions over my articles locally using **Ollama**:
+To query the research archive locally with **Ollama**:
 
 ```bash
-# 1. Pull a chat model and an embedding model:
+# 1. Pull a chat model and an embedding model
 ollama pull llama3.2:3b
 ollama pull nomic-embed-text
 
-# 2. Enable CORS so the browser can talk to your local Ollama:
+# 2. Allow browser CORS access to local Ollama
 # macOS / Linux:
-OLLAMA_ORIGINS="https://khalidnaami.com,http://localhost:3000" ollama serve
+OLLAMA_ORIGINS="https://khalidnaami.com,http://localhost:5173" ollama serve
 
 # Windows (PowerShell as Administrator):
-setx OLLAMA_ORIGINS "https://khalidnaami.com" /m
+setx OLLAMA_ORIGINS "https://khalidnaami.com,http://localhost:5173" /m
 ```
-Then open [`/chat`](https://khalidnaami.com/chat), click **"Index my blog"**, and query any topic covered in my posts.
+Then open [`/chat/`](https://khalidnaami.com/chat/), click **"Index my blog"**, and query any topic across the archive.
 
 ---
 
 ## 📬 Connect
 
-- **Personal Website**: [https://khalidnaami.com](https://khalidnaami.com)
-- **Personal X (Twitter)**: [@khalidnaami0](https://x.com/khalidnaami0)
+- **Personal Website**: [https://khalidnaami.com/](https://khalidnaami.com/)
+- **X (Twitter)**: [@khalidnaami0](https://x.com/khalidnaami0)
 - **LinkedIn**: [linkedin.com/in/khalid-naami](https://www.linkedin.com/in/khalid-naami/)
+- **YouTube**: [youtube.com/@khalid-naami](https://www.youtube.com/@khalid-naami)
 - **KRONVEX**: [kronvex.org](https://kronvex.org) · [LinkedIn](https://www.linkedin.com/company/kronvex-org/) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
+- **MCP Marketplace**: [lobehub.com/mcp/khalid-naami-khalidnaami-mcp](https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp)
 - **GitHub**: [github.com/khalid-naami](https://github.com/khalid-naami)
 - **Schedule a Call**: [cal.com/khnaami](https://cal.com/khnaami)
 - **Email**: [research@khalidnaami.com](mailto:research@khalidnaami.com)
