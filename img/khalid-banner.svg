@@ -68,21 +68,21 @@
     <!-- Pill 1 -->
     <rect x="0" y="0" width="255" height="66" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
     <text x="18" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800" fill="#38bdf8">Research &amp; Analysis</text>
-    <text x="18" y="49" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Options Greeks, Macro &amp; Geopolitics</text>
+    <text x="18" y="49" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Options Greeks, Macro &amp; Financial AI</text>
 
     <!-- Pill 2 -->
     <rect x="272" y="0" width="265" height="66" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5" />
-    <text x="290" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800" fill="#818cf8">D3 Brain + Local RAG</text>
-    <text x="290" y="49" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Second Brain Graph &amp; Ollama Chat</text>
+    <text x="290" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800" fill="#818cf8">Code-Mode MCP &amp; CLI</text>
+    <text x="290" y="49" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#cbd5e1">D3 Brain • Local RAG • 22 CLI Tools</text>
 
     <!-- Pill 3 -->
     <rect x="554" y="0" width="275" height="66" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
-    <text x="572" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800" fill="url(#goldGrad)">Open Source Site</text>
-    <text x="572" y="49" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Docusaurus 3 • LLMs.txt • Multi-RSS</text>
+    <text x="572" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800" fill="url(#goldGrad)">Vite 8 &amp; React 19</text>
+    <text x="572" y="49" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Tailwind v4 • 6 Locales • Static SEO</text>
   </g>
 
   <!-- Bottom Domain Strip -->
   <text x="317" y="294" font-family="Consolas, monospace" font-size="13.5" font-weight="600" fill="#64748b">
-    KHALIDNAAMI.COM • QUANTITATIVE FINANCE • GLOBAL MACRO • GEOPOLITICS (OSINT) • AI &amp; DATA SCIENCE
+    KHALIDNAAMI.COM • QUANTITATIVE FINANCE • GLOBAL MACRO • AI &amp; DATA ENGINEERING • MCP &amp; CLI
   </text>
 </svg>
