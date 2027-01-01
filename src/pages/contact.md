@@ -22,5 +22,7 @@ You can also connect with us or follow our latest updates on our social media pl
 - **LinkedIn:** [linkedin.com/in/khalid-naami](https://www.linkedin.com/in/khalid-naami/)
 - **KRONVEX LinkedIn:** [linkedin.com/company/kronvex-org](https://www.linkedin.com/company/kronvex-org/)
 - **YouTube:** [@khalid-naami](https://www.youtube.com/@khalid-naami)
+- **Instagram:** [@khalid.naami](https://www.instagram.com/khalid.naami/)
+- **TikTok:** [@khalidnaami7](https://www.tiktok.com/@khalidnaami7)
 
 Thank you for visiting Khalid Naami's official website!

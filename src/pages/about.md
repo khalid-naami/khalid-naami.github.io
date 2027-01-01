@@ -47,5 +47,7 @@ If you are interested in collaboration, academic research, or options intelligen
 *   **LinkedIn**: [linkedin.com/in/khalid-naami](https://www.linkedin.com/in/khalid-naami/)
 *   **KRONVEX**: [kronvex.org](https://kronvex.org) · [LinkedIn](https://www.linkedin.com/company/kronvex-org/) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
 *   **YouTube**: [Khalid Naami Channel](https://www.youtube.com/@khalid-naami)
+*   **Instagram**: [@khalid.naami](https://www.instagram.com/khalid.naami/)
+*   **TikTok**: [@khalidnaami7](https://www.tiktok.com/@khalidnaami7)
 
 For administrative or general inquiries, feel free to contact me via email or my social media profiles.
