@@ -180,7 +180,7 @@ export default function CustomFooter() {
               <a
                 href="https://x.com/khalidnaami0"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="X (Twitter)"
                 aria-label="Follow Khalid Naami on X"
@@ -195,7 +195,7 @@ export default function CustomFooter() {
               <a
                 href="https://www.linkedin.com/in/khalid-naami/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="LinkedIn"
                 aria-label="Connect with Khalid Naami on LinkedIn"
@@ -210,7 +210,7 @@ export default function CustomFooter() {
               <a
                 href="https://www.youtube.com/@khalid-naami"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="YouTube"
                 aria-label="Subscribe to Khalid Naami on YouTube"
@@ -225,7 +225,7 @@ export default function CustomFooter() {
               <a
                 href="https://www.instagram.com/khalid.naami/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="Instagram"
                 aria-label="Follow Khalid Naami on Instagram"
@@ -240,7 +240,7 @@ export default function CustomFooter() {
               <a
                 href="https://www.tiktok.com/@khalidnaami7"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="TikTok"
                 aria-label="Follow Khalid Naami on TikTok"
@@ -255,7 +255,7 @@ export default function CustomFooter() {
               <a
                 href="https://www.facebook.com/khalid.naami"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="Facebook"
                 aria-label="Follow Khalid Naami on Facebook"
@@ -289,7 +289,7 @@ export default function CustomFooter() {
               <a
                 href="https://github.com/khalid-naami"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="text-black dark:text-white hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="GitHub"
                 aria-label="Khalid Naami on GitHub"
@@ -304,7 +304,7 @@ export default function CustomFooter() {
               <a
                 href="https://huggingface.co/khalidnaami"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 style={{ color: '#FF9D00' }}
                 className="hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="Hugging Face"
@@ -320,7 +320,7 @@ export default function CustomFooter() {
               <a
                 href="https://share.streamlit.io/user/khalidnaami3-wq"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 style={{ color: '#ff4b4b' }}
                 className="hover:opacity-80 hover:scale-110 transition-transform duration-200"
                 title="Streamlit"
