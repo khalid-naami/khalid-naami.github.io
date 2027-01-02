@@ -41,6 +41,8 @@ export default function BlogAuthorsPage() {
               <a href="https://www.youtube.com/@khalid-naami" target="_blank" rel="noopener noreferrer">YouTube</a>
               <a href="https://www.instagram.com/khalid.naami/" target="_blank" rel="noopener noreferrer">Instagram</a>
               <a href="https://www.tiktok.com/@khalidnaami7" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.facebook.com/khalid.naami" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://huggingface.co/khalidnaami" target="_blank" rel="noopener noreferrer">Hugging Face</a>
               <Link to="/blog/">{t.blog.allCountArticles.replace('{count}', String(blogPosts.length))}</Link>
             </div>
           </div>

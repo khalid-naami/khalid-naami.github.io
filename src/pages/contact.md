@@ -24,5 +24,7 @@ You can also connect with us or follow our latest updates on our social media pl
 - **YouTube:** [@khalid-naami](https://www.youtube.com/@khalid-naami)
 - **Instagram:** [@khalid.naami](https://www.instagram.com/khalid.naami/)
 - **TikTok:** [@khalidnaami7](https://www.tiktok.com/@khalidnaami7)
+- **Facebook:** [facebook.com/khalid.naami](https://www.facebook.com/khalid.naami)
+- **Hugging Face:** [huggingface.co/khalidnaami](https://huggingface.co/khalidnaami)
 
 Thank you for visiting Khalid Naami's official website!

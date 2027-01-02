@@ -194,6 +194,8 @@ const profilePayload = {
       youtube: 'https://www.youtube.com/@khalid-naami',
       instagram: 'https://www.instagram.com/khalid.naami/',
       tiktok: 'https://www.tiktok.com/@khalidnaami7',
+      facebook: 'https://www.facebook.com/khalid.naami',
+      huggingface: 'https://huggingface.co/khalidnaami',
     },
   },
   kronvex: {

@@ -49,5 +49,7 @@ If you are interested in collaboration, academic research, or options intelligen
 *   **YouTube**: [Khalid Naami Channel](https://www.youtube.com/@khalid-naami)
 *   **Instagram**: [@khalid.naami](https://www.instagram.com/khalid.naami/)
 *   **TikTok**: [@khalidnaami7](https://www.tiktok.com/@khalidnaami7)
+*   **Facebook**: [facebook.com/khalid.naami](https://www.facebook.com/khalid.naami)
+*   **Hugging Face**: [huggingface.co/khalidnaami](https://huggingface.co/khalidnaami)
 
 For administrative or general inquiries, feel free to contact me via email or my social media profiles.

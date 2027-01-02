@@ -34,6 +34,8 @@
   <a href="https://www.youtube.com/@khalid-naami"><img src="https://img.shields.io/badge/YouTube-%40khalid--naami-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube" /></a>
   <a href="https://www.instagram.com/khalid.naami/"><img src="https://img.shields.io/badge/Instagram-%40khalid.naami-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /></a>
   <a href="https://www.tiktok.com/@khalidnaami7"><img src="https://img.shields.io/badge/TikTok-%40khalidnaami7-000000?style=flat-square&logo=tiktok&logoColor=white" alt="TikTok" /></a>
+  <a href="https://www.facebook.com/khalid.naami"><img src="https://img.shields.io/badge/Facebook-khalid.naami-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /></a>
+  <a href="https://huggingface.co/khalidnaami"><img src="https://img.shields.io/badge/Hugging%20Face-khalidnaami-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
   <a href="https://kronvex.org"><img src="https://img.shields.io/badge/KRONVEX-kronvex.org-1d4ed8?style=flat-square" alt="KRONVEX" /></a>
 </p>
 
@@ -288,6 +290,8 @@ Then open [`/chat/`](https://khalidnaami.com/chat/), click **"Index my blog"**, 
 - **YouTube**: [youtube.com/@khalid-naami](https://www.youtube.com/@khalid-naami)
 - **Instagram**: [@khalid.naami](https://www.instagram.com/khalid.naami/)
 - **TikTok**: [@khalidnaami7](https://www.tiktok.com/@khalidnaami7)
+- **Facebook**: [facebook.com/khalid.naami](https://www.facebook.com/khalid.naami)
+- **Hugging Face**: [huggingface.co/khalidnaami](https://huggingface.co/khalidnaami)
 - **KRONVEX**: [kronvex.org](https://kronvex.org) · [LinkedIn](https://www.linkedin.com/company/kronvex-org/) · [research@kronvex.org](mailto:research@kronvex.org) · [GitHub](https://github.com/KRONVEX)
 - **MCP Marketplace**: [lobehub.com/mcp/khalid-naami-khalidnaami-mcp](https://lobehub.com/mcp/khalid-naami-khalidnaami-mcp)
 - **GitHub**: [github.com/khalid-naami](https://github.com/khalid-naami)
